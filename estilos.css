@@ -901,3 +901,9 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
 .plato-asis:hover .plato-asis-ico { transform: rotate(-8deg) scale(1.08); }
 .pie-in a, .opiniones .btn { transition: transform .15s ease, background-color .2s ease, color .2s ease; }
 @media (prefers-reduced-motion: reduce) { .extra:hover, .plato-asis:hover .plato-asis-ico { transform: none; } }
+/* fotos que cargan tarde: fundido sobre un fondo que late */
+img.carga { opacity: 0; }
+.plato-foto:has(img.carga) { background: linear-gradient(100deg, #1b1210 30%, #2c1d18 50%, #1b1210 70%) 0 0 / 300% 100%; animation: latido-foto 1.4s linear infinite; }
+@keyframes latido-foto { to { background-position: -150% 0; } }
+.plato-foto img, .fila img, .oferta-img img { transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) { .plato-foto:has(img.carga) { animation: none; } }

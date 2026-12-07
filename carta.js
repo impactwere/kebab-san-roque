@@ -212,6 +212,14 @@
     ubi.addEventListener('click', (e) => { if (e.target === ubi || e.target.closest('[data-cierra]')) cierraUbi(); });
   }
 
+  // ------------------------------------------------------------ las fotos que aún no han cargado entran con un fundido
+  $$('.plato-foto img, .fila img, .oferta-img img').forEach((img) => {
+    if (img.complete && img.naturalWidth) return;
+    img.classList.add('carga');
+    const listo = () => img.classList.toggle('carga', false);
+    img.addEventListener('load', listo, { once: true }); img.addEventListener('error', listo, { once: true });
+  });
+
   // ------------------------------------------------------------ las tarjetas aparecen escalonadas al llegar a ellas
   if ('IntersectionObserver' in window && !quieto()) {
     const piezas = $$('.plato, .oferta, .fila, .ventajas li, .f-rel button').filter((el) => el.getBoundingClientRect().top > innerHeight);
