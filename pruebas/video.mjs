@@ -56,29 +56,27 @@ const raton = async (sel, ms = 1600) => {
   await p.mouse.move(c.x + c.width / 2, c.y + c.height / 2, { steps: 14 });
   await espera(ms);
 };
-const escribe = async (txt) => { await p.type('#asisTexto', txt, { delay: 55 }); await espera(250); await p.keyboard.press('Enter'); };
+const escribe = async (txt) => { await p.type('#asisTexto', txt, { delay: 32 }); await espera(250); await p.keyboard.press('Enter'); };
 
-await espera(3200);                                   // portada: la espada gira
-if (!movil) { await raton('.sello', 900); }
-await baja('#ofertas', 1600); await espera(600);
-if (!movil) { await raton('.oferta-a', 1800); await raton('.oferta-b', 1800); await raton('.oferta-c', 1600); }
-else await espera(2600);
-await baja('#taco', 1500); await espera(movil ? 2400 : 900);
-if (!movil) await raton('.taco-giro', 2200);
-await baja('#b-menus', 1600); await espera(500);
-if (!movil) { await raton('#p-menu-durum', 1500); await raton('#p-menu-hamburguesa', 1500); await raton('#p-pizza', 1400); }
-else { await baja(await p.evaluate(() => scrollY + 520), 1400); await espera(1800); }
-await baja('#b-raciones', 1500); await espera(900);
-if (!movil) await raton('#p-patatas-fritas', 1500);
-await baja('#opiniones', 1500); await espera(1200);
-await baja('#visita', 1500); await espera(1500);
+await espera(2600);                                   // portada: la espada gira
+if (!movil) { await raton('.sello', 500); }
+await baja('#ofertas', 900); await espera(300);
+if (!movil) { await raton('.oferta-a', 1200); await raton('.oferta-b', 1200); await raton('.oferta-c', 1100); }
+else await espera(1800);
+await baja('#taco', 900); await espera(movil ? 1600 : 300);
+if (!movil) await raton('.taco-giro', 1500);
+await baja('#b-menus', 1000); await espera(200);
+if (!movil) { await raton('#p-menu-durum', 1000); await raton('#p-menu-hamburguesa', 1000); await raton('#p-pizza', 900); }
+else { await baja(await p.evaluate(() => scrollY + 520), 900); await espera(1200); }
+await baja('#b-raciones', 900); await espera(300);
+if (!movil) await raton('#p-patatas-fritas', 1000);
+await baja('#opiniones', 900); await espera(700);
+await baja('#visita', 900); await espera(900);
 // asistente
-await p.mouse.move(W - 60, H - 60, { steps: 8 });
-await p.click('#asisBtn'); await espera(1100);
-await escribe('Un taco de kebab y unas bravas con queso, ¿cuánto es?'); await espera(2600);
-await escribe('¿Abrís hoy?'); await espera(2400);
-await p.keyboard.press('Escape'); await espera(500);
-await baja(0, 1800); await espera(1500);
+await p.mouse.move(W - 60, H - 60, { steps: 6 });
+await p.click('#asisBtn'); await espera(700);
+await escribe('Un taco de kebab y unas bravas con queso, ¿cuánto es?'); await espera(1900);
+await espera(600);
 
 await cdp.send('Page.stopScreencast');
 await b.close();
