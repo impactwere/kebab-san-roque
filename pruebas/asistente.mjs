@@ -15,6 +15,8 @@ const CASOS = [
   ['que es un taco frances', [/tortilla/i, /plancha/i], []],
   ['que me recomiendas', [/especialidad/i, /Taco de kebab/], [/más vendido|más pedido/i]],
   ['que taco me recomiendas', [/Taco de kebab/], []],
+  ['somos 4 y tenemos 30 euros', [/Con \*?30,00\s€\*? para 4/, /7,50\s€ por persona/], []],
+  ['somos 3, 20 euros', [/para 3/, /por persona/], []],
   ['¿Qué menú me recomiendas?', [/Menú Durum/, /Menú Box/, /patatas y bebida/], [/más vendido|más pedido/i]],
   ['lo mas barato', [/Menú Box\*: 6,50/], []],
   ['abris hoy?', [/(abiertos|cerrados)/i], []],                                                                                   // C0432

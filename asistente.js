@@ -247,7 +247,7 @@
     // presupuesto: «tengo 10 euros», «somos 3 con 25 €»
     const dinero = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?|eur|pavos|napos)\b/.exec(t);
     const gente = (() => { const m = /\b(?:para|somos|seremos|semos)\s+(\d+|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b(?:\s+personas?)?/.exec(t); if (!m) return 0; return Number(m[1]) || NUMS[m[1]] || 0; })();
-    if (dinero && /\b(tengo|con|presupuesto|menos de|hasta|maximo|gastar|llevo|me llega|da para|que puedo|que me pido|que pido)\b/.test(t)) return presupuesto(Number(dinero[1].replace(',', '.')), Math.max(1, gente));
+    if (dinero && (gente >= 2 || /\b(tengo|tenemos|con|presupuesto|menos de|hasta|maximo|gastar|llevo|llevamos|me llega|nos llega|da para|que puedo|que podemos|que me pido|que pido|que pedimos|entre todos)\b/.test(t))) return presupuesto(Number(dinero[1].replace(',', '.')), Math.max(1, gente));
     if (gente >= 2 && !hits0.length && !/\b(reserv\w*|mesa|mesas)\b/.test(t)) return paraGrupo(Math.min(gente, 12));
     if (/\b(picante|picantes|pique|picar fuerte|pica)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('picante')); return lista('🌶️ Lo que pica:', l, 'Y cualquier plato lo puedes pedir con salsa picante: dilo al pedir.'); }
     if (/\b(nuevo|nuevos|novedad\w*|ultimo que|recien)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('nuevo')); if (l.length) return R(`✨ Lo nuevo de la carta: ${l.map((p) => `*${p.nombre}* (${euros(p.precio)})`).join(', ')}.\n${l[0].desc || ''}`, { cards: l.map((p) => tarjeta(p)), op: [fichaBtn(l[0])] }); }
