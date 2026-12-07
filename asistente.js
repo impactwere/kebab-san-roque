@@ -350,6 +350,12 @@
   }
   function guarda() { try { sessionStorage.setItem(GUARDA, JSON.stringify(historial.slice(-30))); } catch (_) { /* sin almacenamiento: no pasa nada */ } }
   function baja() { cuerpo.scrollTop = cuerpo.scrollHeight; }
+  // tras una respuesta larga, la pregunta queda arriba a la vista en vez de cortada bajo la cabecera
+  function bajaRespuesta() {
+    const yo = [...cuerpo.querySelectorAll('.msj.yo')].pop();
+    const tope = yo ? yo.offsetTop - 12 : Infinity;
+    cuerpo.scrollTop = Math.min(cuerpo.scrollHeight, tope);
+  }
   let ocupado = false;
   function enviar(texto) {
     texto = String(texto || '').trim().slice(0, 300);
@@ -361,7 +367,7 @@
     setTimeout(() => {
       esc.remove();
       let r; try { r = responder(texto); } catch (err) { r = R(`Se me ha liado algo 😅 Pregúntalo en el local o al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] }); }
-      const m = { quien: 'bot', ...r }; historial.push(m); pinta(m); guarda(); baja(); ocupado = false;
+      const m = { quien: 'bot', ...r }; historial.push(m); pinta(m); guarda(); bajaRespuesta(); ocupado = false;
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
   }
   let antesDeAbrir = null;

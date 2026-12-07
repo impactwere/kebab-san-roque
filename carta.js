@@ -212,7 +212,7 @@
       a.setAttribute('aria-current', dentro ? 'true' : 'false');
     }
     const a = $('.menu a[aria-current="true"]');
-    if (ind) { if (a) { ind.style.width = `${a.offsetWidth - 20}px`; ind.style.transform = `translateX(${a.offsetLeft + 10}px)`; ind.classList.add('ve'); } else ind.classList.remove('ve'); }
+    if (ind) { if (a) { ind.style.width = `${a.offsetWidth}px`; ind.style.transform = `translateX(${a.offsetLeft}px)`; ind.classList.add('ve'); } else ind.classList.remove('ve'); }
     const m = secc && $('a[aria-current="true"]', secc);
     if (m && secc.scrollWidth > secc.clientWidth) secc.scrollTo({ left: m.offsetLeft - (secc.clientWidth - m.offsetWidth) / 2, behavior: quieto() ? 'auto' : 'smooth' });
   }
