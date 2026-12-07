@@ -68,8 +68,13 @@ await mueve('.f-wa', 600); await quieto(400);
 await pulsa('.f-tiras button:nth-child(4)', 900);   // otro plato desde las miniaturas
 await p.evaluate(() => document.querySelector('#ficha').dispatchEvent(new Event('cancel', { cancelable: true }))); await quieto(600);
 await baja('#p-pizza-turca', 1200); await mueve('#p-pizza', 400); await mueve('#p-pizza-turca', 450);
+await baja('#p-menu-alitas', 900); await mueve('.plato-asis .btn', 600); await quieto(300);
 await baja('#b-raciones', 1100); await mueve('#p-patatas-bravas', 400); await mueve('#p-falafel', 400);
-await baja('#visita', 1300); await quieto(400);
+await baja('#opiniones', 1100); await quieto(500);
+await baja('#visita', 1100); await quieto(300);
+// ventana «Cómo llegar»
+await pulsa('#ubiBtn', 1300);
+await p.evaluate(() => document.querySelector('#ubi').dispatchEvent(new Event('cancel', { cancelable: true }))); await quieto(500);
 // asistente
 await pulsa('#asisBtn', 700);
 for (const ch of '¿Diferencia entre el menú durum y el kebab?') { await p.type('#asisTexto', ch); await foto(); }
