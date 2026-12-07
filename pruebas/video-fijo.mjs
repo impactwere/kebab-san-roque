@@ -53,18 +53,21 @@ const mueve = async (sel, ms = 500) => {
   for (let k = 1; k <= f; k++) { const e = suave(k / f); await p.mouse.move(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e); await foto(); }
   raton = [x1, y1];
 };
+const bajaFicha = async (y1, ms = 800) => {
+  const y0 = await p.$eval('.ficha-c', (c) => c.scrollTop); const f = Math.round(ms / (1000 / FPS));
+  for (let k = 1; k <= f; k++) { await p.$eval('.ficha-c', (c, y) => { c.scrollTop = y; }, y0 + (y1 - y0) * suave(k / f)); await foto(); }
+};
 const pulsa = async (sel, ms = 600) => { await mueve(sel, 450); await p.$eval(sel, (x) => x.click()).catch(() => {}); await quieto(ms); };
 
 await quieto(2200);                                       // portada
 await baja('#ofertas'); await mueve('.oferta-a', 500); await mueve('.oferta-b', 500); await mueve('.oferta-c', 500);
 await baja('#taco'); await quieto(900);
 await baja('#b-menus', 1300); await mueve('#p-menu-kebab', 450); await mueve('#p-menu-box', 450);
-// ficha: carne, extra, cantidad, pedir
-await pulsa('#p-menu-box .plato-foto', 1100);
-await pulsa('[data-carne="Ternera"]', 450);
-await pulsa('[data-extra="doble-carne"]', 600);
-await pulsa('[data-cant="1"]', 600);
-await mueve('.f-wa', 600); await quieto(400);
+// ficha (informativa): precio, carnes y extras; baja a «Qué lleva» y alérgenos
+await pulsa('#p-menu-box .plato-foto', 1300);
+await mueve('.chips-info.extras', 600); await quieto(500);
+await bajaFicha(260, 900); await quieto(900);
+await bajaFicha(0, 600);
 await pulsa('.f-tiras button:nth-child(4)', 900);   // otro plato desde las miniaturas
 await p.evaluate(() => document.querySelector('#ficha').dispatchEvent(new Event('cancel', { cancelable: true }))); await quieto(600);
 await baja('#p-pizza-turca', 1200); await mueve('#p-pizza', 400); await mueve('#p-pizza-turca', 450);

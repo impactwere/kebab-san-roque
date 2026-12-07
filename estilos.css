@@ -934,3 +934,11 @@ img.carga { opacity: 0; }
   .f-pedir .wa-mas { display: none; }
   .f-total b { font-size: 26px; }
 }
+/* web informativa: sin pedidos. La barra del móvil lleva «Carta» en el centro; en la ficha, carnes y extras son información */
+.barra-movil a.dest { background: var(--rojo); color: #fff; }
+.chips-info { list-style: none; margin: 0; padding: 0; }
+.chips-info .chip { cursor: default; min-height: 38px; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(27, 18, 16, .1); }
+.chips-info .chip:hover { box-shadow: inset 0 0 0 1.5px rgba(27, 18, 16, .1); }
+.chips-info .chip:active { transform: none; }
+.chips-info .chip small { color: var(--rojo); font-weight: 800; }
+.plato:hover .plato-mas { transform: translate(2px, -2px); }

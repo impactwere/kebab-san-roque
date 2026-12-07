@@ -1,6 +1,6 @@
 // Vídeo vertical de la web en el móvil (1080×1920), fotograma a fotograma como video-fijo.mjs.
-// Cada toque se ve como un círculo que se expande. Recorrido: portada, ofertas, taco, menú → ficha (carne, extra,
-// cantidad), raciones, Cómo llegar, asistente.
+// Cada toque se ve como un círculo que se expande. Recorrido: portada, ofertas, taco, menú → ficha (precio, opciones,
+// alérgenos), raciones, Cómo llegar, asistente.
 //   python pruebas/servidor.py . 8795   y   CHROME=<chrome.exe> node pruebas/video-movil.mjs [url] [salida.mp4]
 //   luego: FORMATO=vertical VELOCIDAD=1 python ../Vídeos/montaje/montar.py salida.mp4 ../Vídeos/Kebab-San-Roque-web-movil.mp4
 import fs from 'node:fs';
@@ -79,13 +79,10 @@ await lleva('#ofertas', 1300, 0.12); await quieto(500);
 await lleva('.oferta-b', 900, 0.2); await quieto(700);
 await lleva('#taco', 1200, 0.1); await quieto(900);
 await lleva('#b-menus', 1300, 0.14); await quieto(500);
-// ficha del Menú Box
+// ficha del Menú Box (informativa: precio, carnes, extras, qué lleva y alérgenos)
 await toca('#p-menu-box', 1200);
-await lleva('[data-carne="Ternera"]', 700, 0.35);
-await toca('[data-carne="Ternera"]', 450);
-await toca('[data-extra="doble-carne"]', 600);
-await toca('[data-cant="1"]', 700);
-await lleva('.f-lleva, .f-alerg, .alergenos', 900, 0.3); await quieto(800);
+await lleva('.chips-info.extras', 900, 0.3); await quieto(900);
+await lleva('.f-alerg', 1000, 0.25); await quieto(1200);
 await p.evaluate(() => document.querySelector('#ficha').dispatchEvent(new Event('cancel', { cancelable: true }))); await quieto(700);
 await lleva('.plato-asis', 1100, 0.3); await quieto(600);
 await lleva('#b-raciones', 1300, 0.14); await quieto(700);

@@ -31,23 +31,20 @@ const chat = async (p, frase) => {
 };
 
 const PERSONAS = {
-  lucia: ['Lucía entra desde el móvil a ver la carta y pide un Menú Box de ternera con doble carne', async (b) => {
+  lucia: ['Lucía entra desde el móvil a ver la carta y mira qué lleva el Menú Box y cuánto cuesta', async (b) => {
     const p = await pestana(b, { ancho: 390, alto: 844 });
     await abre(p);
     ok(await enPantalla(p, '.portada h1'), 'el titular se ve entero en la primera pantalla');
     ok(await enPantalla(p, '.portada .acciones .btn'), 'el botón «Ver la carta y los precios» está en la primera pantalla');
+    ok(await p.evaluate(() => ![...document.querySelectorAll('a, form')].some((e) => /wa\.me|whatsapp/i.test(e.getAttribute('href') || e.getAttribute('action') || ''))), 'la web es informativa: nada lleva a WhatsApp');
     await foto(p, '1-portada');
     await toca(p, '.portada .acciones .btn'); await espera(900);
     ok(await p.evaluate(() => { const r = document.querySelector('#carta').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; }), 'el botón la lleva a la carta');
     await toca(p, '#p-menu-box'); await espera(900);
     ok(await p.$eval('#ficha', (d) => d.open), 'al tocar el Menú Box se abre su ficha');
-    await toca(p, '[data-carne="Ternera"]'); await espera(250);
-    await toca(p, '[data-extra="doble-carne"]'); await espera(400);
-    const total = await p.$eval('.f-total b', (e) => e.textContent.trim());
-    ok(/8,50/.test(total), 'el total sube a 8,50 € con la doble carne', total);
-    ok(await enPantalla(p, '.f-wa'), 'el botón de pedir está a la vista sin buscarlo');
-    const wa = decodeURIComponent(await p.$eval('.f-wa', (e) => e.href));
-    ok(/Menú Box/.test(wa) && /ternera/i.test(wa) && /doble carne/i.test(wa) && /8,50/.test(wa), 'el WhatsApp sale con el pedido escrito (plato, carne, extra y total)', wa);
+    const fic = await p.$eval('#ficha', (d) => d.innerText);
+    ok(/6,50/.test(fic) && /Pollo/.test(fic) && /Ternera/.test(fic) && /Doble carne/.test(fic), 'la ficha dice el precio, las carnes y los extras con su precio', fic.slice(0, 160));
+    ok(await p.$eval('#ficha', (d) => !d.querySelector('.f-pedir, .f-cant, .f-wa, [data-cant], [data-extra], [data-carne]') && !/Pedir|Total/.test(d.innerText)), 'no hay nada para pedir (ni cantidad, ni total, ni botón de pedir)');
     await foto(p, '2-ficha');
     await toca(p, '#ficha .cerrar'); await espera(600);
     ok(!(await p.$eval('#ficha', (d) => d.open)), 'la X cierra la ficha');
@@ -75,6 +72,8 @@ const PERSONAS = {
     await abre(p);
     const r = await chat(p, 'somos 4 y tenemos 30 euros');
     ok(/30,00\s€ para 4/.test(r) && /7,50\s€ por persona/.test(r), 'tiene en cuenta los 30 € entre cuatro (7,50 € por persona)', r.slice(0, 200));
+    const r3 = await chat(p, 'quiero pedir un taco de kebab para llevar');
+    ok(/solo informativa/i.test(r3) && !/WhatsApp/.test(r3), 'si quiere pedir, el asistente explica que la web es informativa y da el teléfono', r3.slice(0, 200));
     const r2 = await chat(p, 'diferencia entre menu durum y menu kebab');
     ok(/Menú Durum/.test(r2) && /Menú Kebab/.test(r2), 'compara el Durum y el Kebab', r2.slice(0, 160));
     await foto(p, '1-chat');
@@ -122,7 +121,7 @@ const PERSONAS = {
     await abre(p);
     ok(await p.evaluate(() => { const r = document.querySelector('.portada h1').getBoundingClientRect(); return r.top < innerHeight && r.top > 0; }), 'el titular asoma en la primera pantalla');
     await toca(p, '#p-menu-box'); await espera(900);
-    ok(await enPantalla(p, '.f-pedir'), 'en la ficha, el total y «Pedir» se ven sin bajar');
+    ok(await enPantalla(p, '#ficha .f-precio'), 'en la ficha, el precio se ve sin bajar');
     await foto(p, '1-ficha');
     await sinDesborde(p); sinErrores(p, 'en todo el recorrido'); await p.close();
   }],
@@ -132,7 +131,7 @@ const PERSONAS = {
     const t = await p.evaluate(() => document.body.innerText);
     ok(/Menú Box/.test(t) && /6,50/.test(t) && /Taco de kebab/.test(t), 'la carta con precios se lee igual');
     ok(/12:30/.test(t) && /Calle San Roque, 1/.test(t), 'el horario y la dirección también');
-    ok(await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"], a[href^="https://wa.me"]')].some((e) => e.getBoundingClientRect().height > 0)), 'hay un teléfono o WhatsApp que pulsar');
+    ok(await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some((e) => e.getBoundingClientRect().height > 0)), 'hay un teléfono que pulsar');
     await p.close();
   }],
   enlaces: ['Alguien que llega con enlaces viejos o mal escritos', async (b) => {

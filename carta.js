@@ -1,7 +1,7 @@
 /* Kebab San Roque · la página: ficha de cada plato (diálogo al pulsar una tarjeta, como en AJ7), ventana «Cómo llegar»
    con las reseñas, y la cabecera que sigue a la sección en la que estás. Datos: window.FICHA (ficha.js, sale de ficha.json).
-   Reglas: alérgenos siempre como orientativos y remitiendo al local (C0595, C0562); el pedido sale por WhatsApp con el
-   mensaje ya escrito (W0004); nada de lo que se pinta viene del visitante (W0006). */
+   Web puramente informativa: la ficha enseña precio, opciones, qué lleva y alérgenos; no se pide nada desde aquí.
+   Reglas: alérgenos siempre como orientativos y remitiendo al local (C0595, C0562); nada de lo que se pinta viene del visitante (W0006). */
 (() => {
   'use strict';
   const F = window.FICHA;
@@ -11,7 +11,6 @@
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const movil = () => matchMedia('(max-width: 720px)').matches;
   const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
-  const waHref = (txt) => `https://wa.me/34${F.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ico = (n, c = 'ico') => `<svg class="${c}" aria-hidden="true"><use href="img/iconos.svg#${n}"/></svg>`;
 
@@ -23,7 +22,7 @@
 
   // ------------------------------------------------------------ ficha de un plato
   const dlg = $('#ficha'), caja = $('#fichaC');
-  let actual = null, sel = null, origen = null;
+  let actual = null, origen = null;
 
   function relacionados(p) {
     const misma = PLATOS.filter((x) => x.sec === p.sec && x.id !== p.id);
@@ -32,26 +31,8 @@
     const otra = PLATOS.find((x) => x.sec === (p.sec === 'raciones' ? 'tacos' : 'raciones') && (x.etiquetas || []).length);
     return [...orden.slice(0, 2), otra].filter(Boolean);
   }
-  function precio() {
-    const p = actual; const v = (p.variantes || []).find((x) => x.nombre === sel.variante);
-    return ((v ? v.precio : p.precio) + sel.extras.reduce((t, id) => t + F.extras.find((x) => x.id === id).precio, 0)) * (sel.cant || 1);
-  }
-  function mensaje() {
-    const p = actual; const partes = [`${sel.cant || 1} × ${p.nombre}`];
-    if (sel.variante) partes[0] += ` ${sel.variante}`;
-    if (sel.carne) partes[0] += ` (${sel.carne.toLowerCase()})`;
-    const ex = sel.extras.map((id) => F.extras.find((x) => x.id === id).nombre.toLowerCase());
-    return `Hola, quería pedir: ${partes[0]}${ex.length ? `, con ${ex.join(' y ')}` : ''}. Total: ${euros(precio())}`;
-  }
-  function actualiza() {
-    const t = $('.f-total b', caja), wa = $('.f-wa', caja);
-    const n = $('.f-cant output', caja); if (n) n.textContent = sel.cant;
-    const menos = $('[data-cant="-1"]', caja); if (menos) menos.disabled = sel.cant <= 1;
-    if (t) { t.textContent = euros(precio()); if (!quieto()) { t.classList.remove('salta'); void t.offsetWidth; t.classList.add('salta'); } }
-    if (wa) wa.href = waHref(mensaje());
-  }
   function pinta(p) {
-    actual = p; sel = { carne: p.carnes ? p.carnes[0] : null, variante: null, extras: [], cant: 1 };
+    actual = p;
     const hermanos = PLATOS.filter((x) => x.sec === p.sec); const i = hermanos.indexOf(p);
     const ant = hermanos[(i - 1 + hermanos.length) % hermanos.length], sig = hermanos[(i + 1) % hermanos.length];
     const al = p.alergenos || [];
@@ -75,14 +56,9 @@
         <h2 id="fichaT">${esc(p.nombre)}</h2>
         <div class="f-precio"><b>${euros(p.precio)}</b>${p.lleva ? `<span>${esc(p.lleva)}</span>` : ''}</div>
         <p class="f-desc">${esc(p.desc || '')}</p>
-        ${p.carnes ? `<div class="f-grupo"><h3>Elige la carne</h3><div class="chips" role="group" aria-label="Carne">${p.carnes.map((c, k) => `<button type="button" class="chip" data-carne="${esc(c)}" aria-pressed="${k === 0}">${esc(c)}</button>`).join('')}</div></div>` : ''}
-        ${(p.variantes || []).length ? `<div class="f-grupo"><h3>¿Cómo la quieres?</h3><div class="chips" role="group" aria-label="Variante"><button type="button" class="chip" data-var="" aria-pressed="true">Normal</button>${p.variantes.map((v) => `<button type="button" class="chip" data-var="${esc(v.nombre)}" aria-pressed="false">${esc(v.nombre[0].toUpperCase() + v.nombre.slice(1))} <small>${euros(v.precio)}</small></button>`).join('')}</div></div>` : ''}
-        ${extras.length ? `<div class="f-grupo"><h3>Añade extras</h3><div class="chips extras" role="group" aria-label="Extras">${extras.map((x) => `<button type="button" class="chip" data-extra="${x.id}" aria-pressed="false">${ico(exIco[x.id] || 'in-mas')}${esc(x.nombre)} <small>+${euros(x.precio)}</small></button>`).join('')}</div></div>` : ''}
-        <div class="f-pedir">
-          <div class="f-total"><span>Total</span><b aria-live="polite">${euros(p.precio)}</b></div>
-          <div class="f-cant" role="group" aria-label="Cantidad"><button type="button" data-cant="-1" aria-label="Uno menos" disabled>−</button><output aria-live="polite">1</output><button type="button" data-cant="1" aria-label="Uno más">+</button></div>
-          <a class="btn btn-wa f-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg><span>Pedir<span class="wa-mas"> por WhatsApp</span></span></a>
-        </div>
+        ${p.carnes ? `<div class="f-grupo"><h3>Carne a elegir</h3><ul class="chips chips-info" aria-label="Carne">${p.carnes.map((c) => `<li class="chip">${esc(c)}</li>`).join('')}</ul></div>` : ''}
+        ${(p.variantes || []).length ? `<div class="f-grupo"><h3>También</h3><ul class="chips chips-info">${p.variantes.map((v) => `<li class="chip">${esc(v.nombre[0].toUpperCase() + v.nombre.slice(1))} <small>${euros(v.precio)}</small></li>`).join('')}</ul></div>` : ''}
+        ${extras.length ? `<div class="f-grupo"><h3>Extras</h3><ul class="chips chips-info extras">${extras.map((x) => `<li class="chip">${ico(exIco[x.id] || 'in-mas')}${esc(x.nombre)} <small>+${euros(x.precio)}</small></li>`).join('')}</ul></div>` : ''}
         <button type="button" class="f-asis" data-pregunta="${esc(p.nombre)}">${ico('in-chat')}¿Dudas? Pregunta al asistente por este plato</button>
         ${info('f-info-movil')}
         ${(p.ingredientes || []).length ? `<div class="f-bloque"><h3>${ico('in-ingredientes')}Qué lleva</h3><ul class="f-lleva">${p.ingredientes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
@@ -92,14 +68,13 @@
         </div>
         <div class="f-bloque"><h3>Te puede gustar</h3><div class="f-rel">${relacionados(p).map((x) => `<button type="button" data-ir="${x.id}"><img src="img/${esc(x.foto)}.webp" alt="" width="64" height="64" loading="lazy"><span><b>${esc(x.nombre)}</b><small>${euros(x.precio)}</small></span></button>`).join('')}</div></div>
       </div>`;
-    actualiza();
     caja.scrollTop = 0;
     const tira = $('.f-tiras', caja), yo = tira && $('[aria-current]', tira);
     if (yo) tira.scrollLeft = yo.offsetLeft - tira.clientWidth / 2 + yo.offsetWidth / 2;
   }
   function info(cl) {
     return `<div class="f-info ${cl}">
-          <div>${ico('in-recoger')}<span><b>Para recoger</b>Pide por WhatsApp y recógelo en el local</span></div>
+          <div>${ico('in-pin')}<span><b>Dónde</b>Calle San Roque, 1 · Guadalajara</span></div>
           <div>${ico('in-reloj')}<span><b>Hoy</b><span class="f-hoy">${esc(hoyTxt())}</span></span></div>
         </div>`;
   }
@@ -148,15 +123,6 @@
       const t = e.target.closest('button, a'); if (!t) return;
       if (t.matches('[data-cierra]')) cierra();
       else if (t.dataset.ir) cambia(P(t.dataset.ir));
-      else if (t.dataset.carne !== undefined) { sel.carne = t.dataset.carne; $$('[data-carne]', caja).forEach((b) => b.setAttribute('aria-pressed', b === t)); actualiza(); }
-      else if (t.dataset.var !== undefined) { sel.variante = t.dataset.var || null; $$('[data-var]', caja).forEach((b) => b.setAttribute('aria-pressed', b === t)); actualiza(); }
-      else if (t.dataset.extra) {
-        const id = t.dataset.extra; const on = !sel.extras.includes(id);
-        // doble carne y extra de carne no se suman: una sustituye a la otra
-        if (on && /carne/.test(id)) { sel.extras = sel.extras.filter((x) => !/carne/.test(x)); $$('[data-extra*="carne"]', caja).forEach((b) => b.setAttribute('aria-pressed', 'false')); }
-        sel.extras = on ? [...sel.extras, id] : sel.extras.filter((x) => x !== id); t.setAttribute('aria-pressed', on); actualiza();
-      }
-      else if (t.dataset.cant) { sel.cant = Math.min(20, Math.max(1, sel.cant + Number(t.dataset.cant))); actualiza(); }
       else if (t.dataset.pregunta) { const n = t.dataset.pregunta; cierra(); setTimeout(() => window.__abreAsistente && window.__abreAsistente(`¿Qué lleva el ${n} y qué alérgenos tiene?`), 260); }
     });
     dlg.addEventListener('keydown', (e) => {

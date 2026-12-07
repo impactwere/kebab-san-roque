@@ -3,15 +3,15 @@
    con el total ya calculado (C0561, C0568), «hoy» con el horario y el estado real (C0432) y la próxima apertura (C0877, C0883),
    nada de alérgenos, cocina, envío, pagos, mesas ni servicios que no estén en la ficha (C0438, C0879, C0894, C0881, W0031),
    ante una reacción alérgica primero el 112 y el teléfono del local (C0526, C0527, C0596), domicilio antes que recogida (C0886),
-   todo lo que escribe el visitante se pinta como texto (W0006) y siempre hay salida por WhatsApp con el mensaje ya escrito (W0004). */
+   todo lo que escribe el visitante se pinta como texto (W0006). La web es solo informativa: no se piden ni se encargan platos
+   desde aquí, ni se manda a WhatsApp; si alguien quiere pedir o preguntar algo que no sabemos, se le da el teléfono del local. */
 (() => {
   'use strict';
   const F = window.FICHA;
   if (!F) return;
   const $ = (s, r = document) => r.querySelector(s);
-  const TEL = F.telefono, WA = F.whatsapp;
+  const TEL = F.telefono;
   const telHref = `tel:+34${TEL.replace(/\D/g, '')}`;
-  const waHref = (txt) => `https://wa.me/34${WA.replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
   const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
@@ -118,7 +118,7 @@
     if (d >= 0 && d !== e.dia) { const h = F.horario[d]; return R(`El *${h.dia.toLowerCase()}* abrimos de *${h.abre}* a *${horaTxt(h.cierra)}*.`, { op: [btn('Ver todo el horario', 'horario completo'), btn('¿Dónde estáis?')] }); }
     if (/\b(completo|semana|todos los dias|horarios)\b/.test(t)) return R(`🕐 Horario:\n${F.horario.map((h) => `${h.dia}: *${h.abre} – ${h.cierra}*`).join('\n')}\n\nEn festivos puede cambiar: si vas justo, llama al ${TEL}.`);
     const h = F.horario[e.dia];
-    if (e.abierto) return R(`Sí, *ahora estamos abiertos* ✅ Hoy (${h.dia.toLowerCase()}) hasta las *${horaTxt(e.hasta)}*.`, { op: [btn('¿Dónde estáis?'), lnk('Pedir por WhatsApp', waHref('Hola, quería hacer un pedido'), true)] });
+    if (e.abierto) return R(`Sí, *ahora estamos abiertos* ✅ Hoy (${h.dia.toLowerCase()}) hasta las *${horaTxt(e.hasta)}*.`, { op: [btn('¿Dónde estáis?'), btn('¿Qué me recomiendas?')] });
     return R(`Ahora mismo *estamos cerrados*. Abrimos *${e.abre}* (hoy, ${h.dia.toLowerCase()}, el horario es de ${h.abre} a ${horaTxt(h.cierra)}).`, { op: [btn('Ver todo el horario', 'horario completo')] });
   }
 
@@ -140,8 +140,7 @@
     }
     const varios = cards.length + extras.length > 1 || hits.some((h) => h.cant > 1);
     const txt = `${lineas.join('\n')}${varios ? `\n\n*Total: ${euros(total)}*` : ''}`;
-    const pedido = hits.filter((h) => h.platos.length === 1).map((h) => `${h.cant} × ${h.platos[0].nombre}${variante(h.platos[0], t) ? ` ${variante(h.platos[0], t).nombre}` : ''}`).concat(extras.map((x) => x.nombre.toLowerCase()));
-    return R(txt, { cards, op: [lnk('Pedirlo por WhatsApp', waHref(`Hola, quería pedir: ${pedido.join(', ')}`), true), btn('¿Qué más me recomiendas?')] });
+    return R(txt, { cards, op: [btn('¿Qué más me recomiendas?')] });
   }
 
   function lista(titulo, platos, nota) {
@@ -162,7 +161,7 @@
     ultimo = p;
     const et = etq(p);
     return R(`*${p.nombre}* · ${euros(p.precio)}${et.length ? ` · ${et.join(' · ')}` : ''}\n${p.desc || ''}\n\nLleva: ${(p.ingredientes || []).join(', ').toLowerCase()}.${p.carnes ? `\nCarne a elegir: ${p.carnes.join(', ').toLowerCase()}.` : ''}${p.conExtras ? `\nExtras: doble carne +2 €, extra de carne +1,50 €.` : ''}`,
-      { cards: [tarjeta(p)], op: [fichaBtn(p), btn(`Alérgenos del ${p.nombre}`, `alergenos del ${p.nombre}`), lnk('Pedirlo por WhatsApp', waHref(`Hola, quería pedir: 1 × ${p.nombre}`), true)] });
+      { cards: [tarjeta(p)], op: [fichaBtn(p), btn(`Alérgenos del ${p.nombre}`, `alergenos del ${p.nombre}`)] });
   }
   function alergenosDe(lista) {
     const l = lista.slice(0, 3); ultimo = l[0];
@@ -209,7 +208,7 @@
     const tk = P('taco-kebab'), md = P('menu-durum'), rac = n >= 4 ? [P('patatas-deluxe'), P('alitas')] : [P('patatas-deluxe')];
     const total = tacos * tk.precio + menus * md.precio + rac.reduce((t, p) => t + p.precio, 0);
     return R(`Para *${n}* os propongo:\n• ${tacos} × *Taco de kebab* (${euros(tk.precio)}): el plato estrella\n${menus ? `• ${menus} × *Menú Durum* (${euros(md.precio)}), con patatas y bebida\n` : ''}${rac.map((p) => `• 1 × *${p.nombre}* para compartir (${euros(p.precio)})`).join('\n')}\n\n*Total: ${euros(total)}* (${euros(total / n)} por persona).`,
-      { cards: [tarjeta(tk), tarjeta(md), tarjeta(rac[0])], op: [lnk('Pedirlo por WhatsApp', waHref(`Hola, somos ${n} y queríamos pedir: ${tacos} × Taco de kebab${menus ? `, ${menus} × Menú Durum` : ''}, ${rac.map((p) => `1 × ${p.nombre}`).join(', ')}`), true), btn('Lo más barato', 'lo mas barato')] });
+      { cards: [tarjeta(tk), tarjeta(md), tarjeta(rac[0])], op: [btn('Lo más barato', 'lo mas barato')] });
   }
 
   function responder(crudo) {
@@ -229,12 +228,12 @@
     const preguntaAlergia = /\b(alerg\w*|gluten|celiac\w*|celiaco|lactosa|intoleran\w*|frutos secos|cacahuete|marisco|huevo|sesamo|trazas|soja|mostaza|pescado|molusco\w*)\b/.test(t);
     if (preguntaAlergia && nombrados.length && !/\b(celiac\w*|celiaco)\b/.test(t)) return alergenosDe(nombrados);
     if (preguntaAlergia) {
-      return R(`No tengo la información de alérgenos verificada por el local (ni la de trazas o cómo se cocina cada cosa), así que no te puedo asegurar que algo sea apto 🙏\n\nEn la ficha de cada plato tienes sus alérgenos *orientativos*, pero antes de pedir pregunta en el local al *${TEL}*: ellos te dicen qué lleva cada plato.`, { op: [lnk(`Llamar al ${TEL}`, telHref), lnk('Preguntar por WhatsApp', waHref('Hola, tengo una alergia y quería saber qué puedo pedir'), true)] });
+      return R(`No tengo la información de alérgenos verificada por el local (ni la de trazas o cómo se cocina cada cosa), así que no te puedo asegurar que algo sea apto 🙏\n\nEn la ficha de cada plato tienes sus alérgenos *orientativos*, pero antes de comer pregunta en el local al *${TEL}*: ellos te dicen qué lleva cada plato.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     }
     if (/\b(vegetarian\w*|vegan\w*|sin carne|no como carne)\b/.test(t)) {
       return R(`En la carta, sin carne, están:\n• *Menú Falafel*: ${euros(P('menu-falafel').precio)}\n• *Falafel* (6 uds): ${euros(P('falafel').precio)}\n• *Patatas fritas, deluxe o bravas*, *aros de cebolla* y *jalapeños con queso*.\n\nLo que no tengo confirmado es si se fríe todo en el mismo aceite o qué llevan las salsas: si es importante para ti, pregúntalo en el local al ${TEL}.`, { cards: [tarjeta(P('menu-falafel')), tarjeta(P('falafel'))] });
     }
-    if (/\bhalal\b/.test(t)) return R(`Ese dato no lo tengo confirmado, y prefiero no decirte algo que no sé. Pregúntalo en el local al *${TEL}* o por WhatsApp.`, { op: [lnk('Preguntar por WhatsApp', waHref('Hola, ¿la carne es halal?'), true)] });
+    if (/\bhalal\b/.test(t)) return R(`Ese dato no lo tengo confirmado, y prefiero no decirte algo que no sé. Pregúntalo en el local o al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     if (/\b(salsa|salsas)\b/.test(t) && !buscaExtras(t).length) return R(`${F.salsa}\n\nQué salsas hay ese día te lo dicen en el local. Una salsa más cuesta +${euros(EXTRAS.find((x) => x.id === 'dos-salsas').precio)} (dos salsas).`);
     // comparar dos platos
     const unicos = platosDe(hits0.filter((h) => h.platos.length === 1));
@@ -251,41 +250,36 @@
     if (gente >= 2 && !hits0.length && !/\b(reserv\w*|mesa|mesas)\b/.test(t)) return paraGrupo(Math.min(gente, 12));
     if (/\b(picante|picantes|pique|picar fuerte|pica)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('picante')); return lista('🌶️ Lo que pica:', l, 'Y cualquier plato lo puedes pedir con salsa picante: dilo al pedir.'); }
     if (/\b(nuevo|nuevos|novedad\w*|ultimo que|recien)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('nuevo')); if (l.length) return R(`✨ Lo nuevo de la carta: ${l.map((p) => `*${p.nombre}* (${euros(p.precio)})`).join(', ')}.\n${l[0].desc || ''}`, { cards: l.map((p) => tarjeta(p)), op: [fichaBtn(l[0])] }); }
-    // pedidos: el local los gestiona por WhatsApp o teléfono (no se promete envío ni pago)
+    // pedidos: la web es informativa; no se pide desde aquí (ni se promete envío ni pago)
     const hits = hits0;
     const quierePedir = /\b(pedir|pedido|encarg\w*|domicilio|a casa|reparto|repart\w*|envio|envias|enviais|llevais|traeis|delivery|glovo|just eat|uber|para llevar|recoger|recogida)\b/.test(t) || /\bquiero (un|una|dos|tres|\d)\b/.test(t);
     if (quierePedir) {
-      const domicilio = /\b(domicilio|a casa|reparto|repart\w*|envio|envias|enviais|llevais|traeis|delivery|glovo|just eat|uber)\b/.test(t);
-      const lineas = hits.filter((h) => h.platos.length === 1).map((h) => `${h.cant} × ${h.platos[0].nombre}`);
-      const msj = lineas.length ? `Hola, quería pedir: ${lineas.join(', ')}` : 'Hola, quería hacer un pedido';
-      const base = domicilio
-        ? `Los pedidos los coge el local por *WhatsApp (${WA})* o llamando al *${TEL}*. Si llevan a tu zona, el coste y cuánto tardan te lo confirman ellos ahí: yo no lo tengo confirmado.`
-        : `Para pedir, escribe al WhatsApp del local (*${WA}*) o llama al *${TEL}*, y lo recoges en la calle San Roque, 1.`;
+      const lineas = hits.filter((h) => h.platos.length === 1);
       const res = lineas.length ? precios(hits, t) : null;
-      return R(`${res ? `${res.texto}\n\n` : ''}${base}${lineas.length ? '\n\nTe dejo el mensaje ya escrito 👇' : ''}`, { cards: res?.cards, op: [lnk('Enviar por WhatsApp', waHref(msj), true), lnk(`Llamar al ${TEL}`, telHref)] });
+      return R(`${res ? `${res.texto}\n\n` : ''}Esta web es solo informativa: desde aquí no se hacen pedidos. Si quieres saber si preparan para llevar o a domicilio, llama al local al *${TEL}* o pásate por la calle San Roque, 1.`, { cards: res?.cards, op: [lnk(`Llamar al ${TEL}`, telHref), btn('¿Dónde estáis?')] });
     }
-    if (/\b(bizum|tarjeta|efectivo|datafono|pagar|pago)\b/.test(t)) return R(`Las formas de pago no las tengo confirmadas. Pregúntalo al hacer el pedido por WhatsApp (*${WA}*) o en el local.`, { op: [lnk('Preguntar por WhatsApp', waHref('Hola, ¿cómo se puede pagar?'), true)] });
+    if (/\b(bizum|tarjeta|efectivo|datafono|pagar|pago)\b/.test(t)) return R(`Las formas de pago no las tengo confirmadas. Pregúntalo en el local o al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     // horario y sitio
     if (/\b(horario|horarios|abierto|abiertos|abris|abre|abren|abrir|cerrado|cerrais|cierra|cierran|cerrar|hora|hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|festivo|festivos|navidad|nochebuena|nochevieja|reyes)\b/.test(t) && !hits.length) return horarioDe(t);
     if (/\b(donde|direccion|ubicacion|ubicados|llegar|maps|mapa|calle|sitio|local|estais|aparcar|aparcamiento|parking)\b/.test(t)) {
       const park = /\b(aparcar|aparcamiento|parking)\b/.test(t) ? '\n\nSobre aparcamiento no tengo datos del local.' : '';
       return R(`📍 Estamos en la *${F.direccion}*.${park}`, { op: [lnk('Abrir en Google Maps', F.mapa), btn('¿Abrís hoy?')], ir: 'visita' });
     }
-    if (/\b(telefono|llamar|llamo|contacto|numero|whatsapp|whats|wasap|movil)\b/.test(t)) return R(`📞 Teléfono: *${TEL}*\n💬 WhatsApp: *${WA}*`, { op: [lnk('Llamar', telHref), lnk('Abrir WhatsApp', waHref('Hola'), true)] });
-    if (/\b(reserv\w*|mesa|mesas|grupo|cumpleanos|terraza|wifi|internet|bano|aseo|trona|carrito|accesib\w*|silla de ruedas|tarta|catering)\b/.test(t)) return R(`Eso no lo tengo en la información del local y no quiero inventármelo. Te lo resuelven en un momento al *${TEL}* o por WhatsApp.`, { op: [lnk(`Llamar al ${TEL}`, telHref), lnk('Preguntar por WhatsApp', waHref(`Hola, una pregunta: ${crudo.slice(0, 200)}`), true)] });
+    if (/\b(telefono|llamar|llamo|contacto|numero|whatsapp|whats|wasap|movil)\b/.test(t)) return R(`📞 Teléfono del local: *${TEL}*\n📍 Calle San Roque, 1 · Guadalajara`, { op: [lnk('Llamar', telHref), btn('¿Abrís hoy?')] });
+    if (/\b(reserv\w*|mesa|mesas|grupo|cumpleanos|terraza|wifi|internet|bano|aseo|trona|carrito|accesib\w*|silla de ruedas|tarta|catering)\b/.test(t)) return R(`Eso no lo tengo en la información del local y no quiero inventármelo. Te lo resuelven en un momento al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     // qué es / recomendaciones
     if (/\b(que es|que son|que lleva|como es|como son|explica)\b/.test(t) && /\btaco|tacos\b/.test(t)) {
       return R('El *taco francés* no es el taco mexicano: es una tortilla de trigo grande, rellena de carne, patatas fritas y salsa, que se cierra y se tuesta a la plancha. Por fuera cruje y por dentro va todo caliente.\n\nPuedes elegir la carne: kebab, carne picada, salchicha, nuggets, pollo o atún.', { cards: [tarjeta(P('taco-kebab'), undefined, 'El más clásico')], op: [btn('Precios de los tacos', 'tacos'), btn('¿Cuál me recomiendas?', 'que taco me recomiendas')] });
     }
     if (/\b(recomiend\w*|recomendacion|aconsej\w*|sugier\w*|que pido|que me pido|que pedir|lo mejor|el mejor|la mejor|mas pedido|mas vendido|especialidad|estrella|primera vez|no se que|hambre)\b/.test(t)) {
-      if (/\btaco|tacos\b/.test(t)) return R(`Si es tu primera vez, el *Taco de kebab* (${euros(P('taco-kebab').precio)}): es el clásico de la casa. Si quieres algo distinto, el de *carne picada* o el de *pollo* (${euros(P('taco-pollo').precio)}).\n\nY si tienes mucha hambre, pídelo con *doble carne* (+${euros(2)}).`, { cards: [tarjeta(P('taco-kebab'), undefined, 'El clásico de la casa')], op: [lnk('Pedirlo por WhatsApp', waHref('Hola, quería pedir: 1 × Taco de kebab'), true), btn('Ver todos los tacos', 'tacos')] });
+      if (/\btaco|tacos\b/.test(t)) return R(`Si es tu primera vez, el *Taco de kebab* (${euros(P('taco-kebab').precio)}): es el clásico de la casa. Si quieres algo distinto, el de *carne picada* o el de *pollo* (${euros(P('taco-pollo').precio)}).\n\nY si tienes mucha hambre, pídelo con *doble carne* (+${euros(2)}).`, { cards: [tarjeta(P('taco-kebab'), undefined, 'El clásico de la casa')], op: [fichaBtn(P('taco-kebab')), btn('Ver todos los tacos', 'tacos')] });
       if (/\b(barat\w*|economic\w*|poco dinero)\b/.test(t)) return responder('lo mas barato');
       if (/\b(menu|menus)\b/.test(t)) {
         const [d, k, bx] = ['menu-durum', 'menu-kebab', 'menu-box'].map(P);
         return R(`Todos los menús llevan *patatas y bebida*. Según lo que te apetezca:\n• En pan de pita: *Menú Kebab*, ${euros(k.precio)}\n• Enrollado y tostado: *Menú Durum*, ${euros(d.precio)}\n• El más económico: *Menú Box* (patatas con la carne por encima), ${euros(bx.precio)}\n\nEn todos eliges pollo, ternera o mixto.`,
           { cards: [tarjeta(k), tarjeta(d), tarjeta(bx, undefined, 'El más económico')], op: [fichaBtn(k), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
       }
-      return R(`La especialidad de la casa son los *tacos franceses* 🔥\n• Para estrenarte: *Taco de kebab*, ${euros(P('taco-kebab').precio)}\n• Si quieres menú completo con patatas y bebida: *Menú Durum*, ${euros(P('menu-durum').precio)}\n• Para compartir: *Patatas deluxe con queso*, ${euros(6)}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'La especialidad'), tarjeta(P('menu-durum')), tarjeta(P('patatas-deluxe'), 6, 'Con queso')], op: [lnk('Pedir por WhatsApp', waHref('Hola, quería hacer un pedido'), true)] });
+      return R(`La especialidad de la casa son los *tacos franceses* 🔥\n• Para estrenarte: *Taco de kebab*, ${euros(P('taco-kebab').precio)}\n• Si quieres menú completo con patatas y bebida: *Menú Durum*, ${euros(P('menu-durum').precio)}\n• Para compartir: *Patatas deluxe con queso*, ${euros(6)}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'La especialidad'), tarjeta(P('menu-durum')), tarjeta(P('patatas-deluxe'), 6, 'Con queso')], op: [btn('Ver todos los tacos', 'tacos'), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
     }
     if (/\b(barat\w*|economic\w*|poco dinero|menos de)\b/.test(t)) {
       const l = PLATOS.filter((p) => p.sec !== 'raciones').sort((a, b) => a.precio - b.precio).slice(0, 4);
@@ -305,8 +299,8 @@
     const sueltos = PLATOS.filter((p) => palabras.some((w) => norm(`${p.nombre} ${p.lleva || ''}`).split(' ').some((y) => y.startsWith(w.replace(/s$/, '')))));
     if (sueltos.length && sueltos.length <= 14) return lista('Esto es lo que tengo que encaja:', sueltos.slice(0, 8));
     if (/^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|holi|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te ayudo con la carta, los precios, el horario o cómo llegar. ¿Qué te apetece?`, { op: MENU_INICIO });
-    if (/\b(gracias|genial|perfecto|vale|ok|guay)\b/.test(t)) return R('¡A ti! Si te entra hambre, ya sabes dónde estamos 😄', { op: [lnk('Pedir por WhatsApp', waHref('Hola, quería hacer un pedido'), true)] });
-    return R(`Eso no lo sé responder con la información que tengo 🙏 Puedo ayudarte con la carta, los precios, el horario o cómo llegar. Si es otra cosa, pregúntalo al local por WhatsApp y te contestan ellos.`, { op: [...MENU_INICIO.slice(0, 3), lnk('Preguntar por WhatsApp', waHref(crudo.slice(0, 300)), true)] });
+    if (/\b(gracias|genial|perfecto|vale|ok|guay)\b/.test(t)) return R('¡A ti! Si te entra hambre, ya sabes dónde estamos 😄', { op: [btn('¿Dónde estáis?')] });
+    return R(`Eso no lo sé responder con la información que tengo 🙏 Puedo ayudarte con la carta, los precios, el horario o cómo llegar. Si es otra cosa, pregúntalo en el local o al *${TEL}*.`, { op: [...MENU_INICIO.slice(0, 3), lnk(`Llamar al ${TEL}`, telHref)] });
   }
 
   // ------------------------------------------------------------ interfaz del chat
@@ -366,7 +360,7 @@
     const esc = document.createElement('div'); esc.className = 'escribiendo'; esc.setAttribute('aria-label', 'Escribiendo'); esc.innerHTML = '<i></i><i></i><i></i>'; cuerpo.append(esc); baja();
     setTimeout(() => {
       esc.remove();
-      let r; try { r = responder(texto); } catch (err) { r = R(`Se me ha liado algo 😅 Pregúntalo al local por WhatsApp (${WA}) y te contestan.`, { op: [lnk('Abrir WhatsApp', waHref(texto), true)] }); }
+      let r; try { r = responder(texto); } catch (err) { r = R(`Se me ha liado algo 😅 Pregúntalo en el local o al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] }); }
       const m = { quien: 'bot', ...r }; historial.push(m); pinta(m); guarda(); baja(); ocupado = false;
     }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420);
   }

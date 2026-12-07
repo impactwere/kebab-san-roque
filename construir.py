@@ -31,9 +31,9 @@ def etiquetas(p: dict) -> str:
 
 
 def hueco_asistente() -> str:
-    """Tarjeta que cierra la rejilla de menús: invita a preguntar al asistente cuál pedir."""
+    """Tarjeta que cierra la rejilla de menús: invita a preguntar al asistente cuál elegir."""
     return ('<div class="plato-asis"><span class="plato-asis-ico">' + ico("in-chat") + '</span>'
-            '<h4>¿No sabes cuál pedir?</h4><p>El asistente te compara dos menús o te busca algo según lo que quieras gastar.</p>'
+            '<h4>¿No sabes cuál elegir?</h4><p>El asistente te compara dos menús o te busca algo según lo que quieras gastar.</p>'
             '<button type="button" class="btn" data-asis="¿Qué menú me recomiendas?">Preguntar<span class="solo-pc"> al asistente</span></button></div>')
 
 
@@ -43,7 +43,7 @@ def plato(p: dict) -> str:
         w, h = medidas(f'{p["foto"]}.webp')
         et = etiquetas(p)
         foto = (f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
-                f'{f"<div class=\"etqs\">{et}</div>" if et else ""}<span class="plato-mas" aria-hidden="true">{ico("in-mas")}</span></div>')
+                f'{f"<div class=\"etqs\">{et}</div>" if et else ""}<span class="plato-mas" aria-hidden="true">{ico("in-ver")}</span></div>')
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
     return (f'<article class="plato" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'

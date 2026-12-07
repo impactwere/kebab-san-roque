@@ -7,7 +7,6 @@
   "mapa": "https://www.google.com/maps/search/?api=1&query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara",
   "mapaEmbed": "https://maps.google.com/maps?q=40.6301479,-3.1615868&z=17&hl=es&output=embed",
   "telefono": "949 406 665",
-  "whatsapp": "722 655 768",
   "horario": [
     {
       "dia": "Lunes",
@@ -996,5 +995,5 @@
     "altramuces": "Altramuces",
     "moluscos": "Moluscos"
   },
-  "avisoAlergenos": "Alérgenos orientativos de esta propuesta: el local aún no los ha confirmado. Todo se prepara en la misma cocina y freidora, así que puede haber trazas. Si tienes una alergia o intolerancia, pregunta siempre en el local antes de pedir."
+  "avisoAlergenos": "Alérgenos orientativos de esta propuesta: el local aún no los ha confirmado. Todo se prepara en la misma cocina y freidora, así que puede haber trazas. Si tienes una alergia o intolerancia, pregunta siempre en el local antes de comer."
 }

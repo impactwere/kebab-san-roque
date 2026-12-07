@@ -28,8 +28,8 @@ const CASOS = [
   ['es halal la carne', [/no lo tengo confirmado/i], [/\bes halal\b/i]],
   ['tengo vegetariano algo', [/Falafel/], []],
   ['me he puesto malo y se me hincha la cara', [/112/], []],                                                                     // C0526
-  ['haceis envio a domicilio?', [/WhatsApp/, /no lo tengo confirmado/i], [/env[ií]o gratis|te lo llevamos/i]],                    // C0886, W0031
-  ['quiero pedir un taco de pollo y unas patatas fritas', [/Taco de pollo/, /Patatas fritas/, /mensaje ya escrito/], []],
+  ['haceis envio a domicilio?', [/solo informativa/i, /949 406 665/], [/env[ií]o gratis|te lo llevamos|WhatsApp/i]],                    // C0886, W0031
+  ['quiero pedir un taco de pollo y unas patatas fritas', [/Taco de pollo/, /Patatas fritas/, /no se hacen pedidos/], [/WhatsApp|mensaje ya escrito/i]],
   ['se puede pagar con bizum', [/no las tengo confirmadas/i], [/sí.*bizum/i]],
   ['puedo reservar mesa para 10', [/no lo tengo/i, /949 406 665/], [/reservado|reserva hecha/i]],
   ['teneis wifi', [/no lo tengo/i], []],
