@@ -864,3 +864,23 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
 }
 @media (max-width: 720px) { .solo-pc { display: none; } }
 .plato-asis { background-color: #1d120f; }
+/* taco francés: en el ordenador la foto arriba y fija mientras se lee la lista */
+@media (min-width: 1021px) {
+  .taco-sec { overflow: clip; }
+  .taco-grid { align-items: start; }
+  .taco-foto { position: sticky; top: 112px; }
+}
+/* pie en el móvil: dos columnas, más corto */
+@media (max-width: 720px) {
+  .pie { padding-top: 40px; font-size: 14px; }
+  .pie-in { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  .pie-marca { grid-column: 1 / -1; }
+  .pie ul li { min-height: 40px; }
+  .pie ul li > a { min-height: 44px; }
+  .pie-legal { margin-top: 24px; }
+}
+.extra .pr { white-space: nowrap; }
+@media (max-width: 720px) {
+  .extra { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
+  .extra .pr { padding-left: 32px; }
+}
