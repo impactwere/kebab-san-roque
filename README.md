@@ -38,7 +38,9 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
 - **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
 - **Vídeo:** `node pruebas/video-fijo.mjs http://127.0.0.1:8795 salida.mp4` hace el recorrido fotograma a fotograma
   (30 fps siempre, aunque el PC vaya cargado; tarda unos 9 min) y `VELOCIDAD=1 python ../Vídeos/montaje/montar.py salida.mp4
-  ../Vídeos/Kebab-San-Roque-web.mp4` le pone la música y la tarjeta final. `pruebas/video.mjs` graba en tiempo real (más
+  ../Vídeos/Kebab-San-Roque-web.mp4` le pone la música y la tarjeta final. Versión vertical del móvil (1080×1920, con los toques
+  marcados): `node pruebas/video-movil.mjs http://127.0.0.1:8795 movil.mp4` y `FORMATO=vertical VELOCIDAD=1 python
+  ../Vídeos/montaje/montar.py movil.mp4 ../Vídeos/Kebab-San-Roque-web-movil.mp4` (tarjeta: `node cierre.mjs vertical`). `pruebas/video.mjs` graba en tiempo real (más
   rápido de hacer, pero se entrecorta si el PC está ocupado; se monta con la velocidad por defecto, 1,25).
 
 ## Pruebas
