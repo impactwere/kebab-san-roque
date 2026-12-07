@@ -863,3 +863,4 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
   .extra .pr { font-size: 19px; }
 }
 @media (max-width: 720px) { .solo-pc { display: none; } }
+.plato-asis { background-color: #1d120f; }
