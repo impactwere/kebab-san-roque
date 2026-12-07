@@ -31,7 +31,10 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   móvil/tableta se esconde al bajar y vuelve al subir, con chips de sección (Ofertas, Tacos, Menús, Raciones…).
 - **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030).
 - **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
-- **Vídeo:** `node pruebas/video.mjs http://127.0.0.1:8795 salida.mp4 [--movil]` graba un recorrido de la web.
+- **Vídeo:** `node pruebas/video-fijo.mjs http://127.0.0.1:8795 salida.mp4` hace el recorrido fotograma a fotograma
+  (30 fps siempre, aunque el PC vaya cargado; tarda unos 9 min) y `VELOCIDAD=1 python ../Vídeos/montaje/montar.py salida.mp4
+  ../Vídeos/Kebab-San-Roque-web.mp4` le pone la música y la tarjeta final. `pruebas/video.mjs` graba en tiempo real (más
+  rápido de hacer, pero se entrecorta si el PC está ocupado; se monta con la velocidad por defecto, 1,25).
 
 ## Pruebas
 ```
