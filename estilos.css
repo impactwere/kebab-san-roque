@@ -702,3 +702,88 @@ dialog.sale .ubi-c { animation: ficha-sale .2s ease-in forwards; }
 .por-ver { opacity: 0; transform: translateY(22px) scale(.98); }
 .por-ver.visto { opacity: 1; transform: none; transition: opacity .55s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms), transform .65s cubic-bezier(.2, .8, .2, 1) var(--d, 0ms); }
 .plato.por-ver.visto:hover { transform: translateY(-4px); transition-delay: 0ms; }
+
+/* ---- tanda 4: pulido de la ficha y de «Cómo llegar» ---- */
+.f-info-movil { display: none; }
+.f-pasar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; }
+.f-num { display: none; }
+.f-tiras { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; justify-content: safe center; scroll-snap-type: x proximity; }
+.f-tiras::-webkit-scrollbar { display: none; }
+.f-tiras button { flex: 0 0 auto; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 13px; overflow: hidden; cursor: pointer; background: var(--crema); opacity: .55; outline: 2px solid transparent; outline-offset: 2px; transition: opacity .2s, transform .2s, outline-color .2s; scroll-snap-align: center; }
+.f-tiras button:hover { opacity: .9; transform: translateY(-2px); }
+.f-tiras button[aria-current="true"] { opacity: 1; outline-color: var(--rojo); }
+.f-tiras img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f-info-pc > div { background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .04), 0 10px 24px -18px rgba(60, 30, 10, .35); }
+
+/* total y botón de pedir: más presencia */
+@media (min-width: 721px) { .f-pedir { position: relative; } }
+.f-pedir { overflow: hidden; isolation: isolate; }
+.f-pedir::before { z-index: -1; }
+.f-pedir::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 140% at 0% 0%, rgba(255, 176, 59, .22), transparent 55%); pointer-events: none; }
+.f-wa { box-shadow: 0 10px 24px -10px rgba(18, 128, 63, .8); }
+.f-wa:hover { transform: translateY(-2px); }
+
+/* chips: estado elegido más claro */
+.chip[aria-pressed="true"] { box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .55); }
+.chips.extras .chip[aria-pressed="true"]::after { content: "✓"; margin-left: 6px; font-weight: 900; }
+
+/* «Cómo llegar»: foto arriba y logo montado sobre ella */
+.ubi-c { width: min(460px, calc(100vw - 32px)); overflow: hidden; padding-top: 0; }
+.ubi-foto { position: relative; height: 150px; margin: 0 -26px -44px; }
+.ubi-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 62%; display: block; }
+.ubi-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 8, .15) 30%, var(--papel) 100%); }
+dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 1); }
+.ubi-cab { position: relative; }
+.ubi-cab .sello-logo { width: 64px; height: 64px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
+.ubi-c > .cerrar { top: 12px; }
+.ubi-acc .btn { flex-direction: row; gap: 10px; white-space: nowrap; }
+.ubi-acc .btn small { font-weight: 600; opacity: .8; font-size: 13px; }
+.ubi-resenas { background: linear-gradient(135deg, #2a1712, var(--tinta)); position: relative; overflow: hidden; }
+.ubi-resenas::after { content: "★"; position: absolute; right: -10px; bottom: -34px; font-size: 130px; line-height: 1; color: rgba(255, 176, 59, .08); pointer-events: none; }
+
+@media (max-width: 720px) {
+  .f-info-pc, .f-tiras { display: none; }
+  .f-info-movil { display: grid; }
+  .f-num { display: inline; justify-self: center; align-self: center; }
+  .ubi-c { width: 100%; padding-top: 0; }
+  .ubi-cab b { font-size: 24px; }
+  .ubi-estado { font-size: 13.5px; }
+  .ubi-foto { margin: 0 -18px -44px; height: 130px; }
+}
+.ubi-foto { overflow: hidden; }
+.ubi-foto::after { inset: -2px; background: linear-gradient(180deg, rgba(20, 10, 8, .1) 25%, rgba(251, 246, 238, .85) 78%, var(--papel) 92%); }
+.ubi-foto img { object-position: 78% 58%; }
+@media (max-width: 720px) {
+  .chips.extras { display: grid; grid-template-columns: 1fr 1fr; }
+  .chips.extras .chip { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; row-gap: 3px; align-content: center; justify-items: start; min-height: 58px; padding: 8px 12px; border-radius: 16px; text-align: left; font-size: 14.5px; line-height: 1.15; }
+  .chips.extras .chip svg.ico { grid-row: 1 / 3; align-self: center; width: 20px; height: 20px; }
+  .chips.extras .chip small { font-size: 12.5px; }
+  .chips.extras .chip[aria-pressed="true"]::after { position: absolute; right: 10px; top: 8px; margin: 0; font-size: 12px; }
+  .chips.extras .chip { position: relative; }
+}
+/* «¿Dudas?» como botón suave, y la info en dos columnas compactas en el móvil */
+.f-asis { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 14px; border-radius: 14px; background: rgba(211, 32, 46, .06); text-decoration: none; text-align: left; transition: background-color .2s, transform .2s; }
+.f-asis:hover { background: rgba(211, 32, 46, .11); }
+.f-asis:active { transform: scale(.98); }
+.f-asis::after { content: "→"; margin-left: auto; color: var(--rojo); font-weight: 800; transition: transform .2s; }
+.f-asis:hover::after { transform: translateX(3px); }
+@media (max-width: 720px) {
+  .f-info-movil { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .f-info-movil > div { padding: 12px; font-size: 13px; flex-direction: column; gap: 6px; }
+  .f-info-movil b { font-size: 14px; }
+}
+.f-asis { box-sizing: border-box; }
+.ficha-c:focus, .ubi-c:focus { outline: none; }
+.f-tiras { position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 18px), transparent); padding-inline: 14px; scroll-behavior: smooth; }
+/* chat: etiqueta pequeña en las tarjetas y flecha de «ver ficha» */
+.etq-mini { display: inline-block; vertical-align: 2px; margin-left: 4px; padding: 3px 7px; border-radius: 999px; font: 800 11px/1 var(--f-texto); font-style: normal; letter-spacing: .03em; text-transform: uppercase; color: var(--t); background: linear-gradient(135deg, var(--a), var(--b)); }
+:where(.etq-mini) { --a: #ffe27a; --b: #f5ad0b; --t: #2a1a00; }
+.tarjeta { position: relative; }
+.tarjeta .pr { transition: transform .2s; }
+.tarjeta:hover .pr { transform: translateX(-3px); }
+@media (max-width: 1020px) { .cab.recogida { transform: translateY(var(--recoge, -64px)); } }
+@media (max-width: 1020px) {
+  .secc-movil { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); scroll-padding-inline: 16px; }
+  .secc-movil a { transition: background-color .25s, color .25s, transform .2s; }
+  .secc-movil a:active { transform: scale(.95); }
+}

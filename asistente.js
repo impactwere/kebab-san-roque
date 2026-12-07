@@ -330,6 +330,8 @@
         b.setAttribute('aria-label', `Ver la ficha de ${x.nombre}`);
         if (x.foto) { const i = document.createElement('img'); i.src = `img/${x.foto}.webp`; i.alt = ''; i.width = 52; i.height = 52; b.append(i); } else { const s = document.createElement('span'); s.className = 'sinfoto'; s.textContent = '🌯'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
         const tx = document.createElement('span'); const n = document.createElement('b'); n.textContent = x.nombre; tx.append(n);
+        const et = (P(x.id)?.etiquetas || [])[0], etd = et && F.etiquetas?.[et];
+        if (etd) { const e = document.createElement('i'); e.className = `etq-mini etq-${et}`; e.textContent = etd.txt; n.append(' ', e); }
         if (x.nota) { const s = document.createElement('small'); s.textContent = x.nota; tx.append(s); }
         const pr = document.createElement('span'); pr.className = 'pr'; pr.textContent = euros(x.precio);
         b.append(tx, pr); b.addEventListener('click', () => { if (window.__abreFicha) { if (matchMedia('(max-width: 720px)').matches) cerrar(false); window.__abreFicha(x.id, b); } else irA(`p-${x.id}`); }); c.append(b);

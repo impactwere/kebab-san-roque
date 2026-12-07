@@ -62,9 +62,11 @@
         <div class="f-foto"><img src="img/${esc(p.foto)}.webp" alt="${esc(p.nombre)}" width="720" height="720">${(p.etiquetas || []).length ? `<div class="etqs">${etiquetas(p)}</div>` : ''}</div>
         <div class="f-pasar">
           <button type="button" data-ir="${ant.id}" aria-label="Anterior: ${esc(ant.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span>${i + 1} / ${hermanos.length}</span>
+          <span class="f-num">${i + 1} / ${hermanos.length}</span>
+          <div class="f-tiras" role="group" aria-label="Más platos de ${esc(SECC[p.sec] || 'esta sección')}">${hermanos.map((x) => `<button type="button" data-ir="${x.id}" ${x === p ? 'aria-current="true"' : ''} aria-label="${esc(x.nombre)}" title="${esc(x.nombre)}"><img src="img/${esc(x.foto)}.webp" alt="" width="56" height="56" loading="lazy"></button>`).join('')}</div>
           <button type="button" data-ir="${sig.id}" aria-label="Siguiente: ${esc(sig.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+        ${info('f-info-pc')}
       </div>
       <div class="f-txt">
         <span class="f-sec">${esc(SECC[p.sec] || '')}</span>
@@ -79,10 +81,7 @@
           <a class="btn btn-wa f-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>Pedir por WhatsApp</a>
         </div>
         <button type="button" class="f-asis" data-pregunta="${esc(p.nombre)}">${ico('in-chat')}¿Dudas? Pregunta al asistente por este plato</button>
-        <div class="f-info">
-          <div>${ico('in-recoger')}<span><b>Para recoger</b>Pide por WhatsApp y pásate por la calle San Roque, 1</span></div>
-          <div>${ico('in-reloj')}<span><b>Hoy</b><span class="f-hoy">${esc(hoyTxt())}</span></span></div>
-        </div>
+        ${info('f-info-movil')}
         ${(p.ingredientes || []).length ? `<div class="f-bloque"><h3>${ico('in-ingredientes')}Qué lleva</h3><ul class="f-lleva">${p.ingredientes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         <div class="f-bloque f-alerg"><h3>${ico('in-aviso')}Alérgenos</h3>
           ${al.length ? `<ul>${al.map((a) => `<li>${ico(`al-${a}`)}<span>${esc(F.alergenos[a])}</span></li>`).join('')}</ul>` : '<p class="f-sin">No lleva ninguno de los 14 alérgenos principales en su receta.</p>'}
@@ -92,6 +91,14 @@
       </div>`;
     actualiza();
     caja.scrollTop = 0;
+    const tira = $('.f-tiras', caja), yo = tira && $('[aria-current]', tira);
+    if (yo) tira.scrollLeft = yo.offsetLeft - tira.clientWidth / 2 + yo.offsetWidth / 2;
+  }
+  function info(cl) {
+    return `<div class="f-info ${cl}">
+          <div>${ico('in-recoger')}<span><b>Para recoger</b>Pide por WhatsApp y pásate por la calle San Roque, 1</span></div>
+          <div>${ico('in-reloj')}<span><b>Hoy</b><span class="f-hoy">${esc(hoyTxt())}</span></span></div>
+        </div>`;
   }
   function hoyTxt() {
     const e = window.__estadoSanRoque ? window.__estadoSanRoque() : null;
@@ -218,6 +225,8 @@
     const m = secc && $('a[aria-current="true"]', secc);
     if (m && secc.scrollWidth > secc.clientWidth) secc.scrollTo({ left: m.offsetLeft - (secc.clientWidth - m.offsetWidth) / 2, behavior: quieto() ? 'auto' : 'smooth' });
   }
+  const mideCab = () => { const fila = $('.cab-in'); if (cab && fila) cab.style.setProperty("--recoge", `-${fila.offsetHeight - 8}px`); };
+  mideCab(); addEventListener('resize', mideCab);
   function alScroll() {
     pend = false;
     const y = scrollY, alto = (cab?.offsetHeight || 70) + 40;
