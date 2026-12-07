@@ -892,3 +892,12 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
 /* corte en diagonal entre las ofertas (oscuras) y el taco (claro) */
 .ofertas { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(28px, 4vw, 56px))); padding-bottom: calc(clamp(72px, 9vw, 120px) + 24px); }
 @media (max-width: 720px) { .ofertas { padding-bottom: 76px; } }
+/* microinteracciones que faltaban */
+.barra-movil a { transition: transform .12s ease, background-color .2s ease; }
+.barra-movil a:active { transform: scale(.95); }
+.extra { transition: transform .2s ease, box-shadow .2s ease; }
+.extra:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -16px rgba(27, 18, 16, .5); }
+.plato-asis-ico { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.plato-asis:hover .plato-asis-ico { transform: rotate(-8deg) scale(1.08); }
+.pie-in a, .opiniones .btn { transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+@media (prefers-reduced-motion: reduce) { .extra:hover, .plato-asis:hover .plato-asis-ico { transform: none; } }
