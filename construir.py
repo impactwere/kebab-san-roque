@@ -22,19 +22,13 @@ def medidas(ruta: str) -> tuple[int, int]:
 
 
 def plato(p: dict) -> str:
-    foto = giro = ""
-    if p.get("render"):
-        ruta = f'3d/{p["render"]}.webp'
-        w, h = medidas(ruta)
-        con_giro = p.get("giro") and (AQUI / "img" / "3d" / f'giro-{p["render"]}.webp').exists()
-        giro = f' data-giro="img/3d/giro-{p["render"]}.webp"' if con_giro else ""
-        foto = (f'<div class="plato-foto"{giro}><img src="img/{ruta}" alt="{e(p["nombre"])}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>')
-    elif p.get("foto"):
+    foto = ""
+    if p.get("foto"):
         w, h = medidas(f'{p["foto"]}.webp')
-        foto = f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="{e(p["nombre"])}" width="{w}" height="{h}" loading="lazy"></div>'
+        foto = f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="{e(p["nombre"])}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
-    return (f'<article class="plato{" con-giro" if giro else ""}" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4>{e(p["nombre"])}</h4>{lleva}</div>'
+    return (f'<article class="plato" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4>{e(p["nombre"])}</h4>{lleva}</div>'
             f'<span class="pr">{euros(p["precio"])}{var}</span></article>')
 
 
@@ -70,9 +64,6 @@ def estampa(txt: str, marca: str, contenido: str) -> str:
 pagina = (AQUI / "index.html").read_text(encoding="utf-8")
 for marca, contenido in (("tacos", tacos()), ("carta", carta()), ("horario", horario())):
     pagina = estampa(pagina, marca, contenido)
-# animaciones escritas a mano (ofertas, taco): data-giro solo si la hoja existe; si no, data-giro-falta (se recupera al renderizarla)
-pagina = re.sub(r'data-giro(?:-falta)?="(img/3d/[^"]+)"',
-                lambda m: f'data-giro{"" if (AQUI / m.group(1)).exists() else "-falta"}="{m.group(1)}"', pagina)
 (AQUI / "index.html").write_text(pagina, encoding="utf-8")
 
 publica = {k: v for k, v in F.items() if not k.startswith("_") and k != "porConfirmar"}
@@ -85,17 +76,10 @@ print("Web construida:", sum(len(s["platos"]) for s in F["secciones"]), "platos"
 import sys
 if "--compartir" in sys.argv:
     from PIL import ImageDraw, ImageFilter, ImageFont
-    lienzo = Image.new("RGB", (1200, 630), (20, 13, 11))
-    halo = Image.new("L", (1200, 630), 0)
-    ImageDraw.Draw(halo).ellipse((560, 20, 1180, 700), fill=170)
-    lienzo.paste(Image.new("RGB", (1200, 630), (255, 107, 26)), (0, 0), halo.filter(ImageFilter.GaussianBlur(110)))
-    def pega(nombre, alto, xy):
-        im = Image.open(AQUI / "img" / "3d" / f"{nombre}.webp").convert("RGBA")
-        im = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
-        lienzo.paste(im, xy, im)
-    pega("espada-foto", 600, (820, 30))
-    pega("fritas", 250, (1010, 380))
-    pega("taco", 420, (560, 250))
+    # la foto del bodegón (Imágenes/fotos-chatgpt/compartir.jpg) con el texto encima, a la izquierda oscurecida
+    lienzo = Image.open(AQUI.parent / "Imágenes" / "fotos-chatgpt" / "compartir.jpg").convert("RGB").resize((1200, 630), Image.LANCZOS)
+    sombra = Image.linear_gradient("L").rotate(90).resize((1200, 630))   # 255 a la izquierda → 0 a la derecha
+    lienzo.paste(Image.new("RGB", (1200, 630), (14, 9, 7)), (0, 0), sombra.point(lambda v: min(235, int(v * 1.25))))
     d = ImageDraw.Draw(lienzo)
     def fuente(n, t):
         for f in (n, "C:/Windows/Fonts/impact.ttf"):

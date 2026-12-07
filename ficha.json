@@ -62,7 +62,7 @@
           "id": "taco-kebab",
           "nombre": "Taco de kebab",
           "precio": 8.9,
-          "foto": "tacos-cartel",
+          "foto": "fotos/taco-kebab",
           "claves": [
             "taco kebab",
             "tacos kebab",
@@ -70,19 +70,17 @@
             "tacos franceses",
             "french tacos",
             "frensh tacos"
-          ],
-          "render": "taco"
+          ]
         },
         {
           "id": "taco-picada",
           "nombre": "Taco de carne picada",
           "precio": 9.9,
-          "foto": "m-tacos",
+          "foto": "fotos/taco-picada",
           "claves": [
             "carne picada",
             "picada"
-          ],
-          "render": "taco"
+          ]
         },
         {
           "id": "taco-salchicha",
@@ -92,7 +90,7 @@
             "salchicha",
             "salchichas"
           ],
-          "render": "taco"
+          "foto": "fotos/taco-salchicha"
         },
         {
           "id": "taco-nuggets",
@@ -103,7 +101,7 @@
             "taco nuggets",
             "tacos de nuggets"
           ],
-          "render": "taco"
+          "foto": "fotos/taco-nuggets"
         },
         {
           "id": "taco-pollo",
@@ -114,7 +112,7 @@
             "taco pollo",
             "tacos de pollo"
           ],
-          "render": "taco"
+          "foto": "fotos/taco-pollo"
         },
         {
           "id": "taco-atun",
@@ -125,7 +123,7 @@
             "taco de atun",
             "tacos de atun"
           ],
-          "render": "taco"
+          "foto": "fotos/taco-atun"
         }
       ]
     },
@@ -139,113 +137,101 @@
           "nombre": "Menú Kebab",
           "precio": 6.9,
           "lleva": "Pollo, ternera o mixto · patatas y bebida",
-          "foto": "m-kebab",
+          "foto": "fotos/menu-kebab",
           "claves": [
             "menu kebab",
             "kebab"
-          ],
-          "render": "kebab",
-          "giro": true
+          ]
         },
         {
           "id": "menu-durum",
           "nombre": "Menú Durum",
           "precio": 7.9,
           "lleva": "Pollo, ternera o mixto · patatas y bebida",
-          "foto": "m-durum",
+          "foto": "fotos/menu-durum",
           "claves": [
             "durum",
             "dürüm",
             "durum kebab",
             "rollo"
-          ],
-          "render": "durum",
-          "giro": true
+          ]
         },
         {
           "id": "menu-box",
           "nombre": "Menú Box",
           "precio": 6.5,
           "lleva": "Patatas con pollo, ternera o mixto · bebida",
-          "foto": "m-box",
+          "foto": "fotos/menu-box",
           "claves": [
             "box",
             "kebab box",
             "caja"
-          ],
-          "render": "box",
-          "giro": true
+          ]
         },
         {
           "id": "menu-plato",
           "nombre": "Menú Plato",
           "precio": 9.5,
           "lleva": "Pollo, ternera o mixto · ensalada, patatas y bebida",
-          "foto": "m-plato",
+          "foto": "fotos/menu-plato",
           "claves": [
             "plato",
             "plato kebab",
             "plato combinado"
-          ],
-          "render": "plato"
+          ]
         },
         {
           "id": "carne-patatas",
           "nombre": "Carne con patatas",
           "precio": 8.5,
           "lleva": "Pollo, ternera o mixto · patatas y bebida",
-          "foto": "m-carne-patatas",
+          "foto": "fotos/carne-patatas",
           "claves": [
             "carne con patatas",
             "carne patatas"
-          ],
-          "render": "carne-patatas"
+          ]
         },
         {
           "id": "menu-falafel",
           "nombre": "Menú Falafel",
           "precio": 7.9,
           "lleva": "Falafel · patatas y bebida",
-          "foto": "m-falafel",
+          "foto": "fotos/menu-falafel",
           "claves": [
             "menu falafel",
             "falafel"
-          ],
-          "render": "falafel-menu"
+          ]
         },
         {
           "id": "pizza",
           "nombre": "Pizza kebab",
           "precio": 8.0,
           "lleva": "Kebab de pollo, ternera o mixto, champiñones, pimiento y queso",
-          "foto": "m-pizza",
+          "foto": "fotos/pizza-kebab",
           "claves": [
             "pizza",
             "pizza kebab",
             "pizzas"
-          ],
-          "render": "pizza",
-          "giro": true
+          ]
         },
         {
           "id": "pizza-turca",
           "nombre": "Pizza turca",
           "precio": 8.5,
           "lleva": "Pollo o ternera · patatas y bebida",
-          "foto": "m-pizza-turca",
+          "foto": "fotos/pizza-turca",
           "claves": [
             "pizza turca",
             "lahmacun",
             "turca"
-          ],
-          "render": "pizza-turca"
+          ]
         },
         {
           "id": "menu-hamburguesa",
           "nombre": "Menú Hamburguesa",
           "precio": 6.9,
           "lleva": "De pollo o ternera · patatas y bebida. Doble: 7,90 €",
-          "foto": "m-hamburguesa",
+          "foto": "fotos/menu-hamburguesa",
           "claves": [
             "hamburguesa",
             "burger",
@@ -260,33 +246,29 @@
                 "hamburguesa doble"
               ]
             }
-          ],
-          "render": "hamburguesa",
-          "giro": true
+          ]
         },
         {
           "id": "menu-pollo-frito",
           "nombre": "Menú Pollo frito",
           "precio": 9.9,
           "lleva": "4 piezas de pollo · patatas, bebida, salsas y ensalada",
-          "foto": "m-pollo-frito",
+          "foto": "fotos/menu-pollo-frito",
           "claves": [
             "pollo frito",
             "menu pollo"
-          ],
-          "render": "pollo-frito"
+          ]
         },
         {
           "id": "menu-alitas",
           "nombre": "Menú Alitas",
           "precio": 8.9,
           "lleva": "6 alitas de pollo · patatas, ensalada y bebida",
-          "foto": "m-alitas",
+          "foto": "fotos/menu-alitas",
           "claves": [
             "menu alitas",
             "menu de alitas"
-          ],
-          "render": "alitas-menu"
+          ]
         }
       ]
     },
@@ -299,7 +281,7 @@
           "id": "patatas-fritas",
           "nombre": "Patatas fritas",
           "precio": 3.5,
-          "foto": "r-fritas",
+          "foto": "fotos/patatas-fritas",
           "claves": [
             "patatas fritas",
             "patatas",
@@ -313,15 +295,13 @@
                 "con queso"
               ]
             }
-          ],
-          "render": "fritas",
-          "giro": true
+          ]
         },
         {
           "id": "patatas-deluxe",
           "nombre": "Patatas deluxe",
           "precio": 5.0,
-          "foto": "r-deluxe",
+          "foto": "fotos/patatas-deluxe",
           "claves": [
             "deluxe",
             "patatas deluxe"
@@ -334,14 +314,13 @@
                 "con queso"
               ]
             }
-          ],
-          "render": "deluxe"
+          ]
         },
         {
           "id": "patatas-bravas",
           "nombre": "Patatas bravas",
           "precio": 5.0,
-          "foto": "r-bravas",
+          "foto": "fotos/patatas-bravas",
           "claves": [
             "bravas",
             "patatas bravas"
@@ -354,117 +333,107 @@
                 "con queso"
               ]
             }
-          ],
-          "render": "bravas"
+          ]
         },
         {
           "id": "falafel",
           "nombre": "Falafel",
           "precio": 5.5,
           "lleva": "6 unidades",
-          "foto": "r-falafel",
+          "foto": "fotos/falafel",
           "claves": [
             "racion de falafel",
             "falafel"
-          ],
-          "render": "falafel"
+          ]
         },
         {
           "id": "jalapenos",
           "nombre": "Jalapeños verdes con queso",
           "precio": 6.0,
-          "foto": "r-jalapenos",
+          "foto": "fotos/jalapenos",
           "claves": [
             "jalapenos",
             "jalapeno",
             "jalapeños"
-          ],
-          "render": "jalapenos"
+          ]
         },
         {
           "id": "aros",
           "nombre": "Aros de cebolla",
           "precio": 5.0,
-          "foto": "r-aros",
+          "foto": "fotos/aros-cebolla",
           "claves": [
             "aros",
             "aros de cebolla",
             "cebolla"
-          ],
-          "render": "aros"
+          ]
         },
         {
           "id": "alitas",
           "nombre": "Alitas de pollo",
           "precio": 6.0,
           "lleva": "6 unidades",
-          "foto": "r-alitas",
+          "foto": "fotos/alitas",
           "claves": [
             "alitas",
             "racion de alitas"
-          ],
-          "render": "alitas"
+          ]
         },
         {
           "id": "nuggets",
           "nombre": "Nuggets de pollo",
           "precio": 5.0,
           "lleva": "8 unidades",
-          "foto": "r-nuggets",
+          "foto": "fotos/nuggets",
           "claves": [
             "nuggets",
             "nugget"
-          ],
-          "render": "nuggets"
+          ]
         },
         {
           "id": "tiras",
           "nombre": "Tiras de pollo",
           "precio": 6.5,
           "lleva": "10 unidades",
-          "foto": "r-tiras",
+          "foto": "fotos/tiras-pollo",
           "claves": [
             "tiras",
             "tiras de pollo",
             "tenders"
-          ],
-          "render": "tiras"
+          ]
         },
         {
           "id": "muslos",
           "nombre": "Muslos de pollo",
           "precio": 6.0,
           "lleva": "4 unidades",
-          "foto": "r-muslos",
+          "foto": "fotos/muslos-pollo",
           "claves": [
             "muslos",
             "muslo"
-          ],
-          "render": "muslos"
+          ]
         },
         {
           "id": "empanadas",
           "nombre": "Empanadas de atún",
           "precio": 5.0,
-          "foto": "r-empanadas",
+          "foto": "fotos/empanadas-atun",
           "claves": [
             "empanadas",
             "empanada",
             "empanadillas"
-          ],
-          "render": "empanadas"
+          ]
         },
         {
           "id": "calamares",
           "nombre": "Calamares",
           "precio": 6.5,
-          "foto": "r-calamares",
+          "foto": "fotos/calamares",
           "claves": [
             "calamares",
             "calamar",
             "rabas"
-          ],
-          "render": "calamares"
+          ]
         }
       ]
     }

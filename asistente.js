@@ -50,18 +50,6 @@
     }
     const fila = document.querySelector(`.horario tr[data-dia="${e.dia}"]`);
     if (fila) fila.classList.add('hoy');
-    // chispas de la brasa
-    const ch = $('#chispas');
-    if (ch && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (let i = 0; i < 16; i++) {
-        const s = document.createElement('span');
-        s.style.left = `${20 + Math.random() * 65}%`;
-        s.style.animationDelay = `${(Math.random() * 4.6).toFixed(2)}s`;
-        s.style.animationDuration = `${(3.6 + Math.random() * 2.4).toFixed(2)}s`;
-        s.style.setProperty('--dx', `${Math.round(Math.random() * 80 - 40)}px`);
-        ch.append(s);
-      }
-    }
     // cabecera sólida al salir de la portada
     const cab = $('#cab'), portada = $('#inicio');
     if (cab && portada && 'IntersectionObserver' in window) {
@@ -84,66 +72,6 @@
       pil.lastElementChild.textContent = e.abierto ? `Abierto hasta las ${e.hasta}` : 'Cerrado ahora';
       pil.hidden = false;
     }
-    hojas();
-  }
-
-  // ------------------------------------------------------------ animaciones por hojas de fotogramas (como en AJ7)
-  // .sprite: gira siempre que se ve (la espada de la portada). .sprite-hover[data-giro]: la imagen fija se cambia por la
-  // hoja al pasar el ratón; en pantallas táctiles, mientras la tarjeta está en el centro de la pantalla.
-  function hojas() {
-    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const N = 24, COLS = 6, FILAS = 4;
-    const pos = (k) => `${(k % COLS) * 100 / (COLS - 1)}% ${Math.floor(k / COLS) * 100 / (FILAS - 1)}%`;
-    const activas = new Set();
-    let t0 = 0;
-    function bucle(t) {
-      if (!activas.size) { t0 = 0; return; }
-      if (!t0) t0 = t;
-      for (const x of activas) {
-        const k = Math.floor((t - x.inicio) / (1000 / x.fps)) % N;
-        if (k !== x.k) { x.k = k; x.el.style.backgroundPosition = pos(k); }
-      }
-      requestAnimationFrame(bucle);
-    }
-    const arranca = (x) => { if (quieto || activas.has(x)) return; x.inicio = performance.now() - (x.k || 0) * (1000 / x.fps); activas.add(x); if (activas.size === 1) requestAnimationFrame(bucle); };
-    const para = (x) => activas.delete(x);
-    const carga = (url) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = url; });
-
-    // espada de la portada
-    document.querySelectorAll('.sprite[data-hoja]').forEach(async (el) => {
-      const url = el.dataset.hoja;
-      el.style.backgroundImage = `url("${url}")`;
-      el.style.backgroundPosition = pos(0);
-      const i = new Image(); i.src = url;
-      i.onload = () => el.style.setProperty('--ar', (i.naturalWidth / COLS) / (i.naturalHeight / FILAS));
-      const x = { el, fps: +el.dataset.fps || 12, k: 0 };
-      if ('IntersectionObserver' in window) new IntersectionObserver(([v]) => (v.isIntersecting ? arranca(x) : para(x))).observe(el);
-      else arranca(x);
-    });
-
-    // tarjetas con giro de 360°
-    const tactil = matchMedia('(hover: none)').matches;
-    document.querySelectorAll('[data-giro]').forEach((caja) => {
-      const hoja = document.createElement('div');
-      hoja.className = 'hoja';
-      hoja.setAttribute('aria-hidden', 'true');
-      caja.classList.add('sprite-hover');
-      caja.append(hoja);
-      const x = { el: hoja, fps: 14, k: 0 };
-      let lista = null;
-      const prepara = () => (lista ||= carga(caja.dataset.giro).then((ok) => { if (ok) { hoja.style.backgroundImage = `url("${caja.dataset.giro}")`; hoja.style.backgroundPosition = pos(0); } return ok; }));
-      const on = async () => { if (quieto || !(await prepara())) return; caja.classList.add('anima'); arranca(x); };
-      const off = () => { caja.classList.remove('anima'); para(x); x.k = 0; };
-      const zona = caja.closest('.plato, .oferta, .taco-foto') || caja;
-      if (!tactil) {
-        zona.addEventListener('pointerenter', on);
-        zona.addEventListener('pointerleave', off);
-        zona.addEventListener('focusin', on);
-        zona.addEventListener('focusout', off);
-      } else if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([v]) => (v.isIntersecting ? on() : off()), { rootMargin: '-35% 0px -35% 0px' }).observe(caja);
-      }
-    });
   }
 
   // ------------------------------------------------------------ índice de la carta
@@ -183,7 +111,7 @@
   const btn = (txt, decir) => ({ txt, decir: decir || txt });
   const lnk = (txt, href, wa) => ({ txt, href, wa });
   const MENU_INICIO = [btn('¿Qué me recomiendas?'), btn('¿Qué es un taco francés?'), btn('Precios de los tacos', 'tacos'), btn('¿Abrís hoy?'), btn('¿Dónde estáis?'), btn('Quiero hacer un pedido')];
-  const tarjeta = (p, precio, nota) => ({ id: p.id, nombre: p.nombre, foto: p.render ? `3d/${p.render}` : p.foto, precio: precio ?? p.precio, nota: nota ?? p.lleva ?? '' });
+  const tarjeta = (p, precio, nota) => ({ id: p.id, nombre: p.nombre, foto: p.foto, precio: precio ?? p.precio, nota: nota ?? p.lleva ?? '' });
 
   function horarioDe(t) {
     const e = estado();
@@ -221,7 +149,7 @@
   }
 
   function lista(titulo, platos, nota) {
-    return R(`${titulo}\n${platos.map((p) => `• *${p.nombre}*: ${euros(p.precio)}`).join('\n')}${nota ? `\n\n${nota}` : ''}`, { cards: platos.filter((p) => p.render || p.foto).slice(0, 3).map((p) => tarjeta(p)) });
+    return R(`${titulo}\n${platos.map((p) => `• *${p.nombre}*: ${euros(p.precio)}`).join('\n')}${nota ? `\n\n${nota}` : ''}`, { cards: platos.filter((p) => p.foto).slice(0, 3).map((p) => tarjeta(p)) });
   }
   const sec = (id) => PLATOS.filter((p) => p.sec === id);
   const P = (id) => PLATOS.find((p) => p.id === id);
