@@ -9,7 +9,7 @@ const CASOS = [
   ['cuanto cuesta el taco de pollo', [/Taco de pollo\*: 9,90/], []],
   ['precio taco kebab y patatas bravas con queso', [/Taco de kebab\*: 8,90/, /bravas con queso\*: 6,00/, /Total: 14,90/], []],          // C0568, C0882
   ['durum con doble carne', [/Menú Durum\*: 7,90/, /Doble carne\*: \+2,00/, /Total: 9,90/], []],                                       // C0561
-  ['2 menus kebab', [/2 × \*Menú Kebab\*: 6,90 € \(13,80 €\)/, /Total: 13,80/], []],
+  ['2 menus kebab', [/2 × \*Menú Kebab\*: 6,90\s€ \(13,80\s€\)/, /Total: 13,80/], []],
   ['hamburguesa doble', [/Hamburguesa doble\*: 7,90/], []],
   ['falafel', [/2 cosas/, /Menú Falafel/, /Falafel\*: 5,50/], []],
   ['que es un taco frances', [/tortilla/i, /plancha/i], []],
@@ -41,7 +41,7 @@ const CASOS = [
   ['qwerty asdf', [/no lo sé responder/i], []],
   ['<img src=x onerror=alert(1)>', [], []],
   // tanda 3: fichas, comparar, ingredientes, alérgenos orientativos, presupuesto y grupos
-  ['diferencia entre menu durum y menu kebab', [/Menú Kebab\* sale \*1,00 € más barato/, /Menú Durum/], []],
+  ['diferencia entre menu durum y menu kebab', [/Menú Kebab\* sale \*1,00\s€ más barato/, /Menú Durum/], []],
   ['taco de pollo o taco de kebab cual es mejor', [/plato estrella/, /más barato/], []],
   ['que lleva el menu box', [/Lleva:/, /patatas fritas/i, /Mejor precio/], []],
   ['alergenos del taco de atun', [/pescado/, /no te puedo asegurar/, /949 406 665/, /orientativa/], [/sin gluten|apto para/i]],           // C0595

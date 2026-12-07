@@ -10,7 +10,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const quieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const movil = () => matchMedia('(max-width: 720px)').matches;
-  const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
+  const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
   const waHref = (txt) => `https://wa.me/34${F.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ico = (n, c = 'ico') => `<svg class="${c}" aria-hidden="true"><use href="img/iconos.svg#${n}"/></svg>`;

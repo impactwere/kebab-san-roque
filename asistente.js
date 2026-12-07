@@ -12,7 +12,7 @@
   const TEL = F.telefono, WA = F.whatsapp;
   const telHref = `tel:+34${TEL.replace(/\D/g, '')}`;
   const waHref = (txt) => `https://wa.me/34${WA.replace(/\D/g, '')}?text=${encodeURIComponent(txt)}`;
-  const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
+  const euros = (x) => `${x.toFixed(2).replace('.', ',')} €`;
   const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const DIAS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
 
