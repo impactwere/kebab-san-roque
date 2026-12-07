@@ -16,7 +16,7 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'video-web-'));
 
 const b = await puppeteer.launch({ executablePath: process.env.CHROME, headless: true, args: ['--hide-scrollbars', '--autoplay-policy=no-user-gesture-required'] });
 const p = await b.newPage();
-await p.setViewport({ width: W, height: H, deviceScaleFactor: movil ? 2 : 1.5, isMobile: movil, hasTouch: movil });
+await p.setViewport({ width: W, height: H, deviceScaleFactor: Number(process.env.VIDEO_DSF) || (movil ? 2 : 1.5), isMobile: movil, hasTouch: movil });
 await p.goto(base + '/', { waitUntil: 'networkidle2' });
 await p.evaluate(() => document.fonts.ready);
 // todas las fotos cargadas antes de grabar (si no, alguna tarjeta sale vacía)
@@ -32,7 +32,7 @@ cdp.on('Page.screencastFrame', async (f) => {
   fotos.push({ ruta, t: f.metadata.timestamp });
   cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
 });
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: W * 1.5, maxHeight: H * 1.5, everyNthFrame: 1 });
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: W * (Number(process.env.VIDEO_DSF) || 1.5), maxHeight: H * (Number(process.env.VIDEO_DSF) || 1.5), everyNthFrame: 1 });
 
 // desplazamiento suave hasta un elemento (o px), en ms
 const baja = (dest, ms = 1400) => p.evaluate(async (dest, ms) => {

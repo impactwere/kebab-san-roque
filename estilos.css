@@ -449,10 +449,10 @@ svg.ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .etq::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); }
 .plato:hover .etq::after, .fila:hover .etq::after, .f-foto .etq::after { animation: brillo 1.1s ease-out; }
 .f-foto .etq::after { animation-delay: .35s; }
-.etq-nuevo { --a: #ff5a6e; --b: #d3202e; --t: #fff; }
+.etq-nuevo { --a: #d3202e; --b: #a8141f; --t: #fff; }
 .etq-nuevo svg.ico { animation: gira-chispa 2.6s ease-in-out infinite; }
-.etq-precio { --a: #4fd88a; --b: #12803f; --t: #fff; }
-.etq-picante { --a: #ff8a3d; --b: #d3202e; --t: #fff; }
+.etq-precio { --a: #0f7a3c; --b: #0b5f2f; --t: #fff; }
+.etq-picante { --a: #c2410c; --b: #9a2c06; --t: #fff; }
 .etq-sincarne { --a: #c6efb0; --b: #6cbf4b; --t: #11320a; }
 .etq-compartir { --a: #3a2a25; --b: #1b1210; --t: #fff; }
 .etq-hambre { --a: #ffb347; --b: #ff6b1a; --t: #2a0f00; }
@@ -618,14 +618,12 @@ dialog.sale .ubi-c { animation: ficha-sale .2s ease-in forwards; }
   .secc-movil a { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; color: rgba(255, 255, 255, .8); background: rgba(255, 255, 255, .07); text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; transition: background-color .3s, color .3s, transform .3s; }
   .secc-movil a[aria-current="true"] { background: #fff; color: var(--tinta); transform: scale(1.04); }
   .secc-movil a:active { transform: scale(.95); }
-  .cab.recogida { transform: translateY(-76px); }
   section[id] { scroll-margin-top: 64px; }
   .bloque[id], #b-extras { scroll-margin-top: 64px; }
 }
 
 /* ---------- móvil ---------- */
 @media (max-width: 720px) {
-  .cab.recogida { transform: translateY(-64px); }
   .ubi-btn { display: none; }
   .flotan { right: 12px; bottom: calc(12px + var(--barra)); }
   .etqs { left: 8px; top: 8px; gap: 4px; }
@@ -686,15 +684,10 @@ dialog.sale .ubi-c { animation: ficha-sale .2s ease-in forwards; }
   .fila .pr { font-size: 21px; }
 }
 /* contraste AA en las etiquetas con texto blanco y chips de sección de 44 px */
-.etq-nuevo { --a: #d3202e; --b: #a8141f; }
-.etq-precio { --a: #138a45; --b: #0b5f2f; }
-.etq-picante { --a: #c2410c; --b: #9a2c06; }
 @media (max-width: 1020px) {
   .secc-movil { padding-bottom: 6px; }
   .secc-movil a { min-height: 44px; padding: 0 15px; }
-  .cab.recogida { transform: translateY(-76px); }
 }
-.etq-precio { --a: #0f7a3c; --b: #0b5f2f; }
 .fila .etq { font-size: 11px; }
 @media (max-width: 720px) { .etq { font-size: 11px; padding: 4px 8px 4px 6px; letter-spacing: .02em; } }
 @media (max-width: 380px) { .etq { font-size: 11px; letter-spacing: 0; } .etq svg.ico { display: none; } }
@@ -718,8 +711,7 @@ dialog.sale .ubi-c { animation: ficha-sale .2s ease-in forwards; }
 /* total y botón de pedir: más presencia */
 @media (min-width: 721px) { .f-pedir { position: relative; } }
 .f-pedir { overflow: hidden; isolation: isolate; }
-.f-pedir::before { z-index: -1; }
-.f-pedir::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 140% at 0% 0%, rgba(255, 176, 59, .22), transparent 55%); pointer-events: none; }
+.f-pedir::before { z-index: -1; content: ""; position: absolute; inset: 0; background: radial-gradient(120% 140% at 0% 0%, rgba(255, 176, 59, .22), transparent 55%); pointer-events: none; }
 .f-wa { box-shadow: 0 10px 24px -10px rgba(18, 128, 63, .8); }
 .f-wa:hover { transform: translateY(-2px); }
 
