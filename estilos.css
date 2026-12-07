@@ -884,3 +884,11 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
   .extra { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; }
   .extra .pr { padding-left: 32px; }
 }
+/* ritmo vertical: menos aire entre secciones del mismo tono */
+.carta { padding-top: clamp(56px, 7vw, 96px); }
+@media (max-width: 720px) {
+  .ofertas, .taco-sec, .carta, .opiniones, .visita { padding-block: 56px; }
+}
+/* corte en diagonal entre las ofertas (oscuras) y el taco (claro) */
+.ofertas { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - clamp(28px, 4vw, 56px))); padding-bottom: calc(clamp(72px, 9vw, 120px) + 24px); }
+@media (max-width: 720px) { .ofertas { padding-bottom: 76px; } }
