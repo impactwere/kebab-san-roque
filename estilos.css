@@ -827,3 +827,9 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
 }
 .f-pedir .btn { white-space: nowrap; padding-inline: 16px; }
 @media (max-width: 720px) { .f-pedir .wa-mas { display: none; } .f-pedir .btn { max-width: none; } }
+.f-total b { white-space: nowrap; }
+@media (min-width: 721px) and (max-width: 1100px) {
+  .f-pedir { flex-wrap: wrap; }
+  .f-cant { margin-left: auto; }
+  .f-pedir .btn { flex: 1 1 100%; max-width: none; }
+}

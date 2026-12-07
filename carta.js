@@ -79,7 +79,7 @@
         ${(p.variantes || []).length ? `<div class="f-grupo"><h3>¿Cómo la quieres?</h3><div class="chips" role="group" aria-label="Variante"><button type="button" class="chip" data-var="" aria-pressed="true">Normal</button>${p.variantes.map((v) => `<button type="button" class="chip" data-var="${esc(v.nombre)}" aria-pressed="false">${esc(v.nombre[0].toUpperCase() + v.nombre.slice(1))} <small>${euros(v.precio)}</small></button>`).join('')}</div></div>` : ''}
         ${extras.length ? `<div class="f-grupo"><h3>Añade extras</h3><div class="chips extras" role="group" aria-label="Extras">${extras.map((x) => `<button type="button" class="chip" data-extra="${x.id}" aria-pressed="false">${ico(exIco[x.id] || 'in-mas')}${esc(x.nombre)} <small>+${euros(x.precio)}</small></button>`).join('')}</div></div>` : ''}
         <div class="f-pedir">
-          <div class="f-total"><span>Total</span><b>${euros(p.precio)}</b></div>
+          <div class="f-total"><span>Total</span><b aria-live="polite">${euros(p.precio)}</b></div>
           <div class="f-cant" role="group" aria-label="Cantidad"><button type="button" data-cant="-1" aria-label="Uno menos" disabled>−</button><output aria-live="polite">1</output><button type="button" data-cant="1" aria-label="Uno más">+</button></div>
           <a class="btn btn-wa f-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg><span>Pedir<span class="wa-mas"> por WhatsApp</span></span></a>
         </div>
