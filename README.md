@@ -19,9 +19,11 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
 - **Ficha de cada plato** (`carta.js`): al tocar una tarjeta o una fila de tacos se abre un diálogo (en el móvil, hoja que
   sube desde abajo y se cierra arrastrando): foto, etiquetas, precio, descripción, carne a elegir, extras con el total al
   momento, «Pedir por WhatsApp» con el mensaje escrito, «Pregunta al asistente», qué lleva, alérgenos con iconos (orientativos,
-  con aviso), «Te puede gustar» y flechas entre platos (también con ← →). `#plato-<id>` en la URL abre esa ficha.
+  con aviso), «Te puede gustar» y flechas entre platos (también con ← →, y en el móvil deslizando la foto a los lados).
+  En el ordenador, bajo la foto, miniaturas de la sección e info de recogida/horario. Cantidad (− 1 +) junto al total; el
+  mensaje de WhatsApp lleva la cantidad, la carne y los extras. `#plato-<id>` en la URL abre esa ficha.
 - **Cómo llegar:** botón flotante junto al asistente (y en la barra del móvil) que abre una ventana con abierto/cerrado,
-  horario de hoy, dirección, Google Maps, llamar y las reseñas de Google (dejar la tuya / leer opiniones).
+  horario de hoy (y desplegable con toda la semana), dirección, Google Maps, llamar y las reseñas de Google (dejar la tuya / leer opiniones).
 - **Etiquetas:** `etiquetas` de cada plato en `ficha.json` (estrella, nuevo, precio, picante, sincarne, compartir, hambre).
 - **Iconos:** `img/iconos.svg` (sprite de 34 iconos silueta: alérgenos `al-*`, etiquetas `et-*`, extras `ex-*`, info `in-*`).
   Hay un encargo para ChatGPT (`../Encargo iconos ChatGPT.md`) para sustituirlos por unos dibujados con los mismos nombres.

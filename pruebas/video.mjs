@@ -19,6 +19,8 @@ const p = await b.newPage();
 await p.setViewport({ width: W, height: H, deviceScaleFactor: movil ? 2 : 1.5, isMobile: movil, hasTouch: movil });
 await p.goto(base + '/', { waitUntil: 'networkidle2' });
 await p.evaluate(() => document.fonts.ready);
+// todas las fotos cargadas antes de grabar (si no, alguna tarjeta sale vacía)
+await p.evaluate(async () => { const imgs = [...document.images]; imgs.forEach((i) => (i.loading = 'eager')); await Promise.all(imgs.map((i) => (i.complete ? 0 : new Promise((ok) => { i.onload = i.onerror = ok; })))); });
 await espera(400);
 
 const cdp = await p.createCDPSession();
@@ -70,6 +72,7 @@ if (!movil) { await raton('#p-menu-kebab', 600); await raton('#p-menu-box', 600)
 await p.click('#p-menu-box .plato-foto').catch(() => {}); await espera(1300);
 await raton('[data-carne="Ternera"]', 300); await p.click('[data-carne="Ternera"]').catch(() => {}); await espera(600);
 await raton('[data-extra="doble-carne"]', 300); await p.click('[data-extra="doble-carne"]').catch(() => {}); await espera(900);
+await raton('[data-cant="1"]', 300); await p.click('[data-cant="1"]').catch(() => {}); await espera(800);
 await raton('.f-wa', 900);
 await p.evaluate(() => { const c = document.querySelector('#fichaC'); c.scrollTo({ top: c.scrollHeight * 0.55, behavior: 'smooth' }); }); await espera(1600);
 await p.keyboard.press('Escape'); await espera(700);
