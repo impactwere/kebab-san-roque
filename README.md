@@ -5,6 +5,8 @@ No es la web oficial del local: lleva un aviso arriba y no se indexa (`noindex`)
 enseña la carta con precios, el horario, el mapa y un asistente que responde en el navegador.
 
 - **Publicada:** https://impactwere.github.io/kebab-san-roque/
+- **Panel de gestión** (el dueño cambia platos, precios, fotos, ofertas, extras y horario con contraseña + verificación en dos pasos):
+  ver `PANEL.md`. Si está conectado (`conexion.js`), la web lee la carta del panel (`viva.js`) y `ficha.json` queda de reserva.
 - **Datos:** todo sale de `ficha.json` (carta, precios, horario, teléfonos). Tras cambiarla: `python construir.py`
   (estampa la carta y el horario en `index.html` y escribe `ficha.js` para el asistente).
 - **Asistente:** `asistente.js`, sin servidor ni IA externa. Aplica las reglas de `Memoria general` de restaurantes y webs

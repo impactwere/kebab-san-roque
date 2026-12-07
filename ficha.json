@@ -979,6 +979,10 @@
     }
   ],
   "etiquetas": {
+    "oferta": {
+      "txt": "Oferta",
+      "ico": "oferta"
+    },
     "estrella": {
       "txt": "Plato estrella",
       "ico": "estrella"

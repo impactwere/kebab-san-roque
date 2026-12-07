@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; img-src 'self' data: blob: https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="theme-color" content="#140d0b">
+<title>Gestión · Kebab San Roque</title>
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="cuerpo" id="cuerpo" hidden>
+
+<!-- Entrar -->
+<main class="tarjeta" id="v-entrar" hidden>
+  <div class="marca"><img src="../img/logo.svg" alt="" width="40" height="40"><div><b>Kebab San Roque</b><span>Gestión de la carta</span></div></div>
+  <h1>Entrar</h1>
+  <form id="f-entrar" novalidate>
+    <label for="e-correo">Correo</label>
+    <input id="e-correo" type="email" autocomplete="username" required maxlength="120">
+    <label for="e-clave">Contraseña</label>
+    <div class="clave"><input id="e-clave" type="password" autocomplete="current-password" required maxlength="200"><button type="button" class="ver-clave" data-ver="e-clave" aria-label="Enseñar la contraseña" aria-pressed="false">Ver</button></div>
+    <p class="aviso" role="alert" id="m-entrar"></p>
+    <button class="btn" type="submit">Entrar</button>
+  </form>
+  <button type="button" class="enlace" id="b-olvido">¿Has olvidado la contraseña?</button>
+  <form id="f-olvido" hidden novalidate>
+    <p>Te mandamos un correo con un enlace para poner una contraseña nueva.</p>
+    <label for="o-correo">Tu correo</label>
+    <input id="o-correo" type="email" autocomplete="username" required maxlength="120">
+    <p class="aviso" role="status" id="m-olvido"></p>
+    <button class="btn btn-2" type="submit">Enviar el enlace</button>
+  </form>
+</main>
+
+<!-- Activar la verificación en dos pasos (primera vez) -->
+<main class="tarjeta" id="v-alta" hidden>
+  <h1>Activa la verificación en dos pasos</h1>
+  <p class="sub">Además de la contraseña, cada vez que entres te pediremos un código de 6 cifras que sale en tu móvil. Así, aunque alguien sepa tu contraseña, no puede cambiar la carta.</p>
+  <ol class="pasos">
+    <li>Instala en el móvil <b>Google Authenticator</b> o <b>Microsoft Authenticator</b> (gratis).</li>
+    <li>En la app, pulsa <b>+</b> y <b>escanea este código</b>:
+      <div class="qr"><img id="a-qr" alt="Código QR para la app de verificación" width="200" height="200"></div>
+      <details><summary>¿No puedes escanearlo? Escribe esta clave</summary><code id="a-secreto" class="secreto"></code></details>
+    </li>
+    <li>Escribe aquí el código de 6 cifras que te sale en la app:</li>
+  </ol>
+  <form id="f-alta" novalidate>
+    <label for="a-codigo" class="sr">Código de 6 cifras</label>
+    <input id="a-codigo" class="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456">
+    <p class="aviso" role="alert" id="m-alta"></p>
+    <button class="btn" type="submit">Activar y entrar</button>
+  </form>
+  <button type="button" class="enlace" data-salir>Salir</button>
+</main>
+
+<!-- Código de cada vez -->
+<main class="tarjeta" id="v-codigo" hidden>
+  <h1>Código de verificación</h1>
+  <p class="sub">Abre tu app de verificación (Google o Microsoft Authenticator) y escribe el código de 6 cifras de <b>Kebab San Roque</b>.</p>
+  <form id="f-codigo" novalidate>
+    <label for="c-codigo" class="sr">Código de 6 cifras</label>
+    <input id="c-codigo" class="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="123456">
+    <p class="aviso" role="alert" id="m-codigo"></p>
+    <button class="btn" type="submit">Verificar</button>
+  </form>
+  <p class="nota">¿Has perdido el móvil? Pide a ImpactWere que te reinicie la verificación.</p>
+  <button type="button" class="enlace" data-salir>Salir</button>
+</main>
+
+<!-- Contraseña nueva -->
+<main class="tarjeta" id="v-clave" hidden>
+  <h1>Contraseña nueva</h1>
+  <form id="f-clave" novalidate>
+    <label for="n-clave">Contraseña nueva (mínimo 10 caracteres)</label>
+    <div class="clave"><input id="n-clave" type="password" autocomplete="new-password" minlength="10" required maxlength="200"><button type="button" class="ver-clave" data-ver="n-clave" aria-label="Enseñar la contraseña" aria-pressed="false">Ver</button></div>
+    <label for="n-clave2">Repítela</label>
+    <input id="n-clave2" type="password" autocomplete="new-password" minlength="10" required maxlength="200">
+    <p class="aviso" role="alert" id="m-clave"></p>
+    <button class="btn" type="submit">Guardar la contraseña</button>
+  </form>
+  <button type="button" class="enlace" id="b-clave-vuelve">Volver</button>
+</main>
+
+<!-- Sin permiso -->
+<main class="tarjeta" id="v-nopermiso" hidden>
+  <h1>Este correo no tiene permiso</h1>
+  <p class="sub">El panel solo está abierto a los correos autorizados por el local. Si crees que es un error, habla con ImpactWere.</p>
+  <button type="button" class="btn" data-salir>Salir</button>
+</main>
+
+<!-- Sin conexión configurada -->
+<main class="tarjeta" id="v-config" hidden>
+  <h1>Panel sin conectar</h1>
+  <p class="sub">Falta la dirección del servidor en <code>conexion.js</code>. Ver <code>PANEL.md</code>.</p>
+</main>
+
+<!-- Editor -->
+<div id="v-editor" hidden>
+  <header class="barra">
+    <div class="marca"><img src="../img/logo.svg" alt="" width="32" height="32"><div><b>Kebab San Roque</b><span id="quien"></span></div></div>
+    <nav class="pestanas" aria-label="Partes del panel">
+      <button type="button" data-tab="platos" aria-current="page">Platos</button>
+      <button type="button" data-tab="extras">Extras</button>
+      <button type="button" data-tab="horario">Horario</button>
+      <button type="button" data-tab="historial">Historial</button>
+    </nav>
+    <div class="barra-der">
+      <a class="btn btn-2 btn-peq" href="../" target="_blank" rel="noopener">Ver la web</a>
+      <button type="button" class="btn btn-2 btn-peq" id="b-menu-clave">Contraseña</button>
+      <button type="button" class="btn btn-2 btn-peq" data-salir>Salir</button>
+    </div>
+  </header>
+
+  <main class="hoja">
+    <section id="t-platos" class="tab">
+      <div id="semilla" class="aviso-caja" hidden>
+        <p>El panel aún no tiene carta. Empieza con la que hay ahora mismo en la web.</p>
+        <button type="button" class="btn" id="b-semilla">Cargar la carta actual</button>
+      </div>
+      <div id="secciones"></div>
+    </section>
+    <section id="t-extras" class="tab" hidden>
+      <h2>Extras</h2>
+      <p class="sub">Lo que se puede añadir a cualquier taco, durum o menú.</p>
+      <div id="extras" class="lista-simple"></div>
+    </section>
+    <section id="t-horario" class="tab" hidden>
+      <h2>Horario</h2>
+      <p class="sub">Si cierra pasada la medianoche, pon la hora de cierre tal cual (por ejemplo 00:30).</p>
+      <div id="horario" class="lista-simple"></div>
+    </section>
+    <section id="t-historial" class="tab" hidden>
+      <h2>Historial</h2>
+      <p class="sub">Cada vez que guardas queda la versión anterior. Puedes recuperar una y, si te convence, guardarla.</p>
+      <ul id="historial" class="historial"></ul>
+    </section>
+  </main>
+
+  <div class="guardar" id="guardar" role="region" aria-label="Guardar cambios">
+    <p id="estado" role="status">Todo guardado</p>
+    <button type="button" class="btn btn-2" id="b-descartar" hidden>Descartar</button>
+    <button type="button" class="btn" id="b-guardar" disabled>Guardar cambios</button>
+  </div>
+</div>
+
+<!-- Editar un plato -->
+<dialog id="d-plato" aria-labelledby="dp-titulo">
+  <form id="f-plato" method="dialog" novalidate>
+    <header class="d-cab"><h2 id="dp-titulo">Plato</h2><button type="button" class="cerrar" data-cierra aria-label="Cerrar">✕</button></header>
+    <div class="d-cuerpo">
+      <div class="foto-edit">
+        <div class="foto-prev"><img id="p-foto-img" alt="" width="160" height="160"><span id="p-foto-no">Sin foto</span></div>
+        <div>
+          <label class="btn btn-2 btn-peq subir" for="p-foto">Cambiar foto</label>
+          <input id="p-foto" type="file" accept="image/*" class="sr">
+          <p class="nota">Se recorta en cuadrado y se aligera sola. Mejor con el plato en el centro.</p>
+          <p class="aviso" role="status" id="m-foto"></p>
+        </div>
+      </div>
+      <label for="p-nombre">Nombre</label>
+      <input id="p-nombre" required maxlength="80">
+      <div class="dos">
+        <div><label for="p-precio">Precio (€)</label><input id="p-precio" inputmode="decimal" required maxlength="8" placeholder="8,90"></div>
+        <div><label for="p-antes">Precio antes <small>(opcional, se ve tachado)</small></label><input id="p-antes" inputmode="decimal" maxlength="8" placeholder="—"></div>
+      </div>
+      <fieldset class="etiquetas"><legend>Etiqueta <small>(solo una)</small></legend><div id="p-etiquetas" class="radios"></div></fieldset>
+      <label class="interruptor"><input type="checkbox" id="p-visible"> <span>Se ve en la web</span></label>
+      <label for="p-lleva">Línea corta <small>(sale bajo el nombre)</small></label>
+      <input id="p-lleva" maxlength="120" placeholder="Pollo, ternera o mixto · patatas y bebida">
+      <label for="p-desc">Descripción</label>
+      <textarea id="p-desc" rows="3" maxlength="600"></textarea>
+      <label for="p-ingr">Qué lleva <small>(uno por línea)</small></label>
+      <textarea id="p-ingr" rows="4" maxlength="1200"></textarea>
+      <label for="p-carnes">Carnes a elegir <small>(separadas por comas; vacío si no hay)</small></label>
+      <input id="p-carnes" maxlength="200" placeholder="Pollo, Ternera, Mixto">
+      <fieldset><legend>Alérgenos <small>(si no marcas nada, la web dirá «pregunta en el local»)</small></legend><div id="p-alergenos" class="checks"></div></fieldset>
+      <label class="interruptor"><input type="checkbox" id="p-extras"> <span>Admite extras</span></label>
+      <label for="p-claves">Palabras para el asistente <small>(cómo lo pide la gente, separadas por comas)</small></label>
+      <input id="p-claves" maxlength="300">
+      <p class="aviso" role="alert" id="m-plato"></p>
+    </div>
+    <footer class="d-pie">
+      <button type="button" class="btn btn-peligro" id="b-borrar">Borrar plato</button>
+      <button type="submit" class="btn">Listo</button>
+    </footer>
+  </form>
+</dialog>
+
+<p class="sr" aria-live="polite" id="anuncio"></p>
+</div>
+<noscript><p class="tarjeta">El panel necesita JavaScript.</p></noscript>
+<script src="../conexion.js"></script>
+<script src="../ficha.js"></script>
+<script src="supabase.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

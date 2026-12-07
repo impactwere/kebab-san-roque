@@ -8,12 +8,52 @@ from pathlib import Path
 from PIL import Image
 
 AQUI = Path(__file__).parent
+CARTA_PANEL = ("secciones", "extras", "etiquetas", "horario")  # lo que el dueño cambia desde el panel de gestión
+
+
+def bajar_del_panel() -> None:
+    """python construir.py --bajar: copia en ficha.json la carta que el dueño ha guardado en el panel (Supabase),
+    para que la versión estática de la web (la que se ve si el servidor no responde) quede igual."""
+    import urllib.request
+    con = (AQUI / "conexion.js").read_text(encoding="utf-8")
+    url = re.search(r"url:\s*'([^']*)'", con).group(1)
+    clave = re.search(r"clave:\s*'([^']*)'", con).group(1)
+    if not url:
+        raise SystemExit("conexion.js no tiene la dirección de Supabase")
+    pet = urllib.request.Request(f"{url}/rest/v1/carta?id=eq.1&select=datos,actualizado,autor",
+                                 headers={"apikey": clave, "Authorization": f"Bearer {clave}"})
+    filas = json.loads(urllib.request.urlopen(pet, timeout=20).read())
+    if not filas:
+        raise SystemExit("El panel aún no tiene carta guardada")
+    ficha = json.loads((AQUI / "ficha.json").read_text(encoding="utf-8"))
+    for k in CARTA_PANEL:
+        if k in filas[0]["datos"]:
+            ficha[k] = filas[0]["datos"][k]
+    (AQUI / "ficha.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Carta bajada del panel (guardada el {filas[0]['actualizado'][:16]} por {filas[0]['autor']})")
+
+
+import sys
+if "--bajar" in sys.argv:
+    bajar_del_panel()
 F = json.loads((AQUI / "ficha.json").read_text(encoding="utf-8"))
+for _s in F["secciones"]:  # los platos ocultos desde el panel (agotados, de temporada) no salen en la web
+    _s["platos"] = [x for x in _s["platos"] if not x.get("oculto")]
 e = html.escape
 
 
 def euros(x: float) -> str:
     return f"{x:.2f}".replace(".", ",") + " €"
+
+
+def foto_src(f: str) -> str:
+    """Las fotos de la web están en img/; las que sube el dueño desde el panel son una dirección https completa."""
+    return f if f.startswith("https://") else f"img/{f}.webp"
+
+
+def precio_html(p: dict) -> str:
+    antes = p.get("precioAntes")
+    return (f'<s class="antes"><span class="sr">Antes </span>{euros(antes)}</s>' if antes and antes > p["precio"] else "") + euros(p["precio"])
 
 
 def medidas(ruta: str) -> tuple[int, int]:
@@ -37,7 +77,7 @@ def hueco_asistente() -> str:
             '<button type="button" class="btn" data-asis="¿Qué menú me recomiendas?">Preguntar<span class="solo-pc"> al asistente</span></button></div>')
 
 
-TONOS = {"picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#1d8696", "precio": "#2b8a4c",
+TONOS = {"oferta": "#e8590c", "picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#1d8696", "precio": "#2b8a4c",
          "hambre": "#e8590c", "compartir": "#d07a0a"}
 TONO_SEC = {"tacos": "#e4572e", "menus": "#c81e2b", "raciones": "#c7780f"}
 
@@ -53,15 +93,16 @@ def tono(p: dict, sec: str) -> str:
 def plato(p: dict) -> str:
     foto = ""
     if p.get("foto"):
-        w, h = medidas(f'{p["foto"]}.webp')
+        w, h = (p.get("fotoW", 720), p.get("fotoH", 720)) if p["foto"].startswith("https://") else medidas(f'{p["foto"]}.webp')
+        p["fotoW"], p["fotoH"] = w, h
         et = etiquetas(p)
-        foto = (f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+        foto = (f'<div class="plato-foto"><img src="{e(foto_src(p["foto"]))}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
                 f'{f"<div class=\"etqs\">{et}</div>" if et else ""}<span class="plato-mas" aria-hidden="true">{ico("in-ver")}</span></div>')
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
     estilo = f' style="--tono:{p["tono"]}"' if p.get("tono") else ""
     return (f'<article class="plato" id="p-{p["id"]}"{estilo}>{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
-            f'<span class="pr">{euros(p["precio"])}{var}</span></article>')
+            f'<span class="pr">{precio_html(p)}{var}</span></article>')
 
 
 def carta() -> str:
@@ -83,8 +124,8 @@ def tacos() -> str:
     filas = []
     for p in s["platos"]:
         et = etiquetas(p)
-        filas.append(f'<button type="button" class="fila" id="p-{p["id"]}" data-abre="{p["id"]}"><img src="img/{p["foto"]}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
-                     f'<span class="fila-n">{e(p["nombre"])}{et}</span><span class="puntos" aria-hidden="true"></span><span class="pr">{euros(p["precio"])}</span></button>')
+        filas.append(f'<button type="button" class="fila" id="p-{p["id"]}" data-abre="{p["id"]}"><img src="{e(foto_src(p["foto"]))}" alt="" width="44" height="44" loading="lazy" decoding="async">'
+                     f'<span class="fila-n">{e(p["nombre"])}{et}</span><span class="puntos" aria-hidden="true"></span><span class="pr">{precio_html(p)}</span></button>')
     return "".join(filas)
 
 
@@ -114,7 +155,6 @@ publica = {k: v for k, v in F.items() if not k.startswith("_") and k != "porConf
 print("Web construida:", sum(len(s["platos"]) for s in F["secciones"]), "platos")
 
 # imagen para compartir el enlace (WhatsApp, redes): python construir.py --compartir
-import sys
 if "--compartir" in sys.argv:
     from PIL import ImageDraw, ImageFilter, ImageFont
     # la foto del bodegón (Imágenes/fotos-chatgpt/compartir.jpg) con el texto encima, a la izquierda oscurecida

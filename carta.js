@@ -42,13 +42,13 @@
     if ((p.carnes || []).length) d.push(['ex-carne', p.carnes.length, p.carnes.length === 1 ? 'carne' : 'carnes a elegir']);
     if (p.conExtras) d.push(['in-mas', F.extras.length, 'extras posibles']);
     if ((p.ingredientes || []).length) d.push(['in-ingredientes', p.ingredientes.length, 'ingredientes']);
-    const sel = d.slice(0, 2).concat([['in-aviso', al.length, al.length === 1 ? 'alérgeno' : 'alérgenos']]);
+    const sel = d.slice(0, 2).concat(Array.isArray(p.alergenos) ? [['in-aviso', al.length, al.length === 1 ? 'alérgeno' : 'alérgenos']] : []);
     return `<ul class="f-datos">${sel.map(([i, n, t]) => `<li>${ico(i)}<b>${n}</b><span>${esc(t)}</span></li>`).join('')}</ul>`;
   }
   function pinta(p) {
     actual = p;
     caja.style.setProperty('--tono', p.tono || '#d3202e');
-    caja.style.setProperty('--foto', `url("img/${p.foto}.webp")`);
+    caja.style.setProperty('--foto', `url("${window.SR_FOTO(p.foto)}")`);
     const hermanos = PLATOS.filter((x) => x.sec === p.sec); const i = hermanos.indexOf(p);
     const ant = hermanos[(i - 1 + hermanos.length) % hermanos.length], sig = hermanos[(i + 1) % hermanos.length];
     const al = p.alergenos || [];
@@ -58,7 +58,7 @@
       <div class="f-asa" aria-hidden="true"></div>
       <button class="cerrar" type="button" data-cierra aria-label="Cerrar la ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <div class="f-media">
-        <div class="f-foto"><img src="img/${esc(p.foto)}.webp" alt="${esc(p.nombre)}" width="720" height="720">${(p.etiquetas || []).length ? `<div class="etqs">${etiquetas(p)}</div>` : ''}</div>
+        <div class="f-foto"><img src="${esc(window.SR_FOTO(p.foto))}" alt="${esc(p.nombre)}" width="720" height="720">${(p.etiquetas || []).length ? `<div class="etqs">${etiquetas(p)}</div>` : ''}</div>
         <div class="f-pasar">
           <button type="button" data-ir="${ant.id}" aria-label="Anterior: ${esc(ant.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="f-num">${i + 1} / ${hermanos.length}</span>
@@ -71,7 +71,7 @@
         <span class="f-sec">${esc(SECC[p.sec] || '')}</span>
         <h2 id="fichaT">${esc(p.nombre)}</h2>
         ${p.gancho ? `<p class="f-gancho">${esc(p.gancho)}</p>` : ''}
-        <div class="f-precio"><b>${euros(p.precio)}</b>${p.lleva ? `<span>${esc(p.lleva)}</span>` : ''}</div>
+        <div class="f-precio"><b>${p.precioAntes > p.precio ? `<s class="antes"><span class="sr">Antes </span>${euros(p.precioAntes)}</s> ` : ''}${euros(p.precio)}</b>${p.lleva ? `<span>${esc(p.lleva)}</span>` : ''}</div>
         ${datos(p, al)}
         <p class="f-desc">${esc(p.desc || '')}</p>
         ${p.carnes ? `<div class="f-grupo"><h3>Carne a elegir</h3><ul class="chips chips-info" aria-label="Carne">${p.carnes.map((c) => `<li class="chip">${esc(c)}</li>`).join('')}</ul></div>` : ''}
@@ -81,10 +81,10 @@
         ${info('f-info-movil')}
         ${(p.ingredientes || []).length ? `<div class="f-bloque"><h3>${ico('in-ingredientes')}Qué lleva</h3><ul class="f-lleva">${p.ingredientes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
         <div class="f-bloque f-alerg"><h3>${ico('in-aviso')}Alérgenos</h3>
-          ${al.length ? `<ul>${al.map((a) => `<li>${ico(`al-${a}`)}<span>${esc(F.alergenos[a])}</span></li>`).join('')}</ul>` : '<p class="f-sin">No lleva ninguno de los 14 alérgenos principales en su receta.</p>'}
+          ${al.length ? `<ul>${al.map((a) => `<li>${ico(`al-${a}`)}<span>${esc(F.alergenos[a])}</span></li>`).join('')}</ul>` : Array.isArray(p.alergenos) ? '<p class="f-sin">No lleva ninguno de los 14 alérgenos principales en su receta.</p>' : '<p class="f-sin">Aún no tenemos los alérgenos de este plato: pregunta en el local.</p>'}
           <p class="f-aviso">${esc(F.avisoAlergenos)}</p>
         </div>
-        <div class="f-bloque"><h3>Te puede gustar</h3><div class="f-rel">${relacionados(p).map((x) => `<button type="button" data-ir="${x.id}"><img src="img/${esc(x.foto)}.webp" alt="" width="64" height="64" loading="lazy"><span><b>${esc(x.nombre)}</b><small>${euros(x.precio)}</small></span></button>`).join('')}</div></div>
+        <div class="f-bloque"><h3>Te puede gustar</h3><div class="f-rel">${relacionados(p).map((x) => `<button type="button" data-ir="${x.id}"><img src="${esc(window.SR_FOTO(x.foto))}" alt="" width="64" height="64" loading="lazy"><span><b>${esc(x.nombre)}</b><small>${euros(x.precio)}</small></span></button>`).join('')}</div></div>
       </div>`;
     caja.scrollTop = 0;
     const tira = $('.f-tiras', caja), yo = tira && $('[aria-current]', tira);

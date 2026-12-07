@@ -165,7 +165,7 @@
   }
   function alergenosDe(lista) {
     const l = lista.slice(0, 3); ultimo = l[0];
-    const filas = l.map((p) => `• *${p.nombre}*: ${(p.alergenos || []).length ? p.alergenos.map((a) => (ALERG[a] || a).toLowerCase()).join(', ') : 'ninguno de los 14 principales en la receta'}`);
+    const filas = l.map((p) => `• *${p.nombre}*: ${(p.alergenos || []).length ? p.alergenos.map((a) => (ALERG[a] || a).toLowerCase()).join(', ') : Array.isArray(p.alergenos) ? 'ninguno de los 14 principales en la receta' : 'sin datos todavía, pregúntalo en el local'}`);
     return R(`Según la ficha (orientativa, *el local aún no la ha confirmado*):\n${filas.join('\n')}\n\nTodo se hace en la misma cocina y freidora, así que puede haber trazas: no te puedo asegurar que sea apto. Si tienes una alergia, pregúntalo antes en el local al *${TEL}*.`,
       { cards: l.map((p) => tarjeta(p)), op: [...l.slice(0, 2).map((p) => fichaBtn(p)), lnk(`Llamar al ${TEL}`, telHref)] });
   }
@@ -249,6 +249,8 @@
     if (dinero && (gente >= 2 || /\b(tengo|tenemos|con|presupuesto|menos de|hasta|maximo|gastar|llevo|llevamos|me llega|nos llega|da para|que puedo|que podemos|que me pido|que pido|que pedimos|entre todos)\b/.test(t))) return presupuesto(Number(dinero[1].replace(',', '.')), Math.max(1, gente));
     if (gente >= 2 && !hits0.length && !/\b(reserv\w*|mesa|mesas)\b/.test(t)) return paraGrupo(Math.min(gente, 12));
     if (/\b(picante|picantes|pique|picar fuerte|pica)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('picante')); return lista('🌶️ Lo que pica:', l, 'Y cualquier plato lo puedes pedir con salsa picante: dilo al pedir.'); }
+    // ofertas: los platos que el dueño marca con la etiqueta «Oferta» en el panel (con el precio de antes si lo puso)
+    if (/\b(oferta\w*|promo\w*|descuento\w*|rebaja\w*)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('oferta')); if (l.length) return R(`🏷️ En oferta ahora:\n${l.map((p) => `• *${p.nombre}*: ${euros(p.precio)}${p.precioAntes > p.precio ? ` (antes ${euros(p.precioAntes)})` : ''}`).join('\n')}`, { cards: l.slice(0, 3).map((p) => tarjeta(p)), op: [fichaBtn(l[0])] }); }
     if (/\b(nuevo|nuevos|novedad\w*|ultimo que|recien)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('nuevo')); if (l.length) return R(`✨ Lo nuevo de la carta: ${l.map((p) => `*${p.nombre}* (${euros(p.precio)})`).join(', ')}.\n${l[0].desc || ''}`, { cards: l.map((p) => tarjeta(p)), op: [fichaBtn(l[0])] }); }
     // pedidos: la web es informativa; no se pide desde aquí (ni se promete envío ni pago)
     const hits = hits0;
@@ -327,7 +329,7 @@
       for (const x of m.cards) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'tarjeta';
         b.setAttribute('aria-label', `Ver la ficha de ${x.nombre}`);
-        if (x.foto) { const i = document.createElement('img'); i.src = `img/${x.foto}.webp`; i.alt = ''; i.width = 52; i.height = 52; b.append(i); } else { const s = document.createElement('span'); s.className = 'sinfoto'; s.textContent = '🌯'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
+        if (x.foto) { const i = document.createElement('img'); i.src = window.SR_FOTO(x.foto); i.alt = ''; i.width = 52; i.height = 52; b.append(i); } else { const s = document.createElement('span'); s.className = 'sinfoto'; s.textContent = '🌯'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
         const tx = document.createElement('span'); const n = document.createElement('b'); n.textContent = x.nombre; tx.append(n);
         const et = (P(x.id)?.etiquetas || [])[0], etd = et && F.etiquetas?.[et];
         if (etd) { const e = document.createElement('i'); e.className = `etq-mini etq-${et}`; e.textContent = etd.txt; n.append(' ', e); }
