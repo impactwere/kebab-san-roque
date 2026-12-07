@@ -10,8 +10,14 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
 - **Asistente:** `asistente.js`, sin servidor ni IA externa. Aplica las reglas de `Memoria general` de restaurantes y webs
   (precios con extras y total, horario de hoy, nada de alérgenos/envío/pagos/reservas sin confirmar, 112 ante una reacción,
   pedido ya redactado para el WhatsApp del local).
-- **Fotos:** sacadas de los carteles del propio local, recortadas y mejoradas (superresolución x4 + limpieza + color);
-  la espada y el taco de la portada, además, sin fondo. Scripts en `Proyectos/Kebab San Roque/Imágenes/`.
+- **Imágenes 3D:** cada plato de la carta es un modelo de Blender hecho con código (`Proyectos/Kebab San Roque/3D/`:
+  `kebab3d.py` materiales y taco/espada, `platos.py` el resto de la carta, `render_kebab.py` renders y vueltas de 360°,
+  `exportar.py` → `img/3d/`). La espada de la portada usa la foto real del cartel del local envuelta en un modelo con su
+  silueta. Las tarjetas con «360°» giran al pasar el ratón (en el móvil, al pasar por el centro de la pantalla), con hojas
+  de 24 fotogramas como en AJ7; con «reducir movimiento» se quedan quietas. En el pie se avisa de que son ilustraciones.
+- **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030).
+- **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
+- **Vídeo:** `node pruebas/video.mjs http://127.0.0.1:8795 salida.mp4 [--movil]` graba un recorrido de la web.
 
 ## Pruebas
 ```
@@ -27,4 +33,4 @@ node pruebas/revisar.mjs .
 - «Uno de los dos sitios de Guadalajara con tacos franceses» (lo dijo el equipo).
 - Si hacen envío a domicilio y si aceptan Bizum/tarjeta (la web no lo promete).
 - Alérgenos, halal, opciones sin gluten (el asistente deriva siempre al local).
-- Mejor aún: fotos propias de los platos reales (las de los carteles son de catálogo y pequeñas).
+- Mejor aún: fotos propias de los platos reales para sustituir las ilustraciones 3D (o mezclarlas).

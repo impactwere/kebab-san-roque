@@ -16,7 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=Yellowtail&display=swap">
-<link rel="preload" as="image" href="img/espada-sin-fondo.webp">
+<link rel="preload" as="image" href="img/3d/giro-espada-foto.webp">
+<link rel="preload" as="image" href="img/3d/taco.webp">
 <link rel="stylesheet" href="estilos.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Kebab San Roque","servesCuisine":["Kebab","Tacos franceses","Comida rápida"],"telephone":"+34949406665","priceRange":"€","address":{"@type":"PostalAddress","streetAddress":"Calle San Roque, 1","addressLocality":"Guadalajara","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":40.6301479,"longitude":-3.1615868},"hasMenu":"#carta"}
@@ -28,13 +29,18 @@
 
 <header class="cab" id="cab">
   <div class="wrap cab-in">
-    <a class="marca" href="#inicio" aria-label="Kebab San Roque, inicio"><span class="firma">San Roque</span><span class="sub">Tacos · Kebab</span></a>
+    <a class="marca" href="#inicio" aria-label="Kebab San Roque, inicio"><svg class="sello-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#d3202e"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="#f7efe4" stroke-width="1.2" stroke-dasharray="1.6 2.1" opacity=".75"/><path d="M24 6.5v33" stroke="#f7efe4" stroke-width="1.8" stroke-linecap="round"/><path d="M15.2 12.6h17.6l-3.6 19.6H18.8z" fill="#f7efe4"/><path d="M16.3 17.4h15.4M17.2 22h13.6M18.1 26.6h11.8" stroke="#d3202e" stroke-width="1.5" stroke-linecap="round"/><path d="M24 34.2c1.9 1.7 3.4 3.3 3.4 5.2a3.4 3.4 0 0 1-6.8 0c0-1.9 1.5-3.5 3.4-5.2z" fill="#ffb347"/></svg><span class="marca-txt"><span class="firma">San Roque</span><span class="sub">Tacos · Kebab</span></span></a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#taco">El taco francés</a>
+      <a href="#taco">Tacos</a>
       <a href="#carta">Carta</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#opiniones">Opiniones</a>
       <a href="#visita">Dónde estamos</a>
-      <a class="btn btn-wa" href="https://wa.me/34722655768?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Pedir por WhatsApp</a>
     </nav>
+    <div class="cab-acc">
+      <span class="pildora" id="pildora" hidden><i aria-hidden="true"></i><span></span></span>
+      <a class="btn btn-wa" href="https://wa.me/34722655768?text=Hola%2C%20quer%C3%ADa%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>Pedir por WhatsApp</span></a>
+    </div>
   </div>
 </header>
 
@@ -56,9 +62,11 @@
       </div>
       <div class="escena" data-entra style="--i:2" aria-hidden="true">
         <div class="halo"></div>
+        <div class="humo"><i></i><i></i><i></i></div>
         <div class="chispas" id="chispas"></div>
-        <img class="espada" src="img/espada-sin-fondo.webp" alt="" width="654" height="1658" fetchpriority="high">
-        <img class="taco" src="img/tacos-cartel-sin-fondo.webp" alt="" width="482" height="533">
+        <div class="espada sprite" data-hoja="img/3d/giro-espada-foto.webp" data-n="24" data-cols="6" data-fps="12" data-siempre></div>
+        <img class="taco" src="img/3d/taco.webp" alt="" width="720" height="720" fetchpriority="high">
+        <img class="fritas" src="img/3d/fritas.webp" alt="" width="720" height="720">
         <div class="sello"><div><small>Tacos</small><b>8,90€</b><small>desde</small></div></div>
       </div>
     </div>
@@ -71,10 +79,42 @@
     </div>
   </div>
 
+  <section class="ofertas" id="ofertas" aria-labelledby="t-ofertas">
+    <div class="wrap">
+      <div class="ofertas-cab">
+        <span class="antetitulo">Lo que más cunde de la carta</span>
+        <h2 class="titulo" id="t-ofertas">Comer bien por <span class="firma">menos de 9 €</span></h2>
+      </div>
+      <div class="ofertas-grid">
+        <a class="oferta oferta-a" href="#p-menu-box" data-plato="menu-box">
+          <div class="oferta-img sprite-hover" data-giro-falta="img/3d/giro-box.webp"><img src="img/3d/box.webp" alt="Menú Box: patatas con carne de kebab y salsas" width="720" height="720" loading="lazy"></div>
+          <div class="oferta-txt"><span class="etq">Menú</span><h3>Box</h3><p>Patatas con pollo, ternera o mixto y bebida.</p></div>
+          <span class="precio"><b>6,50</b><small>€</small></span>
+        </a>
+        <a class="oferta oferta-b" href="#taco" data-plato="taco-kebab">
+          <div class="oferta-img sprite-hover" data-giro-falta="img/3d/giro-taco.webp"><img src="img/3d/taco.webp" alt="Taco francés cortado por la mitad" width="720" height="720" loading="lazy"></div>
+          <div class="oferta-txt"><span class="etq">La especialidad</span><h3>Taco francés</h3><p>De kebab o de atún. Los demás, a 9,90 €.</p></div>
+          <span class="precio"><small>desde</small><b>8,90</b><small>€</small></span>
+        </a>
+        <a class="oferta oferta-c" href="#p-menu-kebab" data-plato="menu-kebab">
+          <div class="oferta-img sprite-hover" data-giro-falta="img/3d/giro-kebab.webp"><img src="img/3d/kebab.webp" alt="Kebab en pan de pita con carne, lechuga, tomate y salsa" width="720" height="720" loading="lazy"></div>
+          <div class="oferta-txt"><span class="etq">Menú</span><h3>Kebab</h3><p>Con patatas y bebida. Pollo, ternera o mixto.</p></div>
+          <span class="precio"><b>6,90</b><small>€</small></span>
+        </a>
+      </div>
+      <ul class="ventajas">
+        <li><b>Todos los días</b><span>Abrimos de lunes a domingo</span></li>
+        <li><b>+1,50 €</b><span>Extra de carne en lo que pidas</span></li>
+        <li><b>Con o sin salsa</b><span>Todo lleva salsa; se quita si lo pides</span></li>
+        <li><b>Por WhatsApp</b><span>Pide y pásate a recogerlo</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="taco-sec" id="taco" aria-labelledby="t-taco">
     <div class="wrap taco-grid">
       <div class="taco-foto">
-        <img src="img/tacos-cartel-sin-fondo.webp" alt="Taco francés de kebab cortado por la mitad, con las marcas de la plancha y relleno de carne y patatas" width="482" height="533" loading="lazy">
+        <div class="taco-giro sprite-hover" data-giro-falta="img/3d/giro-taco.webp"><img src="img/3d/taco.webp" alt="Taco francés de kebab cortado por la mitad, con las marcas de la plancha y el relleno de carne, patatas y salsa de queso" width="720" height="720" loading="lazy"></div>
         <div class="pegatina">Taco de kebab<b>8,90 €</b></div>
       </div>
       <div>
@@ -118,10 +158,29 @@
         </ul>
       </nav>
       <!-- carta:inicio -->
-<div class="bloque" id="b-menus"><div class="bloque-cab"><h3>Menús</h3><p>Con patatas y bebida.</p></div><div class="platos"><article class="plato" id="p-menu-kebab"><div class="plato-foto"><img src="img/m-kebab.webp" alt="Menú Kebab" width="188" height="128" loading="lazy"></div><div><h4>Menú Kebab</h4><p>Pollo, ternera o mixto · patatas y bebida</p><span class="pr">6,90 €</span></div></article><article class="plato" id="p-menu-durum"><div class="plato-foto"><img src="img/m-durum.webp" alt="Menú Durum" width="208" height="148" loading="lazy"></div><div><h4>Menú Durum</h4><p>Pollo, ternera o mixto · patatas y bebida</p><span class="pr">7,90 €</span></div></article><article class="plato" id="p-menu-box"><div class="plato-foto"><img src="img/m-box.webp" alt="Menú Box" width="148" height="188" loading="lazy"></div><div><h4>Menú Box</h4><p>Patatas con pollo, ternera o mixto · bebida</p><span class="pr">6,50 €</span></div></article><article class="plato" id="p-menu-plato"><div class="plato-foto"><img src="img/m-plato.webp" alt="Menú Plato" width="236" height="276" loading="lazy"></div><div><h4>Menú Plato</h4><p>Pollo, ternera o mixto · ensalada, patatas y bebida</p><span class="pr">9,50 €</span></div></article><article class="plato" id="p-carne-patatas"><div class="plato-foto"><img src="img/m-carne-patatas.webp" alt="Carne con patatas" width="188" height="228" loading="lazy"></div><div><h4>Carne con patatas</h4><p>Pollo, ternera o mixto · patatas y bebida</p><span class="pr">8,50 €</span></div></article><article class="plato" id="p-menu-falafel"><div class="plato-foto"><img src="img/m-falafel.webp" alt="Menú Falafel" width="216" height="160" loading="lazy"></div><div><h4>Menú Falafel</h4><p>Falafel · patatas y bebida</p><span class="pr">7,90 €</span></div></article><article class="plato" id="p-pizza"><div class="plato-foto"><img src="img/m-pizza.webp" alt="Pizza kebab" width="216" height="136" loading="lazy"></div><div><h4>Pizza kebab</h4><p>Kebab de pollo, ternera o mixto, champiñones, pimiento y queso</p><span class="pr">8,00 €</span></div></article><article class="plato" id="p-pizza-turca"><div class="plato-foto"><img src="img/m-pizza-turca.webp" alt="Pizza turca" width="208" height="160" loading="lazy"></div><div><h4>Pizza turca</h4><p>Pollo o ternera · patatas y bebida</p><span class="pr">8,50 €</span></div></article><article class="plato" id="p-menu-hamburguesa"><div class="plato-foto"><img src="img/m-hamburguesa.webp" alt="Menú Hamburguesa" width="168" height="136" loading="lazy"></div><div><h4>Menú Hamburguesa</h4><p>De pollo o ternera · patatas y bebida. Doble: 7,90 €</p><span class="pr">6,90 €</span></div></article><article class="plato" id="p-menu-pollo-frito"><div class="plato-foto"><img src="img/m-pollo-frito.webp" alt="Menú Pollo frito" width="228" height="176" loading="lazy"></div><div><h4>Menú Pollo frito</h4><p>4 piezas de pollo · patatas, bebida, salsas y ensalada</p><span class="pr">9,90 €</span></div></article><article class="plato" id="p-menu-alitas"><div class="plato-foto"><img src="img/m-alitas.webp" alt="Menú Alitas" width="236" height="176" loading="lazy"></div><div><h4>Menú Alitas</h4><p>6 alitas de pollo · patatas, ensalada y bebida</p><span class="pr">8,90 €</span></div></article></div></div>
-<div class="bloque" id="b-raciones"><div class="bloque-cab"><h3>Raciones</h3><p>Para picar o compartir.</p></div><div class="platos"><article class="plato" id="p-patatas-fritas"><div class="plato-foto"><img src="img/r-fritas.webp" alt="Patatas fritas" width="248" height="152" loading="lazy"></div><div><h4>Patatas fritas</h4><span class="pr">3,50 €<small>con queso 4,50 €</small></span></div></article><article class="plato" id="p-patatas-deluxe"><div class="plato-foto"><img src="img/r-deluxe.webp" alt="Patatas deluxe" width="268" height="280" loading="lazy"></div><div><h4>Patatas deluxe</h4><span class="pr">5,00 €<small>con queso 6,00 €</small></span></div></article><article class="plato" id="p-patatas-bravas"><div class="plato-foto"><img src="img/r-bravas.webp" alt="Patatas bravas" width="304" height="212" loading="lazy"></div><div><h4>Patatas bravas</h4><span class="pr">5,00 €<small>con queso 6,00 €</small></span></div></article><article class="plato" id="p-falafel"><div class="plato-foto"><img src="img/r-falafel.webp" alt="Falafel" width="244" height="332" loading="lazy"></div><div><h4>Falafel</h4><p>6 unidades</p><span class="pr">5,50 €</span></div></article><article class="plato" id="p-jalapenos"><div class="plato-foto"><img src="img/r-jalapenos.webp" alt="Jalapeños verdes con queso" width="292" height="292" loading="lazy"></div><div><h4>Jalapeños verdes con queso</h4><span class="pr">6,00 €</span></div></article><article class="plato" id="p-aros"><div class="plato-foto"><img src="img/r-aros.webp" alt="Aros de cebolla" width="204" height="120" loading="lazy"></div><div><h4>Aros de cebolla</h4><span class="pr">5,00 €</span></div></article><article class="plato" id="p-alitas"><div class="plato-foto"><img src="img/r-alitas.webp" alt="Alitas de pollo" width="220" height="184" loading="lazy"></div><div><h4>Alitas de pollo</h4><p>6 unidades</p><span class="pr">6,00 €</span></div></article><article class="plato" id="p-nuggets"><div class="plato-foto"><img src="img/r-nuggets.webp" alt="Nuggets de pollo" width="208" height="184" loading="lazy"></div><div><h4>Nuggets de pollo</h4><p>8 unidades</p><span class="pr">5,00 €</span></div></article><article class="plato" id="p-tiras"><div class="plato-foto"><img src="img/r-tiras.webp" alt="Tiras de pollo" width="176" height="176" loading="lazy"></div><div><h4>Tiras de pollo</h4><p>10 unidades</p><span class="pr">6,50 €</span></div></article><article class="plato" id="p-muslos"><div class="plato-foto"><img src="img/r-muslos.webp" alt="Muslos de pollo" width="188" height="188" loading="lazy"></div><div><h4>Muslos de pollo</h4><p>4 unidades</p><span class="pr">6,00 €</span></div></article><article class="plato" id="p-empanadas"><div class="plato-foto"><img src="img/r-empanadas.webp" alt="Empanadas de atún" width="200" height="204" loading="lazy"></div><div><h4>Empanadas de atún</h4><span class="pr">5,00 €</span></div></article><article class="plato" id="p-calamares"><div class="plato-foto"><img src="img/r-calamares.webp" alt="Calamares" width="204" height="168" loading="lazy"></div><div><h4>Calamares</h4><span class="pr">6,50 €</span></div></article></div></div>
+<div class="bloque" id="b-menus"><div class="bloque-cab"><h3>Menús</h3><p>Con patatas y bebida.</p></div><div class="platos"><article class="plato" id="p-menu-kebab"><div class="plato-foto"><img src="img/3d/kebab.webp" alt="Menú Kebab" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Kebab</h4><p>Pollo, ternera o mixto · patatas y bebida</p></div><span class="pr">6,90 €</span></article><article class="plato" id="p-menu-durum"><div class="plato-foto"><img src="img/3d/durum.webp" alt="Menú Durum" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Durum</h4><p>Pollo, ternera o mixto · patatas y bebida</p></div><span class="pr">7,90 €</span></article><article class="plato" id="p-menu-box"><div class="plato-foto"><img src="img/3d/box.webp" alt="Menú Box" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Box</h4><p>Patatas con pollo, ternera o mixto · bebida</p></div><span class="pr">6,50 €</span></article><article class="plato" id="p-menu-plato"><div class="plato-foto"><img src="img/3d/plato.webp" alt="Menú Plato" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Plato</h4><p>Pollo, ternera o mixto · ensalada, patatas y bebida</p></div><span class="pr">9,50 €</span></article><article class="plato" id="p-carne-patatas"><div class="plato-foto"><img src="img/3d/carne-patatas.webp" alt="Carne con patatas" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Carne con patatas</h4><p>Pollo, ternera o mixto · patatas y bebida</p></div><span class="pr">8,50 €</span></article><article class="plato" id="p-menu-falafel"><div class="plato-foto"><img src="img/3d/falafel-menu.webp" alt="Menú Falafel" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Falafel</h4><p>Falafel · patatas y bebida</p></div><span class="pr">7,90 €</span></article><article class="plato" id="p-pizza"><div class="plato-foto"><img src="img/3d/pizza.webp" alt="Pizza kebab" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Pizza kebab</h4><p>Kebab de pollo, ternera o mixto, champiñones, pimiento y queso</p></div><span class="pr">8,00 €</span></article><article class="plato" id="p-pizza-turca"><div class="plato-foto"><img src="img/3d/pizza-turca.webp" alt="Pizza turca" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Pizza turca</h4><p>Pollo o ternera · patatas y bebida</p></div><span class="pr">8,50 €</span></article><article class="plato" id="p-menu-hamburguesa"><div class="plato-foto"><img src="img/3d/hamburguesa.webp" alt="Menú Hamburguesa" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Hamburguesa</h4><p>De pollo o ternera · patatas y bebida. Doble: 7,90 €</p></div><span class="pr">6,90 €</span></article><article class="plato" id="p-menu-pollo-frito"><div class="plato-foto"><img src="img/3d/pollo-frito.webp" alt="Menú Pollo frito" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Pollo frito</h4><p>4 piezas de pollo · patatas, bebida, salsas y ensalada</p></div><span class="pr">9,90 €</span></article><article class="plato" id="p-menu-alitas"><div class="plato-foto"><img src="img/3d/alitas-menu.webp" alt="Menú Alitas" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Menú Alitas</h4><p>6 alitas de pollo · patatas, ensalada y bebida</p></div><span class="pr">8,90 €</span></article></div></div>
+<div class="bloque" id="b-raciones"><div class="bloque-cab"><h3>Raciones</h3><p>Para picar o compartir.</p></div><div class="platos"><article class="plato" id="p-patatas-fritas"><div class="plato-foto"><img src="img/3d/fritas.webp" alt="Patatas fritas" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Patatas fritas</h4></div><span class="pr">3,50 €<small>con queso 4,50 €</small></span></article><article class="plato" id="p-patatas-deluxe"><div class="plato-foto"><img src="img/3d/deluxe.webp" alt="Patatas deluxe" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Patatas deluxe</h4></div><span class="pr">5,00 €<small>con queso 6,00 €</small></span></article><article class="plato" id="p-patatas-bravas"><div class="plato-foto"><img src="img/3d/bravas.webp" alt="Patatas bravas" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Patatas bravas</h4></div><span class="pr">5,00 €<small>con queso 6,00 €</small></span></article><article class="plato" id="p-falafel"><div class="plato-foto"><img src="img/3d/falafel.webp" alt="Falafel" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Falafel</h4><p>6 unidades</p></div><span class="pr">5,50 €</span></article><article class="plato" id="p-jalapenos"><div class="plato-foto"><img src="img/3d/jalapenos.webp" alt="Jalapeños verdes con queso" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Jalapeños verdes con queso</h4></div><span class="pr">6,00 €</span></article><article class="plato" id="p-aros"><div class="plato-foto"><img src="img/3d/aros.webp" alt="Aros de cebolla" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Aros de cebolla</h4></div><span class="pr">5,00 €</span></article><article class="plato" id="p-alitas"><div class="plato-foto"><img src="img/3d/alitas.webp" alt="Alitas de pollo" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Alitas de pollo</h4><p>6 unidades</p></div><span class="pr">6,00 €</span></article><article class="plato" id="p-nuggets"><div class="plato-foto"><img src="img/3d/nuggets.webp" alt="Nuggets de pollo" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Nuggets de pollo</h4><p>8 unidades</p></div><span class="pr">5,00 €</span></article><article class="plato" id="p-tiras"><div class="plato-foto"><img src="img/3d/tiras.webp" alt="Tiras de pollo" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Tiras de pollo</h4><p>10 unidades</p></div><span class="pr">6,50 €</span></article><article class="plato" id="p-muslos"><div class="plato-foto"><img src="img/3d/muslos.webp" alt="Muslos de pollo" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Muslos de pollo</h4><p>4 unidades</p></div><span class="pr">6,00 €</span></article><article class="plato" id="p-empanadas"><div class="plato-foto"><img src="img/3d/empanadas.webp" alt="Empanadas de atún" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Empanadas de atún</h4></div><span class="pr">5,00 €</span></article><article class="plato" id="p-calamares"><div class="plato-foto"><img src="img/3d/calamares.webp" alt="Calamares" width="720" height="720" loading="lazy" decoding="async"></div><div class="plato-txt"><h4>Calamares</h4></div><span class="pr">6,50 €</span></article></div></div>
 <div class="bloque" id="b-extras"><div class="bloque-cab"><h3>Extras</h3><p>Para cualquier taco, durum o menú.</p></div><div class="extras"><div class="extra" id="p-solo-carne"><span>Solo carne</span><span class="pr">+1,00 €</span></div><div class="extra" id="p-extra-carne"><span>Extra de carne</span><span class="pr">+1,50 €</span></div><div class="extra" id="p-doble-carne"><span>Doble carne</span><span class="pr">+2,00 €</span></div><div class="extra" id="p-dos-salsas"><span>Dos salsas</span><span class="pr">+1,00 €</span></div></div><p class="salsa"><span aria-hidden="true">🥫</span>Todos nuestros artículos llevan salsa; se puede quitar si lo pides.</p></div>
 <!-- carta:fin -->
+    </div>
+  </section>
+
+  <section class="opiniones" id="opiniones" aria-labelledby="t-opiniones">
+    <div class="wrap opiniones-in">
+      <div>
+        <span class="antetitulo">Opiniones</span>
+        <h2 class="titulo" id="t-opiniones">¿Ya lo has <span class="firma">probado?</span></h2>
+        <p class="bajada">Las opiniones de los clientes están en Google. Léelas antes de venir y, si te ha gustado tu taco, deja la tuya: a un local de barrio le ayuda muchísimo.</p>
+        <div class="acciones">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>Leer opiniones en Google</a>
+          <a class="btn btn-linea" href="https://www.google.com/maps/search/?api=1&amp;query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara" target="_blank" rel="noopener">Dejar mi opinión</a>
+        </div>
+      </div>
+      <div class="opiniones-arte" aria-hidden="true">
+        <div class="burbuja b1"><span class="estrellas">★★★★★</span><span class="lineas"><i></i><i></i></span></div>
+        <div class="burbuja b2"><span class="estrellas">★★★★★</span><span class="lineas"><i></i><i></i><i></i></span></div>
+        <img src="img/3d/hamburguesa.webp" alt="" width="720" height="720" loading="lazy">
+      </div>
     </div>
   </section>
 
@@ -152,7 +211,7 @@
   <section class="firma-sec" aria-labelledby="t-firma">
     <h2 class="sr" id="t-firma">Kebab San Roque</h2>
     <p class="grande" aria-hidden="true">San Roque</p>
-    <p class="calle">Frensh tacos · Kebab · Guadalajara</p>
+    <p class="calle">Tacos franceses · Kebab · Guadalajara</p>
     <div class="acciones">
       <a class="btn" href="tel:+34949406665">Llamar al 949 406 665</a>
       <button class="btn btn-tinta" type="button" data-asis="">Preguntar al asistente</button>
@@ -162,14 +221,22 @@
 
 <footer class="pie">
   <div class="wrap pie-in">
-    <div>
-      <a class="marca" href="#inicio" aria-label="Volver arriba"><span class="firma">San Roque</span></a>
-      <p>Calle San Roque, 1 · Guadalajara · <a href="tel:+34949406665">949 406 665</a></p>
+    <div class="pie-marca">
+      <a class="marca" href="#inicio" aria-label="Volver arriba"><svg class="sello-logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#d3202e"/><circle cx="24" cy="24" r="19.6" fill="none" stroke="#f7efe4" stroke-width="1.2" stroke-dasharray="1.6 2.1" opacity=".75"/><path d="M24 6.5v33" stroke="#f7efe4" stroke-width="1.8" stroke-linecap="round"/><path d="M15.2 12.6h17.6l-3.6 19.6H18.8z" fill="#f7efe4"/><path d="M16.3 17.4h15.4M17.2 22h13.6M18.1 26.6h11.8" stroke="#d3202e" stroke-width="1.5" stroke-linecap="round"/><path d="M24 34.2c1.9 1.7 3.4 3.3 3.4 5.2a3.4 3.4 0 0 1-6.8 0c0-1.9 1.5-3.5 3.4-5.2z" fill="#ffb347"/></svg><span class="marca-txt"><span class="firma">San Roque</span><span class="sub">Tacos · Kebab</span></span></a>
+      <p>Tacos franceses, kebab, durum, pizzas y raciones en el centro de Guadalajara.</p>
     </div>
     <div>
-      <p>Propuesta de web hecha por <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a>.</p>
-      <p>Fotos: carteles del propio local, mejoradas. Precios según la carta expuesta en el local.</p>
+      <h3>La carta</h3>
+      <ul><li><a href="#taco">Tacos franceses</a></li><li><a href="#b-menus">Menús</a></li><li><a href="#b-raciones">Raciones</a></li><li><a href="#ofertas">Ofertas</a></li></ul>
     </div>
+    <div>
+      <h3>Visítanos</h3>
+      <ul><li>Calle San Roque, 1 · Guadalajara</li><li><a href="tel:+34949406665">949 406 665</a></li><li><a href="https://wa.me/34722655768" target="_blank" rel="noopener">WhatsApp 722 655 768</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara" target="_blank" rel="noopener">Abrir en Google Maps</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap pie-legal">
+    <p>Propuesta de web hecha por <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a>. Precios según la carta expuesta en el local.</p>
+    <p>Las imágenes de los platos son ilustraciones 3D hechas para esta propuesta; la espada de kebab parte de la foto del cartel del local.</p>
   </div>
 </footer>
 
