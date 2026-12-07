@@ -39,6 +39,20 @@ const CASOS = [
   ['carta', [/tacos franceses/i], []],
   ['qwerty asdf', [/no lo sé responder/i], []],
   ['<img src=x onerror=alert(1)>', [], []],
+  // tanda 3: fichas, comparar, ingredientes, alérgenos orientativos, presupuesto y grupos
+  ['diferencia entre menu durum y menu kebab', [/Menú Kebab\* sale \*1,00 € más barato/, /Menú Durum/], []],
+  ['taco de pollo o taco de kebab cual es mejor', [/plato estrella/, /más barato/], []],
+  ['que lleva el menu box', [/Lleva:/, /patatas fritas/i, /Mejor precio/], []],
+  ['alergenos del taco de atun', [/pescado/, /no te puedo asegurar/, /949 406 665/, /orientativa/], [/sin gluten|apto para/i]],           // C0595
+  ['el durum lleva lactosa?', [/lácteos/, /no te puedo asegurar/], []],
+  ['cuanto cuesta la pizza turca', [/Pizza turca\*: 8,50/], []],
+  ['y que lleva?', [/Pizza turca/, /Lleva:/], []],
+  ['tengo 8 euros que pido', [/te da para/, /Menú Durum/], [/Menú Plato/]],
+  ['tengo 5 euros', [/no llega/, /Menú Box/], []],
+  ['somos 4 personas', [/Para \*4\*/, /Total: /, /Taco de kebab/], []],
+  ['somos 3 con 25 euros', [/para 3/, /por persona/], []],
+  ['que hay picante', [/Jalapeños/, /bravas/i], []],
+  ['que teneis nuevo', [/Pizza turca/], []],
 ];
 
 const b = await navegador();

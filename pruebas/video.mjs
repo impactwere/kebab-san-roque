@@ -65,20 +65,23 @@ else await espera(1800);
 await baja('#taco', 1000); await espera(1400);
 await baja('#carta', 1000); await espera(500);
 await p.click('.saltos a[href="#b-menus"]').catch(() => {}); await espera(900);
-if (!movil) { await raton('#p-menu-kebab', 700); await raton('#p-menu-box', 700); }
-await baja('#p-carne-patatas', 1300); await espera(300);
-if (!movil) { await raton('#p-pizza', 700); await raton('#p-pizza-turca', 700); }
-await baja('#p-menu-hamburguesa', 1100); await espera(300);
-if (!movil) await raton('#p-menu-pollo-frito', 800);
+if (!movil) { await raton('#p-menu-kebab', 600); await raton('#p-menu-box', 600); }
+// la ficha del plato: elegir carne y extra, el total sube, y pedir por WhatsApp
+await p.click('#p-menu-box .plato-foto').catch(() => {}); await espera(1300);
+await raton('[data-carne="Ternera"]', 300); await p.click('[data-carne="Ternera"]').catch(() => {}); await espera(600);
+await raton('[data-extra="doble-carne"]', 300); await p.click('[data-extra="doble-carne"]').catch(() => {}); await espera(900);
+await raton('.f-wa', 900);
+await p.evaluate(() => { const c = document.querySelector('#fichaC'); c.scrollTo({ top: c.scrollHeight * 0.55, behavior: 'smooth' }); }); await espera(1600);
+await p.keyboard.press('Escape'); await espera(700);
+await baja('#p-pizza-turca', 1200); await espera(300);
+if (!movil) { await raton('#p-pizza', 600); await raton('#p-pizza-turca', 700); }
 await baja('#b-raciones', 1100); await espera(300);
-if (!movil) { await raton('#p-patatas-bravas', 700); await raton('#p-falafel', 700); }
-await baja('#p-jalapenos', 1100); await espera(700);
-await baja('#p-tiras', 1100); await espera(700);
-await baja('#visita', 1300); await espera(700);
+if (!movil) { await raton('#p-patatas-bravas', 600); await raton('#p-falafel', 600); }
+await baja('#visita', 1300); await espera(600);
 // asistente: pregunta un precio y responde con las fotos de los platos
 await p.mouse.move(W - 60, H - 60, { steps: 6 });
 await p.click('#asisBtn'); await espera(700);
-await escribe('Un taco de kebab y unas bravas con queso, ¿cuánto es?'); await espera(2600);
+await escribe('¿Diferencia entre el menú durum y el kebab?'); await espera(2800);
 await espera(400);
 
 await cdp.send('Page.stopScreencast');

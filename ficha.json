@@ -50,7 +50,9 @@
     "Horario: sacado de las fichas públicas de Google; confirmar con el dueño (y festivos).",
     "«Uno de los dos únicos sitios de Guadalajara con tacos franceses»: lo dijo el equipo; confirmar antes de publicar.",
     "Si hacen envío a domicilio (el cartel lleva una moto) y si aceptan Bizum o tarjeta: no se dice hasta confirmarlo.",
-    "Alérgenos, carne halal y opciones sin gluten: no hay datos; el asistente deriva siempre al local."
+    "Alérgenos de cada plato (ficha.json → alergenos): son orientativos, puestos por nosotros; repasarlos plato a plato con el dueño antes de entregar.",
+    "Etiquetas (Plato estrella = taco de kebab, Nuevo = pizza turca, Mejor precio = menú Box…): confirmar con el dueño cuáles quiere.",
+    "Ingredientes y descripciones de cada plato: escritos a partir de la carta y las fotos; confirmar (salsas, si la ternera es picada, etc.)."
   ],
   "secciones": [
     {
@@ -70,7 +72,30 @@
             "tacos franceses",
             "french tacos",
             "frensh tacos"
-          ]
+          ],
+          "desc": "El clásico de la casa: carne de kebab en láminas, patatas fritas y salsa de queso dentro de una tortilla que se cierra y se tuesta en la plancha hasta que cruje.",
+          "ingredientes": [
+            "Carne de kebab (pollo, ternera o mixta)",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [
+            "estrella"
+          ],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "taco-picada",
@@ -80,7 +105,22 @@
           "claves": [
             "carne picada",
             "picada"
-          ]
+          ],
+          "desc": "Carne picada de ternera especiada, patatas y queso fundido. Más jugoso y contundente.",
+          "ingredientes": [
+            "Carne picada de ternera especiada",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo"
+          ],
+          "etiquetas": [],
+          "conExtras": true
         },
         {
           "id": "taco-salchicha",
@@ -90,7 +130,24 @@
             "salchicha",
             "salchichas"
           ],
-          "foto": "fotos/taco-salchicha"
+          "foto": "fotos/taco-salchicha",
+          "desc": "Salchicha a la plancha en rodajas con patatas y queso: el favorito de los que no son de kebab.",
+          "ingredientes": [
+            "Salchicha a la plancha",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja",
+            "mostaza"
+          ],
+          "etiquetas": [],
+          "conExtras": true
         },
         {
           "id": "taco-nuggets",
@@ -101,7 +158,22 @@
             "taco nuggets",
             "tacos de nuggets"
           ],
-          "foto": "fotos/taco-nuggets"
+          "foto": "fotos/taco-nuggets",
+          "desc": "Nuggets de pollo crujientes dentro del taco, con patatas y queso fundido.",
+          "ingredientes": [
+            "Nuggets de pollo",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo"
+          ],
+          "etiquetas": [],
+          "conExtras": true
         },
         {
           "id": "taco-pollo",
@@ -112,7 +184,22 @@
             "taco pollo",
             "tacos de pollo"
           ],
-          "foto": "fotos/taco-pollo"
+          "foto": "fotos/taco-pollo",
+          "desc": "Pollo a la plancha en tiras con patatas y salsa de queso. El más ligero de los tacos.",
+          "ingredientes": [
+            "Pollo a la plancha en tiras",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo"
+          ],
+          "etiquetas": [],
+          "conExtras": true
         },
         {
           "id": "taco-atun",
@@ -123,7 +210,23 @@
             "taco de atun",
             "tacos de atun"
           ],
-          "foto": "fotos/taco-atun"
+          "foto": "fotos/taco-atun",
+          "desc": "Atún con patatas y queso fundido, tostado a la plancha. Diferente y al mejor precio.",
+          "ingredientes": [
+            "Atún",
+            "Tortilla de trigo grande tostada a la plancha",
+            "Patatas fritas dentro",
+            "Salsa de queso fundido",
+            "Tu salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "pescado"
+          ],
+          "etiquetas": [],
+          "conExtras": true
         }
       ]
     },
@@ -141,7 +244,29 @@
           "claves": [
             "menu kebab",
             "kebab"
-          ]
+          ],
+          "desc": "Pan de pita bien relleno de carne de kebab, lechuga, tomate, cebolla y salsa, con patatas fritas y bebida.",
+          "ingredientes": [
+            "Pan de pita",
+            "Carne de kebab",
+            "Lechuga, tomate y cebolla",
+            "Salsa",
+            "Patatas fritas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-durum",
@@ -154,7 +279,29 @@
             "dürüm",
             "durum kebab",
             "rollo"
-          ]
+          ],
+          "desc": "Tortilla fina enrollada y tostada, con carne de kebab, verdura y salsa. Con patatas y bebida.",
+          "ingredientes": [
+            "Tortilla de trigo (durum)",
+            "Carne de kebab",
+            "Lechuga, tomate y cebolla",
+            "Salsa",
+            "Patatas fritas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-box",
@@ -166,7 +313,29 @@
             "box",
             "kebab box",
             "caja"
-          ]
+          ],
+          "desc": "Caja de patatas fritas cubierta de carne de kebab y salsas por encima. Con bebida.",
+          "ingredientes": [
+            "Patatas fritas",
+            "Carne de kebab",
+            "Salsa blanca y salsa picante",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [
+            "precio"
+          ],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-plato",
@@ -178,7 +347,30 @@
             "plato",
             "plato kebab",
             "plato combinado"
-          ]
+          ],
+          "desc": "Plato completo: carne de kebab, ensalada, patatas fritas y salsa, con bebida.",
+          "ingredientes": [
+            "Carne de kebab",
+            "Ensalada (lechuga, tomate y cebolla)",
+            "Patatas fritas",
+            "Salsa",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [
+            "hambre"
+          ],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "carne-patatas",
@@ -189,7 +381,27 @@
           "claves": [
             "carne con patatas",
             "carne patatas"
-          ]
+          ],
+          "desc": "Bandeja de carne de kebab abundante sobre patatas fritas, con salsas. Con bebida.",
+          "ingredientes": [
+            "Carne de kebab",
+            "Patatas fritas",
+            "Salsas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "soja"
+          ],
+          "etiquetas": [],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-falafel",
@@ -200,7 +412,24 @@
           "claves": [
             "menu falafel",
             "falafel"
-          ]
+          ],
+          "desc": "Bolas de falafel de garbanzo, crujientes por fuera, con ensalada, salsa de yogur, patatas y bebida.",
+          "ingredientes": [
+            "Falafel de garbanzo",
+            "Ensalada",
+            "Salsa de yogur",
+            "Patatas fritas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "sesamo"
+          ],
+          "etiquetas": [
+            "sincarne"
+          ],
+          "conExtras": false
         },
         {
           "id": "pizza",
@@ -212,7 +441,30 @@
             "pizza",
             "pizza kebab",
             "pizzas"
-          ]
+          ],
+          "desc": "Pizza recién horneada con carne de kebab, champiñones, pimiento y mozzarella gratinada.",
+          "ingredientes": [
+            "Masa de pizza",
+            "Carne de kebab",
+            "Champiñones",
+            "Pimiento",
+            "Mozzarella",
+            "Tomate"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "soja"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "carnes": [
+            "Pollo",
+            "Ternera",
+            "Mixto"
+          ],
+          "conExtras": false
         },
         {
           "id": "pizza-turca",
@@ -224,7 +476,29 @@
             "pizza turca",
             "lahmacun",
             "turca"
-          ]
+          ],
+          "desc": "Pide turca: masa alargada con los bordes dorados, rellena de carne, queso fundido y pimiento. Con patatas y bebida.",
+          "ingredientes": [
+            "Masa de pide",
+            "Carne de pollo o ternera",
+            "Queso fundido",
+            "Pimiento y tomate",
+            "Patatas fritas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "soja"
+          ],
+          "etiquetas": [
+            "nuevo"
+          ],
+          "carnes": [
+            "Pollo",
+            "Ternera"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-hamburguesa",
@@ -246,7 +520,29 @@
                 "hamburguesa doble"
               ]
             }
-          ]
+          ],
+          "desc": "Hamburguesa de pollo o ternera con queso, lechuga, tomate y cebolla en pan de brioche. Con patatas y bebida.",
+          "ingredientes": [
+            "Pan de brioche con sésamo",
+            "Hamburguesa de pollo o ternera",
+            "Queso cheddar",
+            "Lechuga, tomate y cebolla",
+            "Patatas fritas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo",
+            "sesamo",
+            "mostaza"
+          ],
+          "etiquetas": [],
+          "carnes": [
+            "Pollo",
+            "Ternera"
+          ],
+          "conExtras": true
         },
         {
           "id": "menu-pollo-frito",
@@ -257,7 +553,24 @@
           "claves": [
             "pollo frito",
             "menu pollo"
-          ]
+          ],
+          "desc": "Cuatro piezas de pollo frito muy crujiente, con patatas, ensalada, salsas y bebida.",
+          "ingredientes": [
+            "4 piezas de pollo rebozado",
+            "Patatas fritas",
+            "Ensalada",
+            "Salsas",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten",
+            "huevo",
+            "lacteos"
+          ],
+          "etiquetas": [
+            "hambre"
+          ],
+          "conExtras": false
         },
         {
           "id": "menu-alitas",
@@ -268,7 +581,19 @@
           "claves": [
             "menu alitas",
             "menu de alitas"
-          ]
+          ],
+          "desc": "Seis alitas de pollo fritas, doradas y crujientes, con patatas, ensalada y bebida.",
+          "ingredientes": [
+            "6 alitas de pollo",
+            "Patatas fritas",
+            "Ensalada",
+            "Bebida"
+          ],
+          "alergenos": [
+            "gluten"
+          ],
+          "etiquetas": [],
+          "conExtras": false
         }
       ]
     },
@@ -295,7 +620,15 @@
                 "con queso"
               ]
             }
-          ]
+          ],
+          "desc": "Patatas fritas doradas y crujientes. También con queso fundido por encima.",
+          "ingredientes": [
+            "Patatas fritas",
+            "Sal"
+          ],
+          "alergenos": [],
+          "etiquetas": [],
+          "conExtras": false
         },
         {
           "id": "patatas-deluxe",
@@ -314,7 +647,18 @@
                 "con queso"
               ]
             }
-          ]
+          ],
+          "desc": "Gajos de patata con piel, rebozados y especiados. Con queso, aún mejores.",
+          "ingredientes": [
+            "Gajos de patata rebozados y especiados"
+          ],
+          "alergenos": [
+            "gluten"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "conExtras": false
         },
         {
           "id": "patatas-bravas",
@@ -333,7 +677,20 @@
                 "con queso"
               ]
             }
-          ]
+          ],
+          "desc": "Dados de patata fritos con salsa brava y alioli por encima.",
+          "ingredientes": [
+            "Patatas fritas en dados",
+            "Salsa brava",
+            "Alioli"
+          ],
+          "alergenos": [
+            "huevo"
+          ],
+          "etiquetas": [
+            "picante"
+          ],
+          "conExtras": false
         },
         {
           "id": "falafel",
@@ -344,7 +701,21 @@
           "claves": [
             "racion de falafel",
             "falafel"
-          ]
+          ],
+          "desc": "Seis bolas de falafel de garbanzo, crujientes, con salsa de yogur.",
+          "ingredientes": [
+            "6 bolas de falafel",
+            "Salsa de yogur"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "sesamo"
+          ],
+          "etiquetas": [
+            "sincarne"
+          ],
+          "conExtras": false
         },
         {
           "id": "jalapenos",
@@ -355,7 +726,22 @@
             "jalapenos",
             "jalapeno",
             "jalapeños"
-          ]
+          ],
+          "desc": "Jalapeños verdes rellenos de queso y rebozados: pican un poco y el queso se derrite.",
+          "ingredientes": [
+            "Jalapeños verdes",
+            "Queso",
+            "Rebozado"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos",
+            "huevo"
+          ],
+          "etiquetas": [
+            "picante"
+          ],
+          "conExtras": false
         },
         {
           "id": "aros",
@@ -366,7 +752,20 @@
             "aros",
             "aros de cebolla",
             "cebolla"
-          ]
+          ],
+          "desc": "Aros de cebolla rebozados, dorados y crujientes.",
+          "ingredientes": [
+            "Cebolla",
+            "Rebozado"
+          ],
+          "alergenos": [
+            "gluten",
+            "lacteos"
+          ],
+          "etiquetas": [
+            "sincarne"
+          ],
+          "conExtras": false
         },
         {
           "id": "alitas",
@@ -377,7 +776,18 @@
           "claves": [
             "alitas",
             "racion de alitas"
-          ]
+          ],
+          "desc": "Seis alitas de pollo fritas, doradas y crujientes.",
+          "ingredientes": [
+            "6 alitas de pollo"
+          ],
+          "alergenos": [
+            "gluten"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "conExtras": false
         },
         {
           "id": "nuggets",
@@ -388,7 +798,20 @@
           "claves": [
             "nuggets",
             "nugget"
-          ]
+          ],
+          "desc": "Ocho nuggets de pollo crujientes, con salsa para mojar.",
+          "ingredientes": [
+            "8 nuggets de pollo",
+            "Salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "huevo"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "conExtras": false
         },
         {
           "id": "tiras",
@@ -400,7 +823,20 @@
             "tiras",
             "tiras de pollo",
             "tenders"
-          ]
+          ],
+          "desc": "Diez tiras de pollo rebozadas, jugosas por dentro, con salsa.",
+          "ingredientes": [
+            "10 tiras de pollo rebozadas",
+            "Salsa"
+          ],
+          "alergenos": [
+            "gluten",
+            "huevo"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "conExtras": false
         },
         {
           "id": "muslos",
@@ -411,7 +847,16 @@
           "claves": [
             "muslos",
             "muslo"
-          ]
+          ],
+          "desc": "Cuatro muslos de pollo dorados y jugosos.",
+          "ingredientes": [
+            "4 muslos de pollo"
+          ],
+          "alergenos": [
+            "gluten"
+          ],
+          "etiquetas": [],
+          "conExtras": false
         },
         {
           "id": "empanadas",
@@ -422,7 +867,20 @@
             "empanadas",
             "empanada",
             "empanadillas"
-          ]
+          ],
+          "desc": "Empanadillas de atún fritas y doradas, rellenas de atún con tomate.",
+          "ingredientes": [
+            "Masa de empanadilla",
+            "Atún",
+            "Tomate"
+          ],
+          "alergenos": [
+            "gluten",
+            "pescado",
+            "huevo"
+          ],
+          "etiquetas": [],
+          "conExtras": false
         },
         {
           "id": "calamares",
@@ -433,7 +891,22 @@
             "calamares",
             "calamar",
             "rabas"
-          ]
+          ],
+          "desc": "Calamares a la romana con limón y alioli.",
+          "ingredientes": [
+            "Anillas de calamar rebozadas",
+            "Limón",
+            "Alioli"
+          ],
+          "alergenos": [
+            "gluten",
+            "moluscos",
+            "huevo"
+          ],
+          "etiquetas": [
+            "compartir"
+          ],
+          "conExtras": false
         }
       ]
     }
@@ -476,5 +949,52 @@
         "otra salsa"
       ]
     }
-  ]
+  ],
+  "etiquetas": {
+    "estrella": {
+      "txt": "Plato estrella",
+      "ico": "estrella"
+    },
+    "nuevo": {
+      "txt": "Nuevo",
+      "ico": "chispa"
+    },
+    "precio": {
+      "txt": "Mejor precio",
+      "ico": "precio"
+    },
+    "picante": {
+      "txt": "Picante",
+      "ico": "picante"
+    },
+    "sincarne": {
+      "txt": "Sin carne",
+      "ico": "hoja"
+    },
+    "compartir": {
+      "txt": "Para compartir",
+      "ico": "compartir"
+    },
+    "hambre": {
+      "txt": "Mucha hambre",
+      "ico": "llama"
+    }
+  },
+  "alergenos": {
+    "gluten": "Gluten",
+    "crustaceos": "Crustáceos",
+    "huevo": "Huevo",
+    "pescado": "Pescado",
+    "cacahuetes": "Cacahuetes",
+    "soja": "Soja",
+    "lacteos": "Lácteos",
+    "frutos-secos": "Frutos de cáscara",
+    "apio": "Apio",
+    "mostaza": "Mostaza",
+    "sesamo": "Sésamo",
+    "sulfitos": "Sulfitos",
+    "altramuces": "Altramuces",
+    "moluscos": "Moluscos"
+  },
+  "avisoAlergenos": "Alérgenos orientativos de esta propuesta: el local aún no los ha confirmado. Todo se prepara en la misma cocina y freidora, así que puede haber trazas. Si tienes una alergia o intolerancia, pregunta siempre en el local antes de pedir."
 }

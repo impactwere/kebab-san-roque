@@ -60,10 +60,6 @@
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) saltos.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${x.target.id}` ? 'true' : 'false')); }), { rootMargin: '-45% 0px -50% 0px' });
       saltos.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t && t.classList.contains('bloque')) io.observe(t); });
-      // sección actual en el menú de la cabecera
-      const menu = [...document.querySelectorAll('.menu a')];
-      const io2 = new IntersectionObserver((xs) => xs.forEach((x) => { if (x.isIntersecting) menu.forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === `#${x.target.id}` ? 'true' : 'false')); }), { rootMargin: '-40% 0px -55% 0px' });
-      menu.forEach((a) => { const t = document.querySelector(a.getAttribute('href')); if (t) io2.observe(t); });
     }
     // abierto/cerrado en la cabecera
     const pil = $('#pildora');
@@ -110,7 +106,7 @@
   const R = (texto, extra = {}) => ({ texto, ...extra });
   const btn = (txt, decir) => ({ txt, decir: decir || txt });
   const lnk = (txt, href, wa) => ({ txt, href, wa });
-  const MENU_INICIO = [btn('¿Qué me recomiendas?'), btn('¿Qué es un taco francés?'), btn('Precios de los tacos', 'tacos'), btn('¿Abrís hoy?'), btn('¿Dónde estáis?'), btn('Quiero hacer un pedido')];
+  const MENU_INICIO = [btn('¿Qué me recomiendas?'), btn('¿Qué es un taco francés?'), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab'), btn('Tengo 8 €, ¿qué pido?', 'tengo 8 euros que pido'), btn('Somos 4', 'somos 4 personas'), btn('¿Abrís hoy?'), btn('¿Dónde estáis?')];
   const tarjeta = (p, precio, nota) => ({ id: p.id, nombre: p.nombre, foto: p.foto, precio: precio ?? p.precio, nota: nota ?? p.lleva ?? '' });
 
   function horarioDe(t) {
@@ -153,6 +149,68 @@
   }
   const sec = (id) => PLATOS.filter((p) => p.sec === id);
   const P = (id) => PLATOS.find((p) => p.id === id);
+  const fichaBtn = (p, txt) => ({ txt: txt || `Ver la ficha de ${p.nombre}`, ficha: p.id });
+  const ALERG = F.alergenos || {};
+  const ALERG_CLAVES = { gluten: /\b(gluten|celiac\w*|trigo)\b/, lacteos: /\b(lact\w*|leche|queso|lacteo\w*)\b/, huevo: /\b(huevo|huevos)\b/, pescado: /\b(pescado|pescados)\b/,
+    moluscos: /\b(molusco\w*|calamar\w*)\b/, crustaceos: /\b(crustace\w*|marisco\w*|gamba\w*)\b/, soja: /\b(soja)\b/, sesamo: /\b(sesamo)\b/, mostaza: /\b(mostaza)\b/,
+    'frutos-secos': /\b(frutos secos|frutos de cascara|nuez|nueces|almendra\w*|avellana\w*|pistacho\w*)\b/, cacahuetes: /\b(cacahuete\w*|mani)\b/, apio: /\b(apio)\b/, sulfitos: /\b(sulfito\w*)\b/, altramuces: /\b(altramu\w*)\b/ };
+  const etq = (p) => (p.etiquetas || []).map((x) => F.etiquetas?.[x]?.txt).filter(Boolean);
+  let ultimo = null; // último plato del que se habló, para «¿y qué lleva?»
+  function platosDe(hits) { const v = []; for (const h of hits) for (const p of h.platos) if (!v.includes(p)) v.push(p); return v; }
+
+  function queLleva(p) {
+    ultimo = p;
+    const et = etq(p);
+    return R(`*${p.nombre}* · ${euros(p.precio)}${et.length ? ` · ${et.join(' · ')}` : ''}\n${p.desc || ''}\n\nLleva: ${(p.ingredientes || []).join(', ').toLowerCase()}.${p.carnes ? `\nCarne a elegir: ${p.carnes.join(', ').toLowerCase()}.` : ''}${p.conExtras ? `\nExtras: doble carne +2 €, extra de carne +1,50 €.` : ''}`,
+      { cards: [tarjeta(p)], op: [fichaBtn(p), btn(`Alérgenos del ${p.nombre}`, `alergenos del ${p.nombre}`), lnk('Pedirlo por WhatsApp', waHref(`Hola, quería pedir: 1 × ${p.nombre}`), true)] });
+  }
+  function alergenosDe(lista) {
+    const l = lista.slice(0, 3); ultimo = l[0];
+    const filas = l.map((p) => `• *${p.nombre}*: ${(p.alergenos || []).length ? p.alergenos.map((a) => (ALERG[a] || a).toLowerCase()).join(', ') : 'ninguno de los 14 principales en la receta'}`);
+    return R(`Según la ficha (orientativa, *el local aún no la ha confirmado*):\n${filas.join('\n')}\n\nTodo se hace en la misma cocina y freidora, así que puede haber trazas: no te puedo asegurar que sea apto. Si tienes una alergia, pregúntalo antes en el local al *${TEL}*.`,
+      { cards: l.map((p) => tarjeta(p)), op: [...l.slice(0, 2).map((p) => fichaBtn(p)), lnk(`Llamar al ${TEL}`, telHref)] });
+  }
+  function compara(a, b) {
+    ultimo = b;
+    const linea = (p) => `• *${p.nombre}* · ${euros(p.precio)}\n  ${p.desc || p.lleva || ''}`;
+    const dif = Math.abs(a.precio - b.precio);
+    const barato = a.precio < b.precio ? a : b;
+    const soloA = (a.ingredientes || []).filter((x) => !(b.ingredientes || []).includes(x)).slice(0, 2);
+    const soloB = (b.ingredientes || []).filter((x) => !(a.ingredientes || []).includes(x)).slice(0, 2);
+    const conBebida = [a, b].filter((p) => /bebida/i.test(p.lleva || '') || (p.ingredientes || []).includes('Bebida'));
+    let txt = `${linea(a)}\n${linea(b)}\n\n`;
+    txt += dif < 0.01 ? `Cuestan *lo mismo*.` : `El *${barato.nombre}* sale *${euros(dif)} más barato*.`;
+    if (soloA.length || soloB.length) txt += `\nLa diferencia: ${soloA.length ? `el ${a.nombre} lleva ${soloA.join(' y ').toLowerCase()}` : ''}${soloA.length && soloB.length ? '; ' : ''}${soloB.length ? `el ${b.nombre} lleva ${soloB.join(' y ').toLowerCase()}` : ''}.`;
+    if (conBebida.length === 1) txt += `\nSolo el *${conBebida[0].nombre}* incluye patatas y bebida.`;
+    else if (conBebida.length === 2) txt += `\nLos dos son menú con bebida.`;
+    const estrella = [a, b].find((p) => (p.etiquetas || []).includes('estrella'));
+    if (estrella) txt += `\nSi dudas, el *${estrella.nombre}* es el plato estrella de la casa.`;
+    return R(txt, { cards: [tarjeta(a), tarjeta(b)], op: [fichaBtn(a), fichaBtn(b)] });
+  }
+  const NUMS = { una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10 };
+  function presupuesto(euro, gente) {
+    const porCabeza = euro / gente;
+    const opciones = PLATOS.filter((p) => p.sec !== 'raciones' && p.precio <= porCabeza + 0.001).sort((x, y) => y.precio - x.precio);
+    if (!opciones.length) {
+      const min = PLATOS.filter((p) => p.sec !== 'raciones').sort((x, y) => x.precio - y.precio)[0];
+      const r = PLATOS.filter((p) => p.sec === 'raciones' && p.precio <= porCabeza + 0.001).sort((x, y) => y.precio - x.precio);
+      return R(`Con ${euros(euro)}${gente > 1 ? ` para ${gente}` : ''} no llega para un menú (el más económico es el *${min.nombre}*, ${euros(min.precio)}).${r.length ? `\n\nSí da para una ración: ${r.slice(0, 3).map((p) => `*${p.nombre}* (${euros(p.precio)})`).join(', ')}.` : ''}`, { cards: [tarjeta(min)] });
+    }
+    const top = opciones.slice(0, 4);
+    const sobra = porCabeza - top[0].precio;
+    const racion = gente > 1 ? PLATOS.filter((p) => p.sec === 'raciones' && p.precio <= euro - top[0].precio * gente + 0.001).sort((x, y) => y.precio - x.precio)[0] : null;
+    let txt = `Con ${euros(euro)}${gente > 1 ? ` para ${gente} (${euros(porCabeza)} por persona)` : ''} te da para:\n${top.map((p) => `• *${p.nombre}*: ${euros(p.precio)}${p.lleva ? ` · ${p.lleva}` : ''}`).join('\n')}`;
+    if (gente > 1 && racion) txt += `\n\nY si pedís ${gente} × ${top[0].nombre} (${euros(top[0].precio * gente)}), aún os llega para unas *${racion.nombre}* (${euros(racion.precio)}) para compartir: total *${euros(top[0].precio * gente + racion.precio)}*.`;
+    else if (gente === 1 && sobra >= 1) txt += `\n\nCon el *${top[0].nombre}* aún te sobran ${euros(sobra)}${sobra >= 2 ? ': da para *doble carne* (+2 €)' : ''}.`;
+    return R(txt, { cards: top.slice(0, 3).map((p) => tarjeta(p)), op: [fichaBtn(top[0]), btn('¿Qué me recomiendas?')] });
+  }
+  function paraGrupo(n) {
+    const tacos = Math.ceil(n / 2), menus = n - tacos;
+    const tk = P('taco-kebab'), md = P('menu-durum'), rac = n >= 4 ? [P('patatas-deluxe'), P('alitas')] : [P('patatas-deluxe')];
+    const total = tacos * tk.precio + menus * md.precio + rac.reduce((t, p) => t + p.precio, 0);
+    return R(`Para *${n}* os propongo:\n• ${tacos} × *Taco de kebab* (${euros(tk.precio)}): el plato estrella\n${menus ? `• ${menus} × *Menú Durum* (${euros(md.precio)}), con patatas y bebida\n` : ''}${rac.map((p) => `• 1 × *${p.nombre}* para compartir (${euros(p.precio)})`).join('\n')}\n\n*Total: ${euros(total)}* (${euros(total / n)} por persona).`,
+      { cards: [tarjeta(tk), tarjeta(md), tarjeta(rac[0])], op: [lnk('Pedirlo por WhatsApp', waHref(`Hola, somos ${n} y queríamos pedir: ${tacos} × Taco de kebab${menus ? `, ${menus} × Menú Durum` : ''}, ${rac.map((p) => `1 × ${p.nombre}`).join(', ')}`), true), btn('Lo más barato', 'lo mas barato')] });
+  }
 
   function responder(crudo) {
     const t = norm(crudo);
@@ -163,17 +221,38 @@
     if (/\b(no puedo respirar|me ahogo|se me (ha )?hinchad|hinchazon|reaccion alergica|me ha sentado mal|me he puesto malo|intoxicacion|urgencia|ambulancia|anafila)/.test(t)) {
       return R(`⚠️ Si hay *hinchazón de cara o labios, dificultad para respirar* o va a peor, *llama ya al 112*.\n\nDespués avisa al local de la posible alergia al *${TEL}* para que lo revisen. Desde aquí no puedo valorar síntomas.`, { op: [lnk('Llamar al 112', 'tel:112'), lnk(`Llamar al local`, telHref)] });
     }
-    // dietas y alérgenos: solo lo comprobado, y siempre al local
-    if (/\b(alerg\w*|gluten|celiac\w*|celiaco|lactosa|intoleran\w*|frutos secos|cacahuete|marisco|huevo|sesamo|trazas)\b/.test(t)) {
-      return R(`No tengo la información de alérgenos verificada (ni la de trazas o cómo se cocina cada cosa), así que no te puedo asegurar que algo sea apto 🙏\n\nAntes de pedir, pregunta en el local al *${TEL}*: ellos te dicen qué lleva cada plato.`, { op: [lnk(`Llamar al ${TEL}`, telHref), lnk('Preguntar por WhatsApp', waHref('Hola, tengo una alergia y quería saber qué puedo pedir'), true)] });
+    const hits0 = buscaPlatos(t);
+    let nombrados = platosDe(hits0);
+    const anafora = !nombrados.length && ultimo && /^(y |e )?(que|cuanto|cuales|tiene|lleva|alergenos|ingredientes|y eso|de que)\b/.test(t) && t.split(' ').length <= 6;
+    if (anafora) nombrados = [ultimo];
+    // dietas y alérgenos: los de la ficha, siempre como orientativos y al local (C0595, C0562)
+    const preguntaAlergia = /\b(alerg\w*|gluten|celiac\w*|celiaco|lactosa|intoleran\w*|frutos secos|cacahuete|marisco|huevo|sesamo|trazas|soja|mostaza|pescado|molusco\w*)\b/.test(t);
+    if (preguntaAlergia && nombrados.length && !/\b(celiac\w*|celiaco)\b/.test(t)) return alergenosDe(nombrados);
+    if (preguntaAlergia) {
+      return R(`No tengo la información de alérgenos verificada por el local (ni la de trazas o cómo se cocina cada cosa), así que no te puedo asegurar que algo sea apto 🙏\n\nEn la ficha de cada plato tienes sus alérgenos *orientativos*, pero antes de pedir pregunta en el local al *${TEL}*: ellos te dicen qué lleva cada plato.`, { op: [lnk(`Llamar al ${TEL}`, telHref), lnk('Preguntar por WhatsApp', waHref('Hola, tengo una alergia y quería saber qué puedo pedir'), true)] });
     }
     if (/\b(vegetarian\w*|vegan\w*|sin carne|no como carne)\b/.test(t)) {
       return R(`En la carta, sin carne, están:\n• *Menú Falafel*: ${euros(P('menu-falafel').precio)}\n• *Falafel* (6 uds): ${euros(P('falafel').precio)}\n• *Patatas fritas, deluxe o bravas*, *aros de cebolla* y *jalapeños con queso*.\n\nLo que no tengo confirmado es si se fríe todo en el mismo aceite o qué llevan las salsas: si es importante para ti, pregúntalo en el local al ${TEL}.`, { cards: [tarjeta(P('menu-falafel')), tarjeta(P('falafel'))] });
     }
     if (/\bhalal\b/.test(t)) return R(`Ese dato no lo tengo confirmado, y prefiero no decirte algo que no sé. Pregúntalo en el local al *${TEL}* o por WhatsApp.`, { op: [lnk('Preguntar por WhatsApp', waHref('Hola, ¿la carne es halal?'), true)] });
     if (/\b(salsa|salsas)\b/.test(t) && !buscaExtras(t).length) return R(`${F.salsa}\n\nQué salsas hay ese día te lo dicen en el local. Una salsa más cuesta +${euros(EXTRAS.find((x) => x.id === 'dos-salsas').precio)} (dos salsas).`);
+    // comparar dos platos
+    const unicos = platosDe(hits0.filter((h) => h.platos.length === 1));
+    if (unicos.length >= 2 && /\b(diferencia\w*|compar\w*|vs|versus|mejor|cual|que me pido|o)\b/.test(t)) return compara(unicos[0], unicos[1]);
+    // qué lleva / ingredientes / cómo es un plato concreto
+    if (/\b(que lleva|que llevan|lleva|llevan|ingrediente\w*|de que es|de que son|como es|como son|que tiene|que trae|que viene|descripcion|ficha|ensena\w*|ver)\b/.test(t) && nombrados.length && !/\btaco frances|tacos franceses|que es un taco\b/.test(t)) {
+      if (nombrados.length > 1 && !anafora) return R(`¿De cuál te digo lo que lleva?\n${nombrados.slice(0, 4).map((p) => `• *${p.nombre}*: ${euros(p.precio)}`).join('\n')}`, { cards: nombrados.slice(0, 3).map((p) => tarjeta(p)), op: nombrados.slice(0, 3).map((p) => btn(p.nombre, `que lleva el ${p.nombre}`)) });
+      return queLleva(nombrados[0]);
+    }
+    // presupuesto: «tengo 10 euros», «somos 3 con 25 €»
+    const dinero = /(\d+(?:[.,]\d{1,2})?)\s*(?:€|euros?|eur|pavos|napos)\b/.exec(t);
+    const gente = (() => { const m = /\b(?:para|somos|seremos|semos)\s+(\d+|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\b(?:\s+personas?)?/.exec(t); if (!m) return 0; return Number(m[1]) || NUMS[m[1]] || 0; })();
+    if (dinero && /\b(tengo|con|presupuesto|menos de|hasta|maximo|gastar|llevo|me llega|da para|que puedo|que me pido|que pido)\b/.test(t)) return presupuesto(Number(dinero[1].replace(',', '.')), Math.max(1, gente));
+    if (gente >= 2 && !hits0.length && !/\b(reserv\w*|mesa|mesas)\b/.test(t)) return paraGrupo(Math.min(gente, 12));
+    if (/\b(picante|picantes|pique|picar fuerte|pica)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('picante')); return lista('🌶️ Lo que pica:', l, 'Y cualquier plato lo puedes pedir con salsa picante: dilo al pedir.'); }
+    if (/\b(nuevo|nuevos|novedad\w*|ultimo que|recien)\b/.test(t) && !hits0.length) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('nuevo')); if (l.length) return R(`✨ Lo nuevo de la carta: ${l.map((p) => `*${p.nombre}* (${euros(p.precio)})`).join(', ')}.\n${l[0].desc || ''}`, { cards: l.map((p) => tarjeta(p)), op: [fichaBtn(l[0])] }); }
     // pedidos: el local los gestiona por WhatsApp o teléfono (no se promete envío ni pago)
-    const hits = buscaPlatos(t);
+    const hits = hits0;
     const quierePedir = /\b(pedir|pedido|encarg\w*|domicilio|a casa|reparto|repart\w*|envio|envias|enviais|llevais|traeis|delivery|glovo|just eat|uber|para llevar|recoger|recogida)\b/.test(t) || /\bquiero (un|una|dos|tres|\d)\b/.test(t);
     if (quierePedir) {
       const domicilio = /\b(domicilio|a casa|reparto|repart\w*|envio|envias|enviais|llevais|traeis|delivery|glovo|just eat|uber)\b/.test(t);
@@ -209,7 +288,7 @@
     }
     if (/\b(compartir|para picar|picoteo|entrantes|raciones|racion)\b/.test(t) && !hits.length) return lista('🍟 *Raciones* para picar o compartir:', sec('raciones'), 'Patatas fritas, deluxe y bravas también van *con queso* (+1 €).');
     // precios de platos concretos
-    if (hits.length) return precios(hits, t);
+    if (hits.length) { if (unicos.length === 1) ultimo = unicos[0]; const r = precios(hits, t); if (unicos.length === 1 && hits.length === 1) r.op = [fichaBtn(unicos[0]), ...(r.op || [])].slice(0, 3); return r; }
     if (/\b(taco|tacos|frances|franceses|frensh)\b/.test(t)) return lista('🌯 *Tacos franceses*:', sec('tacos'), 'Todos con patatas y salsa dentro. Extras: doble carne +2 €, extra de carne +1,50 €.');
     if (/\b(menu|menus|combo|combos)\b/.test(t)) return lista('🍽️ *Menús* (con patatas y bebida):', sec('menus'));
     if (/\b(extra|extras|doble|queso)\b/.test(t) && buscaExtras(t).length === 0) return R(`Extras:\n${EXTRAS.map((x) => `• *${x.nombre}*: +${euros(x.precio)}`).join('\n')}\n\nPatatas fritas, deluxe y bravas *con queso*: +1 €.`);
@@ -248,12 +327,12 @@
       const c = document.createElement('div'); c.className = 'tarjetas';
       for (const x of m.cards) {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'tarjeta';
-        b.setAttribute('aria-label', `Ver ${x.nombre} en la carta`);
+        b.setAttribute('aria-label', `Ver la ficha de ${x.nombre}`);
         if (x.foto) { const i = document.createElement('img'); i.src = `img/${x.foto}.webp`; i.alt = ''; i.width = 52; i.height = 52; b.append(i); } else { const s = document.createElement('span'); s.className = 'sinfoto'; s.textContent = '🌯'; s.setAttribute('aria-hidden', 'true'); b.append(s); }
         const tx = document.createElement('span'); const n = document.createElement('b'); n.textContent = x.nombre; tx.append(n);
         if (x.nota) { const s = document.createElement('small'); s.textContent = x.nota; tx.append(s); }
         const pr = document.createElement('span'); pr.className = 'pr'; pr.textContent = euros(x.precio);
-        b.append(tx, pr); b.addEventListener('click', () => irA(`p-${x.id}`)); c.append(b);
+        b.append(tx, pr); b.addEventListener('click', () => { if (window.__abreFicha) { if (matchMedia('(max-width: 720px)').matches) cerrar(false); window.__abreFicha(x.id, b); } else irA(`p-${x.id}`); }); c.append(b);
       }
       cuerpo.append(c);
     }
@@ -261,6 +340,7 @@
       const o = document.createElement('div'); o.className = 'opciones';
       for (const x of m.op) {
         if (x.href) { const a = document.createElement('a'); a.href = x.href; a.textContent = x.txt; if (/^https?:/.test(x.href)) { a.target = '_blank'; a.rel = 'noopener'; } if (x.wa) a.className = 'wa'; o.append(a); }
+        else if (x.ficha) { const b = document.createElement('button'); b.type = 'button'; b.className = 'ficha-op'; b.textContent = x.txt; b.addEventListener('click', () => { if (matchMedia('(max-width: 720px)').matches) cerrar(false); window.__abreFicha && window.__abreFicha(x.ficha, b); }); o.append(b); }
         else { const b = document.createElement('button'); b.type = 'button'; b.textContent = x.txt; b.addEventListener('click', () => enviar(x.decir)); o.append(b); }
       }
       cuerpo.append(o);
@@ -308,5 +388,7 @@
     document.querySelectorAll('[data-asis]').forEach((b) => b.addEventListener('click', () => abrir(b.dataset.asis)));
   }
   pagina();
+  window.__estadoSanRoque = estado;
+  window.__abreAsistente = abrir;
   window.__asistenteSanRoque = responder; // para las pruebas automáticas
 })();

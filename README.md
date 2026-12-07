@@ -8,13 +8,25 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
 - **Datos:** todo sale de `ficha.json` (carta, precios, horario, teléfonos). Tras cambiarla: `python construir.py`
   (estampa la carta y el horario en `index.html` y escribe `ficha.js` para el asistente).
 - **Asistente:** `asistente.js`, sin servidor ni IA externa. Aplica las reglas de `Memoria general` de restaurantes y webs
-  (precios con extras y total, horario de hoy, nada de alérgenos/envío/pagos/reservas sin confirmar, 112 ante una reacción,
-  pedido ya redactado para el WhatsApp del local).
-- **Imágenes 3D:** cada plato de la carta es un modelo de Blender hecho con código (`Proyectos/Kebab San Roque/3D/`:
-  `kebab3d.py` materiales y taco/espada, `platos.py` el resto de la carta, `render_kebab.py` renders y vueltas de 360°,
-  `exportar.py` → `img/3d/`). La espada de la portada usa la foto real del cartel del local envuelta en un modelo con su
-  silueta. Las tarjetas con «360°» giran al pasar el ratón (en el móvil, al pasar por el centro de la pantalla), con hojas
-  de 24 fotogramas como en AJ7; con «reducir movimiento» se quedan quietas. En el pie se avisa de que son ilustraciones.
+  (precios con extras y total, horario de hoy, nada de envío/pagos/reservas sin confirmar, 112 ante una reacción,
+  pedido ya redactado para el WhatsApp del local). Además: qué lleva cada plato (y «¿y qué lleva?» sobre el último nombrado),
+  alérgenos orientativos de un plato siempre con «pregunta en el local» (nunca asegura «sin gluten»), comparar dos platos,
+  presupuesto («tengo 8 €», «somos 3 con 25 €»), propuesta para un grupo («somos 4»), lo picante y lo nuevo; sus tarjetas y
+  botones abren la ficha del plato.
+- **Fotos:** fotos de producto hechas con ChatGPT (encargo en `../Encargo imágenes ChatGPT.md`), originales en
+  `../Imágenes/fotos-chatgpt/`; `python preparar_fotos.py` las recorta y pasa a `img/fotos/*.webp`. En el pie se avisa de
+  que son orientativas. Ya no hay 3D ni giros (el equipo prefirió fotos fijas apetecibles).
+- **Ficha de cada plato** (`carta.js`): al tocar una tarjeta o una fila de tacos se abre un diálogo (en el móvil, hoja que
+  sube desde abajo y se cierra arrastrando): foto, etiquetas, precio, descripción, carne a elegir, extras con el total al
+  momento, «Pedir por WhatsApp» con el mensaje escrito, «Pregunta al asistente», qué lleva, alérgenos con iconos (orientativos,
+  con aviso), «Te puede gustar» y flechas entre platos (también con ← →). `#plato-<id>` en la URL abre esa ficha.
+- **Cómo llegar:** botón flotante junto al asistente (y en la barra del móvil) que abre una ventana con abierto/cerrado,
+  horario de hoy, dirección, Google Maps, llamar y las reseñas de Google (dejar la tuya / leer opiniones).
+- **Etiquetas:** `etiquetas` de cada plato en `ficha.json` (estrella, nuevo, precio, picante, sincarne, compartir, hambre).
+- **Iconos:** `img/iconos.svg` (sprite de 34 iconos silueta: alérgenos `al-*`, etiquetas `et-*`, extras `ex-*`, info `in-*`).
+  Hay un encargo para ChatGPT (`../Encargo iconos ChatGPT.md`) para sustituirlos por unos dibujados con los mismos nombres.
+- **Cabecera:** el enlace de la sección donde estás se marca con una barra que se desliza, hay barra de progreso, y en
+  móvil/tableta se esconde al bajar y vuelve al subir, con chips de sección (Ofertas, Tacos, Menús, Raciones…).
 - **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030).
 - **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
 - **Vídeo:** `node pruebas/video.mjs http://127.0.0.1:8795 salida.mp4 [--movil]` graba un recorrido de la web.
@@ -23,7 +35,7 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
 ```
 python pruebas/servidor.py . 8795
 set CHROME=<chrome.exe o chrome-headless-shell.exe>
-node pruebas/asistente.mjs http://127.0.0.1:8795     # 34 preguntas de clientes + la interfaz del chat
+node pruebas/asistente.mjs http://127.0.0.1:8795     # 47 preguntas de clientes + la interfaz del chat
 node pruebas/barrido.mjs http://127.0.0.1:8795 --paginas index --anchos 320,360,390,768,1024,1366,1920
 node pruebas/revisar.mjs .
 ```
@@ -32,5 +44,6 @@ node pruebas/revisar.mjs .
 - Horario (sacado de las fichas públicas de Google) y festivos.
 - «Uno de los dos sitios de Guadalajara con tacos franceses» (lo dijo el equipo).
 - Si hacen envío a domicilio y si aceptan Bizum/tarjeta (la web no lo promete).
-- Alérgenos, halal, opciones sin gluten (el asistente deriva siempre al local).
-- Mejor aún: fotos propias de los platos reales para sustituir las ilustraciones 3D (o mezclarlas).
+- Alérgenos e ingredientes de cada plato (en `ficha.json` son orientativos, puestos por nosotros), halal, sin gluten.
+- Etiquetas: qué es «Nuevo» (puesto a la pizza turca como ejemplo) y el resto.
+- Mejor aún: fotos propias de los platos reales para sustituir las de ChatGPT (o mezclarlas).

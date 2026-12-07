@@ -21,14 +21,25 @@ def medidas(ruta: str) -> tuple[int, int]:
         return im.size
 
 
+def ico(nombre: str, clase: str = "ico") -> str:
+    return f'<svg class="{clase}" aria-hidden="true"><use href="img/iconos.svg#{nombre}"/></svg>'
+
+
+def etiquetas(p: dict) -> str:
+    et = [F["etiquetas"][x] | {"id": x} for x in p.get("etiquetas", [])]
+    return "".join(f'<span class="etq etq-{x["id"]}">{ico("et-" + x["ico"])}{e(x["txt"])}</span>' for x in et)
+
+
 def plato(p: dict) -> str:
     foto = ""
     if p.get("foto"):
         w, h = medidas(f'{p["foto"]}.webp')
-        foto = f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="{e(p["nombre"])}" width="{w}" height="{h}" loading="lazy" decoding="async"></div>'
+        et = etiquetas(p)
+        foto = (f'<div class="plato-foto"><img src="img/{p["foto"]}.webp" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">'
+                f'{f"<div class=\"etqs\">{et}</div>" if et else ""}<span class="plato-mas" aria-hidden="true">{ico("in-mas")}</span></div>')
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
-    return (f'<article class="plato" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4>{e(p["nombre"])}</h4>{lleva}</div>'
+    return (f'<article class="plato" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
             f'<span class="pr">{euros(p["precio"])}{var}</span></article>')
 
 
@@ -47,7 +58,12 @@ def carta() -> str:
 
 def tacos() -> str:
     s = next(x for x in F["secciones"] if x["id"] == "tacos")
-    return "".join(f'<div class="fila" id="p-{p["id"]}"><span>{e(p["nombre"])}</span><span class="puntos" aria-hidden="true"></span><span class="pr">{euros(p["precio"])}</span></div>' for p in s["platos"])
+    filas = []
+    for p in s["platos"]:
+        et = etiquetas(p)
+        filas.append(f'<button type="button" class="fila" id="p-{p["id"]}" data-abre="{p["id"]}"><img src="img/{p["foto"]}.webp" alt="" width="44" height="44" loading="lazy" decoding="async">'
+                     f'<span class="fila-n">{e(p["nombre"])}{et}</span><span class="puntos" aria-hidden="true"></span><span class="pr">{euros(p["precio"])}</span></button>')
+    return "".join(filas)
 
 
 def horario() -> str:
