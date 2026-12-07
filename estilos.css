@@ -923,3 +923,14 @@ img.carga { opacity: 0; }
   .flotan .ubi-btn { padding: 0; width: 48px; justify-content: center; }
   .flotan .ubi-btn > :not(svg) { display: none; }
 }
+/* pantallas bajas (móvil apaisado, portátil pequeño): el total y «Pedir» siempre a la vista en la ficha */
+@media (min-width: 721px) and (max-height: 560px) {
+  .f-pedir { position: sticky; bottom: 0; z-index: 4; box-shadow: 0 -12px 24px -14px rgba(0, 0, 0, .45); }
+}
+@media (min-width: 721px) and (max-height: 560px) {
+  .f-pedir { flex-wrap: nowrap; gap: 10px; padding: 8px 8px 8px 14px; border-radius: 16px; }
+  .f-cant { margin-left: 0; }
+  .f-pedir .btn { flex: 1 1 auto; min-height: 44px; font-size: 14.5px; padding-inline: 12px; }
+  .f-pedir .wa-mas { display: none; }
+  .f-total b { font-size: 26px; }
+}
