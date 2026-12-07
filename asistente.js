@@ -372,7 +372,7 @@
     if (!cuerpo.childElementCount) {
       let previo = []; try { previo = JSON.parse(sessionStorage.getItem(GUARDA) || '[]'); } catch (_) { previo = []; }
       if (previo.length) { previo.forEach((m) => { historial.push(m); pinta(m, false); }); }
-      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te digo qué lleva cada plato, cuánto cuesta, si estamos abiertos y cómo llegar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
+      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te digo qué lleva cada plato y cuánto cuesta, te comparo dos platos o te busco algo según lo que quieras gastar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
     }
     baja();
     if (pregunta) enviar(pregunta);
