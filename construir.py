@@ -30,6 +30,13 @@ def etiquetas(p: dict) -> str:
     return "".join(f'<span class="etq etq-{x["id"]}">{ico("et-" + x["ico"])}{e(x["txt"])}</span>' for x in et)
 
 
+def hueco_asistente() -> str:
+    """Tarjeta que cierra la rejilla de menús: invita a preguntar al asistente cuál pedir."""
+    return ('<div class="plato-asis"><span class="plato-asis-ico">' + ico("in-chat") + '</span>'
+            '<h4>¿No sabes cuál pedir?</h4><p>El asistente te compara dos menús o te busca algo según lo que quieras gastar.</p>'
+            '<button type="button" class="btn" data-asis="¿Qué menú me recomiendas?">Preguntar<span class="solo-pc"> al asistente</span></button></div>')
+
+
 def plato(p: dict) -> str:
     foto = ""
     if p.get("foto"):
@@ -49,8 +56,9 @@ def carta() -> str:
         if s["id"] == "tacos":
             continue  # los tacos tienen su sección propia (#taco)
         partes.append(f'<div class="bloque" id="b-{s["id"]}"><div class="bloque-cab"><h3>{e(s["titulo"])}</h3><p>{e(s["nota"])}</p></div>'
-                      f'<div class="platos">{"".join(plato(p) for p in s["platos"])}</div></div>')
-    extras = "".join(f'<div class="extra" id="p-{x["id"]}"><span>{e(x["nombre"])}</span><span class="pr">+{euros(x["precio"])}</span></div>' for x in F["extras"])
+                      f'<div class="platos">{"".join(plato(p) for p in s["platos"])}{hueco_asistente() if s["id"] == "menus" else ""}</div></div>')
+    ex_ico = {"solo-carne": "ex-carne", "extra-carne": "ex-carne", "doble-carne": "ex-doble", "dos-salsas": "ex-salsa"}
+    extras = "".join(f'<div class="extra" id="p-{x["id"]}"><span>{ico(ex_ico.get(x["id"], "in-mas"))}{e(x["nombre"])}</span><span class="pr">+{euros(x["precio"])}</span></div>' for x in F["extras"])
     partes.append(f'<div class="bloque" id="b-extras"><div class="bloque-cab"><h3>Extras</h3><p>Para cualquier taco, durum o menú.</p></div>'
                   f'<div class="extras">{extras}</div><p class="salsa"><span aria-hidden="true">🥫</span>{e(F["salsa"])}</p></div>')
     return "\n".join(partes)

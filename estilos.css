@@ -825,3 +825,41 @@ dialog.entra .ubi-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 
   .f-cant { margin-left: auto; }
   .f-pedir .btn { flex: 1 1 100%; max-width: none; }
 }
+
+/* ---- tanda 5: portada en el móvil, el titular monta sobre la foto y el botón cabe en la primera pantalla ---- */
+@media (max-width: 720px) {
+  .portada-foto { height: min(64vw, 300px); }
+  .portada-foto img { object-position: 70% 46%; }
+  .portada-foto::after { background: linear-gradient(180deg, rgba(14, 9, 7, .05) 30%, rgba(20, 13, 11, .75) 72%, #140d0b 100%); }
+  .portada-in { margin-top: -96px; padding-bottom: 28px; }
+  .portada h1 { margin: 0 0 12px; }
+  .portada .entrada { font-size: 15.5px; line-height: 1.5; margin-bottom: 18px; }
+  .datos { margin-top: 16px; }
+}
+@media (max-width: 380px) { .portada-in { margin-top: -80px; } }
+/* opiniones: burbujas que invitan a opinar (sin notas inventadas) */
+.burbuja-t { font-weight: 800; font-size: 15px; color: var(--tinta); }
+.estrellas.vacias { color: #e8a21b; letter-spacing: 4px; font-size: 20px; line-height: 1; }
+@media (max-width: 720px) { .burbuja { width: 58%; padding: 12px 14px; } .burbuja-t { font-size: 14px; } }
+/* tarjeta que cierra la rejilla de menús */
+.plato-asis { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 26px 22px; border-radius: var(--radio, 20px); color: #fff; background: radial-gradient(120% 90% at 100% 0%, rgba(255, 140, 50, .35), transparent 60%), linear-gradient(160deg, #2a1712, #140d0b); box-shadow: 0 20px 40px -26px rgba(27, 18, 16, .8); position: relative; overflow: hidden; }
+.plato-asis::after { content: "?"; position: absolute; right: -6px; bottom: -40px; font: 400 170px/1 var(--f-titulo); color: rgba(255, 255, 255, .05); pointer-events: none; }
+.plato-asis-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--rojo); box-shadow: 0 10px 20px -10px rgba(211, 32, 46, .9); }
+.plato-asis-ico svg.ico { width: 24px; height: 24px; color: #fff; }
+.plato-asis h4 { margin: 6px 0 0; font: 400 28px/1 var(--f-titulo); text-transform: uppercase; }
+.plato-asis p { margin: 0; font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, .78); }
+.plato-asis .btn { align-self: flex-start; margin-top: 6px; position: relative; z-index: 1; }
+/* extras: con icono y a todo el ancho */
+.extras { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.extra > span:first-child { display: inline-flex; align-items: center; gap: 10px; }
+.extra svg.ico { width: 22px; height: 22px; color: var(--rojo); flex: none; }
+@media (max-width: 1020px) { .extras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .plato-asis { padding: 18px 14px; gap: 8px; }
+  .plato-asis h4 { font-size: 22px; }
+  .plato-asis p { font-size: 13px; }
+  .plato-asis .btn { align-self: stretch; padding-inline: 10px; font-size: 13.5px; min-height: 44px; }
+  .extra { padding: 14px; font-size: 14.5px; }
+  .extra .pr { font-size: 19px; }
+}
+@media (max-width: 720px) { .solo-pc { display: none; } }
