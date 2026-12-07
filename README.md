@@ -1,7 +1,7 @@
 # Kebab San Roque · propuesta de web (ImpactWere)
 
 Web informativa de demostración para **Kebab San Roque** (tacos franceses y kebab, calle San Roque, Guadalajara).
-No es la web oficial del local: lleva un aviso arriba y no se indexa (`noindex`). No vende ni recoge pedidos:
+No es la web oficial del local: lleva un aviso arriba y no se indexa (`noindex`). **Es puramente informativa:** no vende, no recoge pedidos y no lleva a WhatsApp:
 enseña la carta con precios, el horario, el mapa y un asistente que responde en el navegador.
 
 - **Publicada:** https://impactwere.github.io/kebab-san-roque/
@@ -9,7 +9,7 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   (estampa la carta y el horario en `index.html` y escribe `ficha.js` para el asistente).
 - **Asistente:** `asistente.js`, sin servidor ni IA externa. Aplica las reglas de `Memoria general` de restaurantes y webs
   (precios con extras y total, horario de hoy, nada de envío/pagos/reservas sin confirmar, 112 ante una reacción,
-  pedido ya redactado para el WhatsApp del local). Además: qué lleva cada plato (y «¿y qué lleva?» sobre el último nombrado),
+  y si alguien quiere pedir, explica que la web es informativa y da el teléfono del local). Además: qué lleva cada plato (y «¿y qué lleva?» sobre el último nombrado),
   alérgenos orientativos de un plato siempre con «pregunta en el local» (nunca asegura «sin gluten»), comparar dos platos,
   presupuesto («tengo 8 €», «somos 3 con 25 €»), propuesta para un grupo («somos 4»), lo picante y lo nuevo; sus tarjetas y
   botones abren la ficha del plato.
@@ -17,11 +17,11 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   `../Imágenes/fotos-chatgpt/`; `python preparar_fotos.py` las recorta y pasa a `img/fotos/*.webp`. En el pie se avisa de
   que son orientativas. Ya no hay 3D ni giros (el equipo prefirió fotos fijas apetecibles).
 - **Ficha de cada plato** (`carta.js`): al tocar una tarjeta o una fila de tacos se abre un diálogo (en el móvil, hoja que
-  sube desde abajo y se cierra arrastrando): foto, etiquetas, precio, descripción, carne a elegir, extras con el total al
-  momento, «Pedir por WhatsApp» con el mensaje escrito, «Pregunta al asistente», qué lleva, alérgenos con iconos (orientativos,
+  sube desde abajo y se cierra arrastrando): foto, etiquetas, precio, descripción, carnes y extras (como información, con su
+  precio), «Pregunta al asistente», qué lleva, alérgenos con iconos (orientativos,
   con aviso), «Te puede gustar» y flechas entre platos (también con ← →, y en el móvil deslizando la foto a los lados).
-  En el ordenador, bajo la foto, miniaturas de la sección e info de recogida/horario. Cantidad (− 1 +) junto al total; el
-  mensaje de WhatsApp lleva la cantidad, la carne y los extras. `#plato-<id>` en la URL abre esa ficha.
+  En el ordenador, bajo la foto, miniaturas de la sección, dirección y horario de hoy. Sin cantidad, total ni botón de pedir.
+  `#plato-<id>` en la URL abre esa ficha.
 - **Cómo llegar:** botón flotante junto al asistente (y en la barra del móvil) que abre una ventana con abierto/cerrado,
   horario de hoy (y desplegable con toda la semana), dirección, Google Maps, llamar y las reseñas de Google (dejar la tuya / leer opiniones).
 - **Etiquetas:** `etiquetas` de cada plato en `ficha.json` (estrella, nuevo, precio, picante, sincarne, compartir, hambre).
@@ -31,7 +31,7 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   móvil/tableta se esconde al bajar y vuelve al subir, con chips de sección (Ofertas, Tacos, Menús, Raciones…).
 - **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030); las burbujas
   decorativas solo invitan a opinar («¿Qué tal tu taco?» con estrellas vacías).
-- **Carta:** la rejilla de menús acaba en una tarjeta «¿No sabes cuál pedir?» que abre el asistente con la pregunta
+- **Carta:** la rejilla de menús acaba en una tarjeta «¿No sabes cuál elegir?» que abre el asistente con la pregunta
   hecha (`data-asis`, la genera `construir.py`); los extras llevan icono (`ex-*`).
 - **Portada en el móvil:** `img/fotos/portada-900.webp` por `srcset` (la hace `preparar_fotos.py`); el botón de la carta
   queda dentro de la primera pantalla desde 360 px.
