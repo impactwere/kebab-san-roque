@@ -280,6 +280,11 @@
     if (/\b(recomiend\w*|recomendacion|aconsej\w*|sugier\w*|que pido|que me pido|que pedir|lo mejor|el mejor|la mejor|mas pedido|mas vendido|especialidad|estrella|primera vez|no se que|hambre)\b/.test(t)) {
       if (/\btaco|tacos\b/.test(t)) return R(`Si es tu primera vez, el *Taco de kebab* (${euros(P('taco-kebab').precio)}): es el clásico de la casa. Si quieres algo distinto, el de *carne picada* o el de *pollo* (${euros(P('taco-pollo').precio)}).\n\nY si tienes mucha hambre, pídelo con *doble carne* (+${euros(2)}).`, { cards: [tarjeta(P('taco-kebab'), undefined, 'El clásico de la casa')], op: [lnk('Pedirlo por WhatsApp', waHref('Hola, quería pedir: 1 × Taco de kebab'), true), btn('Ver todos los tacos', 'tacos')] });
       if (/\b(barat\w*|economic\w*|poco dinero)\b/.test(t)) return responder('lo mas barato');
+      if (/\b(menu|menus)\b/.test(t)) {
+        const [d, k, bx] = ['menu-durum', 'menu-kebab', 'menu-box'].map(P);
+        return R(`Todos los menús llevan *patatas y bebida*. Según lo que te apetezca:\n• En pan de pita: *Menú Kebab*, ${euros(k.precio)}\n• Enrollado y tostado: *Menú Durum*, ${euros(d.precio)}\n• El más económico: *Menú Box* (patatas con la carne por encima), ${euros(bx.precio)}\n\nEn todos eliges pollo, ternera o mixto.`,
+          { cards: [tarjeta(k), tarjeta(d), tarjeta(bx, undefined, 'El más económico')], op: [fichaBtn(k), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
+      }
       return R(`La especialidad de la casa son los *tacos franceses* 🔥\n• Para estrenarte: *Taco de kebab*, ${euros(P('taco-kebab').precio)}\n• Si quieres menú completo con patatas y bebida: *Menú Durum*, ${euros(P('menu-durum').precio)}\n• Para compartir: *Patatas deluxe con queso*, ${euros(6)}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'La especialidad'), tarjeta(P('menu-durum')), tarjeta(P('patatas-deluxe'), 6, 'Con queso')], op: [lnk('Pedir por WhatsApp', waHref('Hola, quería hacer un pedido'), true)] });
     }
     if (/\b(barat\w*|economic\w*|poco dinero|menos de)\b/.test(t)) {
