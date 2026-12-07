@@ -907,3 +907,19 @@ img.carga { opacity: 0; }
 @keyframes latido-foto { to { background-position: -150% 0; } }
 .plato-foto img, .fila img, .oferta-img img { transition: opacity .45s ease, transform .45s cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .plato-foto:has(img.carga) { animation: none; } }
+/* móvil apaisado (pantalla baja): la portada vuelve a texto sobre la foto, para que se lea sin bajar */
+@media (max-width: 1020px) and (max-height: 520px) and (orientation: landscape) {
+  .portada { display: block; }
+  .portada-foto { position: absolute; inset: 0; height: auto; z-index: -2; }
+  .portada-foto img { object-position: 80% 50%; }
+  .portada-foto::after { background: linear-gradient(90deg, rgba(14, 9, 7, .94) 0%, rgba(14, 9, 7, .8) 45%, rgba(14, 9, 7, .1) 80%); }
+  .portada-in { margin-top: 0; padding-block: 18px 22px; grid-template-columns: minmax(0, 1fr); padding-right: 38%; }
+  .portada h1 { font-size: clamp(34px, 7vw, 52px); }
+  .portada .entrada { font-size: 14.5px; margin-bottom: 14px; }
+  .portada .etiqueta, .portada-lado { display: none; }
+  .aviso { padding-block: 4px; font-size: 12px; }
+}
+@media (max-width: 1020px) and (max-height: 520px) and (orientation: landscape) {
+  .flotan .ubi-btn { padding: 0; width: 48px; justify-content: center; }
+  .flotan .ubi-btn > :not(svg) { display: none; }
+}

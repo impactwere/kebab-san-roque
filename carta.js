@@ -267,7 +267,7 @@
     }
     const fl = $('.flotan');
     // en el móvil, dentro de la portada el asistente va en pequeño (no tapa el texto); fuera, se encoge al bajar
-    const portada = $('.portada'), enPortada = matchMedia('(max-width: 720px)').matches && portada && y < portada.offsetHeight - innerHeight * 0.35;
+    const portada = $('.portada'), enPortada = matchMedia('(max-width: 720px), (max-height: 520px)').matches && portada && y < portada.offsetHeight - innerHeight * 0.35;
     if (fl) { if (enPortada || (y > yPrev + 4 && y > 600)) fl.classList.add('mini'); else if (y < yPrev - 4 || y < 400) fl.classList.remove('mini'); }
     yPrev = y;
   }
