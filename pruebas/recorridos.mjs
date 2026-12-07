@@ -24,7 +24,7 @@ const foto = async (p, nombre) => { if (fotos) await p.screenshot({ path: path.j
 const sinErrores = (p, cuando) => ok(!p.errores.length, `sin errores ${cuando}`, p.errores.join(' | '));
 const sinDesborde = async (p) => ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'nada se desborda a lo ancho');
 const chat = async (p, frase) => {
-  if (!(await p.evaluate(() => document.querySelector('#asis')?.classList.contains('abierto')))) { await toca(p, '#asisBtn'); await espera(700); }
+  if (!(await p.evaluate(() => document.querySelector('#asis')?.classList.contains('abierto')))) { await toca(p, await p.evaluate(() => (getComputedStyle(document.querySelector('.flotan')).display === 'none' ? '.barra-movil [data-asis]' : '#asisBtn'))); await espera(700); }
   const n = await p.$$eval('.msj', (x) => x.length);
   await p.type('#asisTexto', frase); await p.keyboard.press('Enter'); await espera(1400);
   return p.$$eval('.msj', (x, n) => x.slice(n).map((m) => m.innerText).join('\n'), n);

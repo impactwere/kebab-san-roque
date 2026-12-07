@@ -92,7 +92,7 @@ await lleva('#visita', 1300, 0.12); await quieto(500);
 await toca('.barra-movil [data-ubi]', 1500);
 await p.evaluate(() => document.querySelector('#ubi').dispatchEvent(new Event('cancel', { cancelable: true }))); await quieto(500);
 // asistente
-await toca('#asisBtn', 800);
+await toca('.barra-movil [data-asis]', 800);
 await p.tap('#asisTexto').catch(() => {});
 for (const ch of '¿Qué lleva el taco de kebab?') { await p.type('#asisTexto', ch); await foto(); }
 await p.keyboard.press('Enter'); await quieto(3000);

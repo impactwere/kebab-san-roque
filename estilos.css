@@ -1013,3 +1013,25 @@ dialog.ficha::backdrop, dialog.ubi::backdrop { background: radial-gradient(120% 
 .asis-form input:focus { border-color: var(--rojo); box-shadow: 0 0 0 4px rgba(211, 32, 46, .12); }
 .asis-form button { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 8px 18px -8px rgba(211, 32, 46, .85); }
 .asis-cuerpo { position: relative; }
+
+/* ---------- móvil v4: barra de abajo con el asistente (sin botón flotante que tape), cabecera opaca ---------- */
+.cab.solida { background: rgba(18, 11, 9, .9); }
+@media (max-width: 720px) {
+  .cab.solida { background: rgba(16, 10, 8, .95); }
+  .flotan { display: none; }
+  .barra-movil { grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 7px 8px calc(7px + env(safe-area-inset-bottom)); background: rgba(16, 10, 8, .94); backdrop-filter: saturate(1.4) blur(16px); -webkit-backdrop-filter: saturate(1.4) blur(16px); box-shadow: 0 -1px 0 rgba(255, 255, 255, .08), 0 -16px 32px -20px rgba(0, 0, 0, .8); }
+  .barra-movil a, .barra-movil button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 0; border: 0; border-radius: 16px; background: transparent; color: rgba(255, 255, 255, .84); font: 700 12px/1.1 var(--f-texto); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .12s ease, background-color .2s ease; }
+  .barra-movil a:active, .barra-movil button:active { transform: scale(.94); background: rgba(255, 255, 255, .08); }
+  .barra-movil svg { width: 22px; height: 22px; }
+  .barra-movil a.dest { background: var(--rojo) linear-gradient(180deg, var(--rojo), #b8121f); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24), 0 10px 20px -12px rgba(211, 32, 46, .95); }
+  .barra-movil .cara-b { position: relative; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--rojo); font-size: 14px; line-height: 1; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .barra-movil .cara-b::after { content: ""; position: absolute; right: -2px; top: -2px; width: 8px; height: 8px; border-radius: 50%; background: #39d27a; box-shadow: 0 0 0 2px #150d0b; }
+  .taco-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .taco-acc .btn { width: 100%; padding-inline: 10px; justify-content: center; text-align: center; }
+}
+.calle-l { display: inline-block; }
+@media (max-width: 720px) {
+  .calle-l { display: block; }
+  .calle-sep { display: none; }
+  .barra-movil .cara-b { width: 24px; height: 24px; font-size: 13px; margin-block: -1px; }
+}

@@ -70,7 +70,7 @@ for (const [pregunta, debe, nunca] of CASOS) {
   console.log(`${fallos.length ? '✗' : '✓'} «${pregunta}»${fallos.length ? `\n    ${fallos.join(' · ')}\n    → ${txt.replace(/\n/g, ' ⏎ ').slice(0, 260)}` : ''}`);
 }
 // la interfaz: abrir, escribir con etiquetas (se pinta como texto), cerrar con Escape
-await p.click('#asisBtn'); await espera(500);
+await p.evaluate(() => { const f = document.querySelector('.flotan'); (getComputedStyle(f).display === 'none' ? document.querySelector('.barra-movil [data-asis]') : document.querySelector('#asisBtn')).click(); }); await espera(500);
 await p.type('#asisTexto', '<img src=x onerror="window.__xss=1"> taco de atun'); await p.keyboard.press('Enter'); await espera(900);
 const ui = await p.evaluate(() => ({ abierto: document.querySelector('#asis').classList.contains('abierto'), xss: !!window.__xss, imgs: document.querySelectorAll('.msj img').length, respuesta: [...document.querySelectorAll('.msj.bot')].pop()?.innerText || '' }));
 const okUi = ui.abierto && !ui.xss && ui.imgs === 0 && /atún/i.test(ui.respuesta);
