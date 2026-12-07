@@ -13,7 +13,7 @@ e = html.escape
 
 
 def euros(x: float) -> str:
-    return f"{x:.2f}".replace(".", ",") + " €"
+    return f"{x:.2f}".replace(".", ",") + " €"
 
 
 def medidas(ruta: str) -> tuple[int, int]:
