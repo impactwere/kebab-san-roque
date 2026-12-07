@@ -99,7 +99,7 @@
   }
   function info(cl) {
     return `<div class="f-info ${cl}">
-          <div>${ico('in-recoger')}<span><b>Para recoger</b>Pide por WhatsApp y pásate por la calle San Roque, 1</span></div>
+          <div>${ico('in-recoger')}<span><b>Para recoger</b>Pide por WhatsApp y recógelo en el local</span></div>
           <div>${ico('in-reloj')}<span><b>Hoy</b><span class="f-hoy">${esc(hoyTxt())}</span></span></div>
         </div>`;
   }
