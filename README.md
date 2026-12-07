@@ -29,7 +29,12 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   Hay un encargo para ChatGPT (`../Encargo iconos ChatGPT.md`) para sustituirlos por unos dibujados con los mismos nombres.
 - **Cabecera:** el enlace de la sección donde estás se marca con una barra que se desliza, hay barra de progreso, y en
   móvil/tableta se esconde al bajar y vuelve al subir, con chips de sección (Ofertas, Tacos, Menús, Raciones…).
-- **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030).
+- **Opiniones:** solo enlaces a Google (leer y dejar opinión); no se muestran notas ni textos de clientes (W0030); las burbujas
+  decorativas solo invitan a opinar («¿Qué tal tu taco?» con estrellas vacías).
+- **Carta:** la rejilla de menús acaba en una tarjeta «¿No sabes cuál pedir?» que abre el asistente con la pregunta
+  hecha (`data-asis`, la genera `construir.py`); los extras llevan icono (`ex-*`).
+- **Portada en el móvil:** `img/fotos/portada-900.webp` por `srcset` (la hace `preparar_fotos.py`); el botón de la carta
+  queda dentro de la primera pantalla desde 360 px.
 - **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
 - **Vídeo:** `node pruebas/video-fijo.mjs http://127.0.0.1:8795 salida.mp4` hace el recorrido fotograma a fotograma
   (30 fps siempre, aunque el PC vaya cargado; tarda unos 9 min) y `VELOCIDAD=1 python ../Vídeos/montaje/montar.py salida.mp4
