@@ -31,8 +31,24 @@
     const otra = PLATOS.find((x) => x.sec === (p.sec === 'raciones' ? 'tacos' : 'raciones') && (x.etiquetas || []).length);
     return [...orden.slice(0, 2), otra].filter(Boolean);
   }
+  // tres datos rápidos de cada plato, sacados de su ficha (unidades, carnes, extras, alérgenos)
+  function datos(p, al) {
+    const d = [];
+    const u = /(\d+)\s*(unidades|alitas|piezas)/i.exec(p.lleva || '');
+    if (u) {
+      d.push(['in-ingredientes', u[1], u[2].toLowerCase()]);
+      d.push(['in-mas', euros(p.precio / +u[1]), /alitas|piezas/i.test(u[2]) ? 'cada una' : 'cada unidad']);
+    }
+    if ((p.carnes || []).length) d.push(['ex-carne', p.carnes.length, p.carnes.length === 1 ? 'carne' : 'carnes a elegir']);
+    if (p.conExtras) d.push(['in-mas', F.extras.length, 'extras posibles']);
+    if ((p.ingredientes || []).length) d.push(['in-ingredientes', p.ingredientes.length, 'ingredientes']);
+    const sel = d.slice(0, 2).concat([['in-aviso', al.length, al.length === 1 ? 'alérgeno' : 'alérgenos']]);
+    return `<ul class="f-datos">${sel.map(([i, n, t]) => `<li>${ico(i)}<b>${n}</b><span>${esc(t)}</span></li>`).join('')}</ul>`;
+  }
   function pinta(p) {
     actual = p;
+    caja.style.setProperty('--tono', p.tono || '#d3202e');
+    caja.style.setProperty('--foto', `url("img/${p.foto}.webp")`);
     const hermanos = PLATOS.filter((x) => x.sec === p.sec); const i = hermanos.indexOf(p);
     const ant = hermanos[(i - 1 + hermanos.length) % hermanos.length], sig = hermanos[(i + 1) % hermanos.length];
     const al = p.alergenos || [];
@@ -54,7 +70,9 @@
       <div class="f-txt">
         <span class="f-sec">${esc(SECC[p.sec] || '')}</span>
         <h2 id="fichaT">${esc(p.nombre)}</h2>
+        ${p.gancho ? `<p class="f-gancho">${esc(p.gancho)}</p>` : ''}
         <div class="f-precio"><b>${euros(p.precio)}</b>${p.lleva ? `<span>${esc(p.lleva)}</span>` : ''}</div>
+        ${datos(p, al)}
         <p class="f-desc">${esc(p.desc || '')}</p>
         ${p.carnes ? `<div class="f-grupo"><h3>Carne a elegir</h3><ul class="chips chips-info" aria-label="Carne">${p.carnes.map((c) => `<li class="chip">${esc(c)}</li>`).join('')}</ul></div>` : ''}
         ${(p.variantes || []).length ? `<div class="f-grupo"><h3>También</h3><ul class="chips chips-info">${p.variantes.map((v) => `<li class="chip">${esc(v.nombre[0].toUpperCase() + v.nombre.slice(1))} <small>${euros(v.precio)}</small></li>`).join('')}</ul></div>` : ''}

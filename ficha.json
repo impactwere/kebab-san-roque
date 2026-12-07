@@ -94,7 +94,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "El clásico de la casa"
         },
         {
           "id": "taco-picada",
@@ -119,7 +120,8 @@
             "huevo"
           ],
           "etiquetas": [],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "El más jugoso y contundente"
         },
         {
           "id": "taco-salchicha",
@@ -146,7 +148,8 @@
             "mostaza"
           ],
           "etiquetas": [],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Para los que no son de kebab"
         },
         {
           "id": "taco-nuggets",
@@ -172,7 +175,8 @@
             "huevo"
           ],
           "etiquetas": [],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Crujiente por dentro y por fuera"
         },
         {
           "id": "taco-pollo",
@@ -198,7 +202,8 @@
             "huevo"
           ],
           "etiquetas": [],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "El más ligero de los tacos"
         },
         {
           "id": "taco-atun",
@@ -225,7 +230,8 @@
             "pescado"
           ],
           "etiquetas": [],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Diferente y al mejor precio"
         }
       ]
     },
@@ -265,7 +271,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Pan de pita bien relleno"
         },
         {
           "id": "menu-durum",
@@ -300,7 +307,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Enrollado y tostado"
         },
         {
           "id": "menu-box",
@@ -334,7 +342,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Todo en una caja, al mejor precio"
         },
         {
           "id": "menu-plato",
@@ -369,7 +378,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Plato completo, para mucha hambre"
         },
         {
           "id": "carne-patatas",
@@ -400,7 +410,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Carne abundante sobre patatas"
         },
         {
           "id": "menu-falafel",
@@ -428,7 +439,8 @@
           "etiquetas": [
             "sincarne"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Sin carne y crujiente"
         },
         {
           "id": "pizza",
@@ -463,7 +475,8 @@
             "Ternera",
             "Mixto"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Recién horneada, para compartir"
         },
         {
           "id": "pizza-turca",
@@ -497,7 +510,8 @@
             "Pollo",
             "Ternera"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "Novedad de bordes dorados"
         },
         {
           "id": "menu-hamburguesa",
@@ -541,7 +555,8 @@
             "Pollo",
             "Ternera"
           ],
-          "conExtras": true
+          "conExtras": true,
+          "gancho": "En pan de brioche"
         },
         {
           "id": "menu-pollo-frito",
@@ -569,7 +584,8 @@
           "etiquetas": [
             "hambre"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Cuatro piezas muy crujientes"
         },
         {
           "id": "menu-alitas",
@@ -592,7 +608,8 @@
             "gluten"
           ],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Seis alitas bien doradas"
         }
       ]
     },
@@ -627,7 +644,8 @@
           ],
           "alergenos": [],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "La guarnición de siempre"
         },
         {
           "id": "patatas-deluxe",
@@ -657,7 +675,8 @@
           "etiquetas": [
             "compartir"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Gajos con piel, especiados"
         },
         {
           "id": "patatas-bravas",
@@ -689,7 +708,8 @@
           "etiquetas": [
             "picante"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Con brava y alioli"
         },
         {
           "id": "falafel",
@@ -714,7 +734,8 @@
           "etiquetas": [
             "sincarne"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Bolas de garbanzo, sin carne"
         },
         {
           "id": "jalapenos",
@@ -740,7 +761,8 @@
           "etiquetas": [
             "picante"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Pican un poco, el queso se derrite"
         },
         {
           "id": "aros",
@@ -764,7 +786,8 @@
           "etiquetas": [
             "sincarne"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Dorados y crujientes"
         },
         {
           "id": "alitas",
@@ -786,7 +809,8 @@
           "etiquetas": [
             "compartir"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Para picar entre varios"
         },
         {
           "id": "nuggets",
@@ -810,7 +834,8 @@
           "etiquetas": [
             "compartir"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Con salsa para mojar"
         },
         {
           "id": "tiras",
@@ -835,7 +860,8 @@
           "etiquetas": [
             "compartir"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Jugosas por dentro"
         },
         {
           "id": "muslos",
@@ -855,7 +881,8 @@
             "gluten"
           ],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Dorados y jugosos"
         },
         {
           "id": "empanadas",
@@ -879,7 +906,8 @@
             "huevo"
           ],
           "etiquetas": [],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "Rellenas de atún con tomate"
         },
         {
           "id": "calamares",
@@ -905,7 +933,8 @@
           "etiquetas": [
             "compartir"
           ],
-          "conExtras": false
+          "conExtras": false,
+          "gancho": "A la romana, con limón"
         }
       ]
     }

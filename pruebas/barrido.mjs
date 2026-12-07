@@ -52,11 +52,11 @@ export async function recorre(p, pausa = 260) {
 
 /** Lo que se mide dentro de la página. Devuelve una lista de frases. */
 export const mide = (p, tactil) => p.evaluate((tactil) => {
-  const out = [], W = document.documentElement.clientWidth;
+  const out = [], esTactil = navigator.maxTouchPoints > 0, W = esTactil ? Math.min(document.documentElement.clientWidth, screen.width) : document.documentElement.clientWidth; // en el móvil el navegador ensancha la página si algo se sale: se compara con la pantalla
   const nombre = (e) => (e.tagName.toLowerCase() + (e.id ? `#${e.id}` : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')) + ` «${(e.getAttribute('aria-label') || e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 30)}»`;
   const seVe = (e) => { const s = getComputedStyle(e); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < 0.05) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
   const cadena = (e) => { const c = []; for (let x = e; x && x !== document.documentElement; x = x.parentElement) c.push(x); return c; };
-  if (document.documentElement.scrollWidth > W + 1) out.push(`la página se desborda a lo ancho: ${document.documentElement.scrollWidth} px en una pantalla de ${W}`);
+  if (document.documentElement.scrollWidth > W + 1 || (esTactil && innerWidth > screen.width + 1)) out.push(`la página se desborda a lo ancho: ${document.documentElement.scrollWidth} px en una pantalla de ${W}`);
 
   // lo que se sale por los lados sin que nada lo recorte
   const recortado = (e) => cadena(e).slice(1).some((x) => { const s = getComputedStyle(x); return /hidden|clip|auto|scroll/.test(s.overflowX) || s.position === 'fixed'; });

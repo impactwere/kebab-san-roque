@@ -37,6 +37,19 @@ def hueco_asistente() -> str:
             '<button type="button" class="btn" data-asis="¿Qué menú me recomiendas?">Preguntar<span class="solo-pc"> al asistente</span></button></div>')
 
 
+TONOS = {"picante": "#d92b1f", "sincarne": "#3d8b3d", "estrella": "#e09b00", "nuevo": "#1d8696", "precio": "#2b8a4c",
+         "hambre": "#e8590c", "compartir": "#d07a0a"}
+TONO_SEC = {"tacos": "#e4572e", "menus": "#c81e2b", "raciones": "#c7780f"}
+
+
+def tono(p: dict, sec: str) -> str:
+    """Color propio de cada plato según su carácter (picante, sin carne, estrella…) o, si no tiene, el de su sección."""
+    for et in p.get("etiquetas", []):
+        if et in TONOS:
+            return TONOS[et]
+    return TONO_SEC.get(sec, "#d3202e")
+
+
 def plato(p: dict) -> str:
     foto = ""
     if p.get("foto"):
@@ -46,7 +59,8 @@ def plato(p: dict) -> str:
                 f'{f"<div class=\"etqs\">{et}</div>" if et else ""}<span class="plato-mas" aria-hidden="true">{ico("in-ver")}</span></div>')
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
-    return (f'<article class="plato" id="p-{p["id"]}">{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
+    estilo = f' style="--tono:{p["tono"]}"' if p.get("tono") else ""
+    return (f'<article class="plato" id="p-{p["id"]}"{estilo}>{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
             f'<span class="pr">{euros(p["precio"])}{var}</span></article>')
 
 
@@ -85,6 +99,9 @@ def estampa(txt: str, marca: str, contenido: str) -> str:
     return patron.sub(lambda m: f"{m.group(1)}\n{contenido}\n{m.group(2)}", txt)
 
 
+for _s in F["secciones"]:
+    for _p in _s["platos"]:
+        _p["tono"] = tono(_p, _s["id"])
 pagina = (AQUI / "index.html").read_text(encoding="utf-8")
 for marca, contenido in (("tacos", tacos()), ("carta", carta()), ("horario", horario())):
     pagina = estampa(pagina, marca, contenido)

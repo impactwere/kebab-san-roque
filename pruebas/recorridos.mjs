@@ -22,7 +22,7 @@ const toca = async (p, sel) => {
 };
 const foto = async (p, nombre) => { if (fotos) await p.screenshot({ path: path.join(fotos, `${actual.id}-${nombre}.jpg`), type: 'jpeg', quality: 72 }); };
 const sinErrores = (p, cuando) => ok(!p.errores.length, `sin errores ${cuando}`, p.errores.join(' | '));
-const sinDesborde = async (p) => ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'nada se desborda a lo ancho');
+const sinDesborde = async (p) => ok(await p.evaluate(() => (navigator.maxTouchPoints > 0 ? document.documentElement.scrollWidth <= Math.min(innerWidth, screen.width) + 1 && innerWidth <= screen.width + 1 : document.documentElement.scrollWidth <= innerWidth + 1)), 'nada se desborda a lo ancho');
 const chat = async (p, frase) => {
   if (!(await p.evaluate(() => document.querySelector('#asis')?.classList.contains('abierto')))) { await toca(p, await p.evaluate(() => (getComputedStyle(document.querySelector('.flotan')).display === 'none' ? '.barra-movil [data-asis]' : '#asisBtn'))); await espera(700); }
   const n = await p.$$eval('.msj', (x) => x.length);
@@ -44,6 +44,8 @@ const PERSONAS = {
     ok(await p.$eval('#ficha', (d) => d.open), 'al tocar el Menú Box se abre su ficha');
     const fic = await p.$eval('#ficha', (d) => d.innerText);
     ok(/6,50/.test(fic) && /Pollo/.test(fic) && /Ternera/.test(fic) && /Doble carne/.test(fic), 'la ficha dice el precio, las carnes y los extras con su precio', fic.slice(0, 160));
+    ok(await p.$$eval('#ficha .f-datos li', (l) => l.length >= 2) && /Patatas con pollo|caja/i.test(await p.$eval('#ficha', (d) => d.innerText)), 'la ficha enseña sus datos rápidos (ingredientes, alérgenos…)');
+    ok(await p.$eval('#ficha .f-gancho', (e) => e.textContent.trim().length > 5), 'cada plato tiene su frase propia bajo el nombre');
     ok(await p.$eval('#ficha', (d) => !d.querySelector('.f-pedir, .f-cant, .f-wa, [data-cant], [data-extra], [data-carne]') && !/Pedir|Total/.test(d.innerText)), 'no hay nada para pedir (ni cantidad, ni total, ni botón de pedir)');
     await foto(p, '2-ficha');
     await toca(p, '#ficha .cerrar'); await espera(600);
