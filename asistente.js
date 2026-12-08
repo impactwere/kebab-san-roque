@@ -148,6 +148,11 @@
   }
   const sec = (id) => PLATOS.filter((p) => p.sec === id);
   const P = (id) => PLATOS.find((p) => p.id === id);
+  const hay = (...ids) => ids.every((id) => P(id));
+  const exPr = (id) => { const x = EXTRAS.find((y) => y.id === id); return x ? euros(x.precio) : null; };
+  const estrellas = () => { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('estrella')); return l.length ? l : ['tacos', 'menus', 'raciones'].map((s) => sec(s)[0]).filter(Boolean); };
+  // «con queso»: el suplemento real sale de las variantes de la carta
+  const quesoTxt = () => { const l = PLATOS.filter((p) => (p.variantes || []).some((v) => v.nombre === 'con queso')); return l.length ? `*Con queso*: ${l.map((p) => `${p.nombre.toLowerCase()} ${euros(p.variantes.find((v) => v.nombre === 'con queso').precio)}`).join(', ')}.` : ''; };
   const fichaBtn = (p, txt) => ({ txt: txt || `Ver la ficha de ${p.nombre}`, ficha: p.id });
   const ALERG = F.alergenos || {};
   const ALERG_CLAVES = { gluten: /\b(gluten|celiac\w*|trigo)\b/, lacteos: /\b(lact\w*|leche|queso|lacteo\w*)\b/, huevo: /\b(huevo|huevos)\b/, pescado: /\b(pescado|pescados)\b/,
@@ -200,15 +205,17 @@
     const racion = gente > 1 ? PLATOS.filter((p) => p.sec === 'raciones' && p.precio <= euro - top[0].precio * gente + 0.001).sort((x, y) => y.precio - x.precio)[0] : null;
     let txt = `Con ${euros(euro)}${gente > 1 ? ` para ${gente} (${euros(porCabeza)} por persona)` : ''} te da para:\n${top.map((p) => `• *${p.nombre}*: ${euros(p.precio)}${p.lleva ? ` · ${p.lleva}` : ''}`).join('\n')}`;
     if (gente > 1 && racion) txt += `\n\nY si pedís ${gente} × ${top[0].nombre} (${euros(top[0].precio * gente)}), aún os llega para unas *${racion.nombre}* (${euros(racion.precio)}) para compartir: total *${euros(top[0].precio * gente + racion.precio)}*.`;
-    else if (gente === 1 && sobra >= 1) txt += `\n\nCon el *${top[0].nombre}* aún te sobran ${euros(sobra)}${sobra >= 2 ? ': da para *doble carne* (+2 €)' : ''}.`;
+    else if (gente === 1 && sobra >= 1) txt += `\n\nCon el *${top[0].nombre}* aún te sobran ${euros(sobra)}${EXTRAS.find((x) => x.id === 'doble-carne' && sobra >= x.precio) ? `: da para *doble carne* (+${exPr('doble-carne')})` : ''}.`;
     return R(txt, { cards: top.slice(0, 3).map((p) => tarjeta(p)), op: [fichaBtn(top[0]), btn('¿Qué me recomiendas?')] });
   }
   function paraGrupo(n) {
     const tacos = Math.ceil(n / 2), menus = n - tacos;
-    const tk = P('taco-kebab'), md = P('menu-durum'), rac = n >= 4 ? [P('patatas-deluxe'), P('alitas')] : [P('patatas-deluxe')];
+    const tk = P('taco-kebab') || sec('tacos')[0] || sec('menus')[0], md = P('menu-durum') || sec('menus')[0] || tk;
+    const rs = sec('raciones'), rac = (n >= 4 ? [P('patatas-deluxe') || rs[0], P('alitas') || rs[1]] : [P('patatas-deluxe') || rs[0]]).filter((x, i, l) => x && l.indexOf(x) === i);
+    if (!tk) return R(`Ahora mismo no tengo la carta a mano. Llama al *${TEL}* y os preparan algo para ${n}.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     const total = tacos * tk.precio + menus * md.precio + rac.reduce((t, p) => t + p.precio, 0);
-    return R(`Para *${n}* os propongo:\n• ${tacos} × *Taco de kebab* (${euros(tk.precio)}): el plato estrella\n${menus ? `• ${menus} × *Menú Durum* (${euros(md.precio)}), con patatas y bebida\n` : ''}${rac.map((p) => `• 1 × *${p.nombre}* para compartir (${euros(p.precio)})`).join('\n')}\n\n*Total: ${euros(total)}* (${euros(total / n)} por persona).`,
-      { cards: [tarjeta(tk), tarjeta(md), tarjeta(rac[0])], op: [btn('Lo más barato', 'lo mas barato')] });
+    return R(`Para *${n}* os propongo:\n• ${tacos} × *${tk.nombre}* (${euros(tk.precio)})${tk.id === 'taco-kebab' ? ': el plato estrella' : ''}\n${menus ? `• ${menus} × *${md.nombre}* (${euros(md.precio)})${md.sec === 'menus' ? ', con patatas y bebida' : ''}\n` : ''}${rac.map((p) => `• 1 × *${p.nombre}* para compartir (${euros(p.precio)})`).join('\n')}\n\n*Total: ${euros(total)}* (${euros(total / n)} por persona).`,
+      { cards: [tk, md, rac[0]].filter((x, i, l) => x && l.indexOf(x) === i).map((x) => tarjeta(x)), op: [btn('Lo más barato', 'lo mas barato')] });
   }
 
   function responder(crudo) {
@@ -231,6 +238,7 @@
       return R(`No tengo la información de alérgenos verificada por el local (ni la de trazas o cómo se cocina cada cosa), así que no te puedo asegurar que algo sea apto 🙏\n\nEn la ficha de cada plato tienes sus alérgenos *orientativos*, pero antes de comer pregunta en el local al *${TEL}*: ellos te dicen qué lleva cada plato.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     }
     if (/\b(vegetarian\w*|vegan\w*|sin carne|no como carne)\b/.test(t)) {
+      if (!hay('menu-falafel', 'falafel')) { const l = PLATOS.filter((p) => (p.etiquetas || []).includes('sincarne')); return l.length ? lista('🌱 Sin carne, en la carta:', l, `Si es importante para ti cómo se cocina, pregúntalo en el local al ${TEL}.`) : R(`No tengo marcado ningún plato sin carne en la carta. Pregúntalo en el local al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] }); }
       return R(`En la carta, sin carne, están:\n• *Menú Falafel*: ${euros(P('menu-falafel').precio)}\n• *Falafel* (6 uds): ${euros(P('falafel').precio)}\n• *Patatas fritas, deluxe o bravas*, *aros de cebolla* y *jalapeños con queso*.\n\nLo que no tengo confirmado es si se fríe todo en el mismo aceite o qué llevan las salsas: si es importante para ti, pregúntalo en el local al ${TEL}.`, { cards: [tarjeta(P('menu-falafel')), tarjeta(P('falafel'))] });
     }
     if (/\bhalal\b/.test(t)) return R(`Ese dato no lo tengo confirmado, y prefiero no decirte algo que no sé. Pregúntalo en el local o al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
@@ -271,30 +279,34 @@
     if (/\b(reserv\w*|mesa|mesas|grupo|cumpleanos|terraza|wifi|internet|bano|aseo|trona|carrito|accesib\w*|silla de ruedas|tarta|catering)\b/.test(t)) return R(`Eso no lo tengo en la información del local y no quiero inventármelo. Te lo resuelven en un momento al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     // qué es / recomendaciones
     if (/\b(que es|que son|que lleva|como es|como son|explica)\b/.test(t) && /\btaco|tacos\b/.test(t)) {
-      return R('El *taco francés* no es el taco mexicano: es una tortilla de trigo grande, rellena de carne, patatas fritas y salsa, que se cierra y se tuesta a la plancha. Por fuera cruje y por dentro va todo caliente.\n\nPuedes elegir la carne: kebab, carne picada, salchicha, nuggets, pollo o atún.', { cards: [tarjeta(P('taco-kebab'), undefined, 'El más clásico')], op: [btn('Precios de los tacos', 'tacos'), btn('¿Cuál me recomiendas?', 'que taco me recomiendas')] });
+      return R('El *taco francés* no es el taco mexicano: es una tortilla de trigo grande, rellena de carne, patatas fritas y salsa, que se cierra y se tuesta a la plancha. Por fuera cruje y por dentro va todo caliente.\n\nPuedes elegir la carne: kebab, carne picada, salchicha, nuggets, pollo o atún.', { cards: P('taco-kebab') ? [tarjeta(P('taco-kebab'), undefined, 'El más clásico')] : [], op: [btn('Precios de los tacos', 'tacos'), btn('¿Cuál me recomiendas?', 'que taco me recomiendas')] });
     }
     if (/\b(recomiend\w*|recomendacion|aconsej\w*|sugier\w*|que pido|que me pido|que pedir|lo mejor|el mejor|la mejor|mas pedido|mas vendido|especialidad|estrella|primera vez|no se que|hambre)\b/.test(t)) {
-      if (/\btaco|tacos\b/.test(t)) return R(`Si es tu primera vez, el *Taco de kebab* (${euros(P('taco-kebab').precio)}): es el clásico de la casa. Si quieres algo distinto, el de *carne picada* o el de *pollo* (${euros(P('taco-pollo').precio)}).\n\nY si tienes mucha hambre, pídelo con *doble carne* (+${euros(2)}).`, { cards: [tarjeta(P('taco-kebab'), undefined, 'El clásico de la casa')], op: [fichaBtn(P('taco-kebab')), btn('Ver todos los tacos', 'tacos')] });
+      if (/\btaco|tacos\b/.test(t) && !hay('taco-kebab', 'taco-pollo')) return sec('tacos').length ? lista('🌯 *Tacos franceses*:', sec('tacos'), exPr('doble-carne') ? `Si tienes mucha hambre, pídelo con *doble carne* (+${exPr('doble-carne')}).` : '') : R('Ahora mismo no hay tacos en la carta. ¿Te enseño los menús?', { op: [btn('Menús', 'menus')] });
+      if (/\btaco|tacos\b/.test(t)) return R(`Si es tu primera vez, el *Taco de kebab* (${euros(P('taco-kebab').precio)}): es el clásico de la casa. Si quieres algo distinto, el de *carne picada* o el de *pollo* (${euros(P('taco-pollo').precio)}).${exPr('doble-carne') ? `\n\nY si tienes mucha hambre, pídelo con *doble carne* (+${exPr('doble-carne')}).` : ''}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'El clásico de la casa')], op: [fichaBtn(P('taco-kebab')), btn('Ver todos los tacos', 'tacos')] });
       if (/\b(barat\w*|economic\w*|poco dinero)\b/.test(t)) return responder('lo mas barato');
+      if (/\b(menu|menus)\b/.test(t) && !hay('menu-durum', 'menu-kebab', 'menu-box')) return sec('menus').length ? lista('🍽️ *Menús* (con patatas y bebida):', sec('menus')) : R('Ahora mismo no hay menús en la carta.');
       if (/\b(menu|menus)\b/.test(t)) {
         const [d, k, bx] = ['menu-durum', 'menu-kebab', 'menu-box'].map(P);
         return R(`Todos los menús llevan *patatas y bebida*. Según lo que te apetezca:\n• En pan de pita: *Menú Kebab*, ${euros(k.precio)}\n• Enrollado y tostado: *Menú Durum*, ${euros(d.precio)}\n• El más económico: *Menú Box* (patatas con la carne por encima), ${euros(bx.precio)}\n\nEn todos eliges pollo, ternera o mixto.`,
           { cards: [tarjeta(k), tarjeta(d), tarjeta(bx, undefined, 'El más económico')], op: [fichaBtn(k), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
       }
-      return R(`La especialidad de la casa son los *tacos franceses* 🔥\n• Para estrenarte: *Taco de kebab*, ${euros(P('taco-kebab').precio)}\n• Si quieres menú completo con patatas y bebida: *Menú Durum*, ${euros(P('menu-durum').precio)}\n• Para compartir: *Patatas deluxe con queso*, ${euros(6)}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'La especialidad'), tarjeta(P('menu-durum')), tarjeta(P('patatas-deluxe'), 6, 'Con queso')], op: [btn('Ver todos los tacos', 'tacos'), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
+      if (!hay('taco-kebab', 'menu-durum', 'patatas-deluxe')) { const l = estrellas(); return l.length ? lista('🔥 Lo que más te recomiendo:', l) : R(`Ahora mismo no tengo la carta a mano. Llama al *${TEL}*.`); }
+      const dq = (P('patatas-deluxe').variantes || []).find((v) => v.nombre === 'con queso');
+      return R(`La especialidad de la casa son los *tacos franceses* 🔥\n• Para estrenarte: *Taco de kebab*, ${euros(P('taco-kebab').precio)}\n• Si quieres menú completo con patatas y bebida: *Menú Durum*, ${euros(P('menu-durum').precio)}\n• Para compartir: *Patatas deluxe${dq ? ' con queso' : ''}*, ${euros(dq ? dq.precio : P('patatas-deluxe').precio)}`, { cards: [tarjeta(P('taco-kebab'), undefined, 'La especialidad'), tarjeta(P('menu-durum')), tarjeta(P('patatas-deluxe'), dq ? dq.precio : undefined, dq ? 'Con queso' : undefined)], op: [btn('Ver todos los tacos', 'tacos'), btn('Durum o kebab, ¿cuál?', 'diferencia entre menu durum y menu kebab')] });
     }
     if (/\b(barat\w*|economic\w*|poco dinero|menos de)\b/.test(t)) {
       const l = PLATOS.filter((p) => p.sec !== 'raciones').sort((a, b) => a.precio - b.precio).slice(0, 4);
       return lista('Lo más económico (con patatas y bebida en los menús):', l);
     }
-    if (/\b(compartir|para picar|picoteo|entrantes|raciones|racion)\b/.test(t) && !hits.length) return lista('🍟 *Raciones* para picar o compartir:', sec('raciones'), 'Patatas fritas, deluxe y bravas también van *con queso* (+1 €).');
+    if (/\b(compartir|para picar|picoteo|entrantes|raciones|racion)\b/.test(t) && !hits.length) return lista('🍟 *Raciones* para picar o compartir:', sec('raciones'), quesoTxt());
     // precios de platos concretos
     if (hits.length) { if (unicos.length === 1) ultimo = unicos[0]; const r = precios(hits, t); if (unicos.length === 1 && hits.length === 1) r.op = [fichaBtn(unicos[0]), ...(r.op || [])].slice(0, 3); return r; }
-    if (/\b(taco|tacos|frances|franceses|frensh)\b/.test(t)) return lista('🌯 *Tacos franceses*:', sec('tacos'), 'Todos con patatas y salsa dentro. Extras: doble carne +2 €, extra de carne +1,50 €.');
+    if (/\b(taco|tacos|frances|franceses|frensh)\b/.test(t)) return lista('🌯 *Tacos franceses*:', sec('tacos'), `Todos con patatas y salsa dentro.${exPr('doble-carne') ? ` Extras: doble carne +${exPr('doble-carne')}` : ''}${exPr('extra-carne') ? `, extra de carne +${exPr('extra-carne')}` : ''}.`);
     if (/\b(menu|menus|combo|combos)\b/.test(t)) return lista('🍽️ *Menús* (con patatas y bebida):', sec('menus'));
-    if (/\b(extra|extras|doble|queso)\b/.test(t) && buscaExtras(t).length === 0) return R(`Extras:\n${EXTRAS.map((x) => `• *${x.nombre}*: +${euros(x.precio)}`).join('\n')}\n\nPatatas fritas, deluxe y bravas *con queso*: +1 €.`);
+    if (/\b(extra|extras|doble|queso)\b/.test(t) && buscaExtras(t).length === 0) return R(`Extras:\n${EXTRAS.map((x) => `• *${x.nombre}*: +${euros(x.precio)}`).join('\n')}${quesoTxt() ? `\n\n${quesoTxt()}` : ''}`);
     if (buscaExtras(t).length) return precios([], t);
-    if (/\b(carta|precio|precios|cuanto|cuesta|que teneis|que hay|comida|comer|cenar)\b/.test(t)) return R('La carta tiene *tacos franceses*, *menús* (kebab, durum, box, plato, pizzas, hamburguesa, pollo) y *raciones*. ¿Qué te enseño?', { op: [btn('Tacos', 'tacos'), btn('Menús', 'menus'), btn('Raciones', 'raciones'), btn('Lo más barato', 'lo mas barato')], ir: 'carta' });
+    if (/\b(carta|precio|precios|cuanto|cuesta|que teneis|que hay|comida|comer|cenar)\b/.test(t)) return R(`La carta tiene *tacos franceses*, *menús*${sec('menus').length ? ` (${sec('menus').slice(0, 7).map((p) => p.nombre.replace(/^menú\s+/i, '').toLowerCase()).join(', ')})` : ''} y *raciones*. ¿Qué te enseño?`, { op: [btn('Tacos', 'tacos'), btn('Menús', 'menus'), btn('Raciones', 'raciones'), btn('Lo más barato', 'lo mas barato')], ir: 'carta' });
     if (/\b(bebida|bebidas|refresco|refrescos|cerveza|agua|coca|pepsi)\b/.test(t)) return R('Los *menús llevan bebida* incluida. Qué bebidas hay ese día te lo dicen en el local; en la carta no vienen detalladas.');
     // palabras sueltas (pollo, ternera, queso…): lo que las lleve
     const palabras = t.split(' ').filter((w) => w.length >= 4);

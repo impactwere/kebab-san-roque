@@ -130,7 +130,7 @@
     </section>
     <section id="t-horario" class="tab" hidden>
       <h2>Horario</h2>
-      <p class="sub">Si cierra pasada la medianoche, pon la hora de cierre tal cual (por ejemplo 00:30).</p>
+      <p class="sub">Si cierra después de medianoche, pon la hora tal cual: por ejemplo, 00:30.</p>
       <div id="horario" class="lista-simple"></div>
     </section>
     <section id="t-historial" class="tab" hidden>
@@ -143,7 +143,7 @@
   <div class="guardar" id="guardar" role="region" aria-label="Guardar cambios">
     <p id="estado" role="status">Todo guardado</p>
     <button type="button" class="btn btn-2" id="b-descartar" hidden>Descartar</button>
-    <button type="button" class="btn" id="b-guardar" disabled>Guardar cambios</button>
+    <button type="button" class="btn" id="b-guardar" disabled>Guardar y publicar</button>
   </div>
 </div>
 
@@ -165,27 +165,29 @@
       <input id="p-nombre" required maxlength="80">
       <div class="dos">
         <div><label for="p-precio">Precio (€)</label><input id="p-precio" inputmode="decimal" required maxlength="8" placeholder="8,90"></div>
-        <div><label for="p-antes">Precio antes <small>(opcional, se ve tachado)</small></label><input id="p-antes" inputmode="decimal" maxlength="8" placeholder="—"></div>
+        <div><label for="p-antes">Precio antes <small>(solo si está en oferta; sale tachado)</small></label><input id="p-antes" inputmode="decimal" maxlength="8"></div>
       </div>
+      <div id="p-variantes" class="dos"></div>
       <fieldset class="etiquetas"><legend>Etiqueta <small>(solo una)</small></legend><div id="p-etiquetas" class="radios"></div></fieldset>
       <label class="interruptor"><input type="checkbox" id="p-visible"> <span>Se ve en la web</span></label>
-      <label for="p-lleva">Línea corta <small>(sale bajo el nombre)</small></label>
-      <input id="p-lleva" maxlength="120" placeholder="Pollo, ternera o mixto · patatas y bebida">
+      <label for="p-lleva">Frase corta <small>(sale debajo del nombre; por ejemplo: «con patatas y bebida»)</small></label>
+      <input id="p-lleva" maxlength="120">
       <label for="p-desc">Descripción</label>
       <textarea id="p-desc" rows="3" maxlength="600"></textarea>
-      <label for="p-ingr">Qué lleva <small>(uno por línea)</small></label>
+      <label for="p-ingr">Qué lleva <small>(un ingrediente en cada línea)</small></label>
       <textarea id="p-ingr" rows="4" maxlength="1200"></textarea>
-      <label for="p-carnes">Carnes a elegir <small>(separadas por comas; vacío si no hay)</small></label>
-      <input id="p-carnes" maxlength="200" placeholder="Pollo, Ternera, Mixto">
-      <fieldset><legend>Alérgenos <small>(si no marcas nada, la web dirá «pregunta en el local»)</small></legend><div id="p-alergenos" class="checks"></div></fieldset>
+      <label for="p-carnes">Carnes que puede elegir el cliente <small>(separadas por comas; déjalo vacío si no se elige)</small></label>
+      <input id="p-carnes" maxlength="200">
+      <fieldset><legend>Alérgenos</legend><p class="ayuda">Marca los que lleva. Si no lo sabes seguro, no marques nada: la web dirá «pregunta en el local».</p><div id="p-alergenos" class="checks"></div></fieldset>
       <label class="interruptor"><input type="checkbox" id="p-extras"> <span>Admite extras</span></label>
-      <label for="p-claves">Palabras para el asistente <small>(cómo lo pide la gente, separadas por comas)</small></label>
+      <label for="p-claves">Otras formas de llamarlo <small>(para el chat de la web; separadas por comas, por ejemplo: «durum, dürüm»)</small></label>
       <input id="p-claves" maxlength="300">
       <p class="aviso" role="alert" id="m-plato"></p>
     </div>
     <footer class="d-pie">
-      <button type="button" class="btn btn-peligro" id="b-borrar">Borrar plato</button>
-      <button type="submit" class="btn">Listo</button>
+      <button type="button" class="borrar" id="b-borrar">Borrar plato</button>
+      <span class="pie-nota">Luego pulsa «Guardar y publicar»</span>
+      <button type="submit" class="btn">Hecho</button>
     </footer>
   </form>
 </dialog>

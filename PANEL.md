@@ -16,7 +16,7 @@ de `admins` el servidor no le deja guardar nada ni subir fotos.
 
 ## Qué puede hacer el dueño
 - Platos (tacos, menús, raciones): añadir, editar, borrar, ordenar con ↑ ↓, ocultar (agotado o de temporada).
-- Nombre, precio, **precio de antes** (se ve tachado), **una sola etiqueta** (Oferta, Plato estrella, Nuevo, Mejor precio,
+- Nombre, precio, **precio de antes** (se ve tachado), precio de las variantes («con queso», «doble»), **una sola etiqueta** (Oferta, Plato estrella, Nuevo, Mejor precio,
   Picante, Sin carne, Para compartir, Mucha hambre), foto (se recorta cuadrada a 720 px en WebP y se sube sola), línea corta,
   descripción, qué lleva, carnes, alérgenos, si admite extras y palabras con las que lo busca el asistente.
 - Alérgenos: si no marca nada, la web dice «pregunta en el local» (nunca «no lleva ninguno»); «Ninguno (comprobado)» lo afirma.
@@ -34,7 +34,8 @@ de `admins` el servidor no le deja guardar nada ni subir fotos.
 5. **Authentication → URL Configuration:** Site URL = `https://impactwere.github.io/kebab-san-roque/gestion-rfdpt7cwmi/`
    y añadir la misma en Redirect URLs (para el correo de «He olvidado la contraseña»).
 6. **Authentication → Users → Add user → Create new user:** correo del dueño, una contraseña provisional, «Auto confirm».
-   Se la damos en persona; al entrar la primera vez activa los dos pasos con el QR y puede cambiarla en «Contraseña».
+   Se la damos en persona y **entra con nosotros delante ese mismo día**: al entrar la primera vez activa los dos pasos con
+   el QR (hasta ese momento, quien supiera la contraseña podría activar su propio móvil). Después puede cambiarla en «Contraseña».
 7. **Project Settings → API:** copiar la *Project URL* y la clave **anon / publishable** (NUNCA la `service_role` / secret)
    a `conexion.js`. Push.
 8. Entrar en el panel → «Cargar la carta actual» → «Guardar cambios». Desde ese momento la web usa la carta del panel.
@@ -50,5 +51,8 @@ Añadir o quitar a alguien: en el SQL Editor, `insert into public.admins values 
 - `gestion-rfdpt7cwmi/`: el panel (`panel.js`, `panel.css` y `supabase.js` 2.120.0 copiado aquí, sin CDN).
 - `python construir.py --bajar`: copia en `ficha.json` la carta del panel y reconstruye (para que la versión de reserva
   quede igual; hacerlo de vez en cuando y push).
+- Simulador de dueños: `node pruebas/simulador.mjs http://127.0.0.1:8795 pruebas/escenarios/*.json` (escenarios escritos por
+  agentes: con prisa, torpe/malicioso, cambio de temporada, vaciar la carta, semana de ofertas) y `--aleatorio N --semilla S`.
+  Lleva su propio modelo de la carta y compara lo guardado y la web pública (carta, portada, ficha, asistente). Ver `pruebas/escenarios/LEEME.md`.
 - Prueba: `node pruebas/panel.mjs http://127.0.0.1:8795 [capturas]` (Supabase simulado, sin red: entrar, dos pasos,
   permisos, editar, foto, guardar, web pública con lo guardado, servidor caído y datos dañinos).

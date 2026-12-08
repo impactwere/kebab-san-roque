@@ -55,7 +55,7 @@
       <div>
         <span class="etiqueta" data-entra style="--i:0"><i aria-hidden="true"></i>Uno de los dos sitios de Guadalajara con tacos franceses</span>
         <h1 id="t-portada" data-entra style="--i:1">Tacos franceses <span class="l2">y kebab</span><span class="l3">en la calle San Roque</span></h1>
-        <p class="entrada" data-entra style="--i:2">Tortilla a la plancha cargada de carne, patatas y salsa, durum, pizzas y raciones para compartir. <strong>Tacos desde 8,90 € y menús desde 6,50 €.</strong></p>
+        <p class="entrada" data-entra style="--i:2">Tortilla a la plancha cargada de carne, patatas y salsa, durum, pizzas y raciones para compartir. <strong>Tacos desde <span data-desde="tacos">8,90 €</span> y menús desde <span data-desde="menus">6,50 €</span>.</strong></p>
         <div class="acciones" data-entra style="--i:3">
           <a class="btn" href="#carta">Ver la carta y los precios</a>
           <a class="btn btn-claro" data-ubi href="https://www.google.com/maps/search/?api=1&amp;query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara" target="_blank" rel="noopener">Cómo llegar</a>
@@ -66,7 +66,7 @@
         </div>
       </div>
       <div class="portada-lado" aria-hidden="true">
-        <div class="sello"><div><small>Tacos</small><b>8,90€</b><small>desde</small></div></div>
+        <div class="sello"><div><small>Tacos</small><b data-desde="tacos" data-fmt="e">8,90€</b><small>desde</small></div></div>
       </div>
     </div>
   </section>
@@ -88,22 +88,22 @@
         <a class="oferta oferta-a" href="#p-menu-box" data-plato="menu-box">
           <div class="oferta-img"><img src="img/fotos/menu-box.webp" alt="Menú Box: patatas con carne de kebab y salsas" width="720" height="720" loading="lazy"></div>
           <div class="oferta-txt"><span class="etq">Menú</span><h3>Box</h3><p>Patatas con pollo, ternera o mixto y bebida.</p></div>
-          <span class="precio"><b>6,50</b><small>€</small></span>
+          <span class="precio"><b data-pr="menu-box" data-fmt="n">6,50</b><small>€</small></span>
         </a>
         <a class="oferta oferta-b" href="#taco" data-plato="taco-kebab">
           <div class="oferta-img"><img src="img/fotos/taco-frances-corte.webp" alt="Taco francés cortado por la mitad" width="1200" height="800" loading="lazy"></div>
-          <div class="oferta-txt"><span class="etq">La especialidad</span><h3>Taco francés</h3><p>De kebab o de atún. Los demás, a 9,90 €.</p></div>
-          <span class="precio"><small>desde</small><b>8,90</b><small>€</small></span>
+          <div class="oferta-txt"><span class="etq">La especialidad</span><h3>Taco francés</h3><p data-tacos-txt>De kebab o de atún. Los demás, a 9,90 €.</p></div>
+          <span class="precio"><small>desde</small><b data-desde="tacos" data-fmt="n">8,90</b><small>€</small></span>
         </a>
         <a class="oferta oferta-c" href="#p-menu-kebab" data-plato="menu-kebab">
           <div class="oferta-img"><img src="img/fotos/menu-kebab.webp" alt="Kebab en pan de pita con carne, lechuga, tomate y salsa" width="720" height="720" loading="lazy"></div>
           <div class="oferta-txt"><span class="etq">Menú</span><h3>Kebab</h3><p>Con patatas y bebida. Pollo, ternera o mixto.</p></div>
-          <span class="precio"><b>6,90</b><small>€</small></span>
+          <span class="precio"><b data-pr="menu-kebab" data-fmt="n">6,90</b><small>€</small></span>
         </a>
       </div>
       <ul class="ventajas">
         <li><b>Todos los días</b><span>Abrimos de lunes a domingo</span></li>
-        <li><b>+1,50 €</b><span>Extra de carne en lo que pidas</span></li>
+        <li><b data-extra="extra-carne">+1,50 €</b><span>Extra de carne en lo que pidas</span></li>
         <li><b>Con o sin salsa</b><span>Todo lleva salsa; se quita si lo pides</span></li>
         <li><b>En el centro</b><span>Calle San Roque, 1 · Guadalajara</span></li>
       </ul>
@@ -114,7 +114,7 @@
     <div class="wrap taco-grid">
       <div class="taco-foto">
         <div class="taco-img"><img src="img/fotos/taco-kebab.webp" alt="Taco francés de kebab cortado por la mitad, con las marcas de la plancha y el relleno de carne, patatas y salsa de queso" width="720" height="720" loading="lazy"></div>
-        <div class="pegatina">Taco de kebab<b>8,90 €</b></div>
+        <div class="pegatina">Taco de kebab<b data-pr="taco-kebab">8,90 €</b></div>
       </div>
       <div>
         <span class="antetitulo">La especialidad de la casa</span>

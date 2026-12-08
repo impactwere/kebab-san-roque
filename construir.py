@@ -92,6 +92,7 @@ def tono(p: dict, sec: str) -> str:
 
 def plato(p: dict) -> str:
     foto = ""
+    et_sin_foto = "" if p.get("foto") or not p.get("etiquetas") else f'<div class="etqs">{etiquetas(p)}</div>'
     if p.get("foto"):
         w, h = (p.get("fotoW", 720), p.get("fotoH", 720)) if p["foto"].startswith("https://") else medidas(f'{p["foto"]}.webp')
         p["fotoW"], p["fotoH"] = w, h
@@ -101,7 +102,7 @@ def plato(p: dict) -> str:
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
     estilo = f' style="--tono:{p["tono"]}"' if p.get("tono") else ""
-    return (f'<article class="plato" id="p-{p["id"]}"{estilo}>{foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
+    return (f'<article class="plato" id="p-{p["id"]}"{estilo}>{foto}<div class="plato-txt">{et_sin_foto}<h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
             f'<span class="pr">{precio_html(p)}{var}</span></article>')
 
 
@@ -134,6 +135,47 @@ def horario() -> str:
     return f'<table><caption class="sr">Horario de apertura</caption><tbody>{filas}</tbody></table>'
 
 
+def tacos_txt(l: list) -> str:
+    if not l:
+        return ""
+    pr = [x["precio"] for x in l]
+    mn, mx = min(pr), max(pr)
+    if mn == mx:
+        return f"Todos a {euros(mn)}."
+    b = [re.sub(r"^taco\s+", "", x["nombre"], flags=re.I) for x in l if x["precio"] == mn]
+    quien = f"{', '.join(b[:-1])} o {b[-1]}" if len(b) > 1 else b[0]
+    t = f"{quien}. Los demás, a {euros(mx)}." if all(x in (mn, mx) for x in pr) else f"{quien}; los demás, hasta {euros(mx)}."
+    return t[0].upper() + t[1:] if re.match(r"de ", t, re.I) else f"Desde {euros(mn)}: {t}"
+
+
+def sueltos(txt: str) -> str:
+    """Precios fuera de la carta (portada, ofertas, pegatina, ventajas), marcados con data-pr / data-desde / data-extra."""
+    platos = {p["id"]: p for s in F["secciones"] for p in s["platos"]}
+    sec = {s["id"]: s["platos"] for s in F["secciones"]}
+
+    def fmt(x, f):
+        s = euros(x)
+        return s.replace("\u00a0€", "") if f == "n" else s.replace("\u00a0", "") if f == "e" else s
+
+    def cambia(m):
+        etiqueta, tipo, ref = m.group(1), m.group(3), m.group(4)
+        f = (re.search(r'data-fmt="(\w)"', etiqueta) or [None, None])[1]
+        if tipo == "pr" and ref in platos:
+            return etiqueta + fmt(platos[ref]["precio"], f) + m.group(6)
+        if tipo == "desde" and sec.get(ref):
+            return etiqueta + fmt(min(x["precio"] for x in sec[ref]), f) + m.group(6)
+        if tipo == "extra":
+            x = next((y for y in F["extras"] if y["id"] == ref), None)
+            if x:
+                return etiqueta + "+" + euros(x["precio"]) + m.group(6)
+        return m.group(0)
+    txt = re.sub(r'(<(\w+)[^>]*?\sdata-(pr|desde|extra)="([^"]+)"[^>]*>)(.*?)(</\2>)', cambia, txt)
+    txt = re.sub(r"(<p data-tacos-txt>)(.*?)(</p>)", lambda m: m.group(1) + e(tacos_txt(sec.get("tacos", []))) + m.group(3), txt)
+    if sec.get("tacos"):
+        txt = re.sub(r'(Tacos franceses desde )[\d,]+\u00a0€', lambda m: m.group(1) + euros(min(x["precio"] for x in sec["tacos"])), txt)
+    return txt
+
+
 def estampa(txt: str, marca: str, contenido: str) -> str:
     patron = re.compile(rf"(<!-- {marca}:inicio -->)[\s\S]*?(<!-- {marca}:fin -->)")
     assert len(patron.findall(txt)) == 1, marca
@@ -146,6 +188,7 @@ for _s in F["secciones"]:
 pagina = (AQUI / "index.html").read_text(encoding="utf-8")
 for marca, contenido in (("tacos", tacos()), ("carta", carta()), ("horario", horario())):
     pagina = estampa(pagina, marca, contenido)
+pagina = sueltos(pagina)
 (AQUI / "index.html").write_text(pagina, encoding="utf-8")
 
 publica = {k: v for k, v in F.items() if not k.startswith("_") and k != "porConfirmar"}

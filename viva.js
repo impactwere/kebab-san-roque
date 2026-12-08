@@ -7,7 +7,8 @@
   const C = window.SR_CONEXION || {};
   const F = window.FICHA;
   const RAIZ_FOTOS = C.url ? `${C.url}/storage/v1/object/public/fotos/` : null;
-  window.SR_FOTO = (f) => (/^https:\/\//.test(f) ? f : `img/${f}.webp`);
+  // sin foto (plato nuevo del panel): el icono del local, nunca una imagen rota
+  window.SR_FOTO = (f) => (!f ? 'img/icono.svg' : /^https:\/\//.test(f) ? f : `img/${f}.webp`);
 
   const arranca = () => {
     for (const src of ['carta.js', 'asistente.js']) {
@@ -48,7 +49,7 @@
         if (Array.isArray(p.alergenos)) q.alergenos = (lista(p.alergenos, 14) || []).filter((x) => F.alergenos[x]);
         q.etiquetas = (lista(p.etiquetas, 1) || []).filter((x) => et[x]);
         if (typeof p.conExtras === 'boolean') q.conExtras = p.conExtras;
-        if (Array.isArray(p.variantes)) q.variantes = p.variantes.filter((v) => v && txt(v.nombre, 60) && num(v.precio)).slice(0, 6).map((v) => ({ nombre: v.nombre, precio: v.precio }));
+        if (Array.isArray(p.variantes)) q.variantes = p.variantes.filter((v) => v && txt(v.nombre, 60) && num(v.precio)).slice(0, 6).map((v) => ({ nombre: v.nombre, precio: v.precio, claves: lista(v.claves, 10) || [v.nombre.toLowerCase()] }));
         if (!q.claves) q.claves = [q.nombre.toLowerCase()];
         platos.push(q);
       }
@@ -71,12 +72,12 @@
 
   function plato(p) {
     let foto = '';
+    const et = etiquetas(p);
     if (p.foto) {
-      const et = etiquetas(p);
       foto = `<div class="plato-foto"><img src="${esc(window.SR_FOTO(p.foto))}" alt="" width="${p.fotoW}" height="${p.fotoH}" loading="lazy" decoding="async">${et ? `<div class="etqs">${et}</div>` : ''}<span class="plato-mas" aria-hidden="true">${ico('in-ver')}</span></div>`;
     }
     const v = (p.variantes || []).filter((x) => x.nombre === 'con queso').map((x) => `<small>${esc(x.nombre)} ${euros(x.precio)}</small>`).join('');
-    return `<article class="plato" id="p-${p.id}" style="--tono:${p.tono}">${foto}<div class="plato-txt"><h4><span><button type="button" class="abre" data-abre="${p.id}">${esc(p.nombre)}</button></span></h4>${p.lleva ? `<p>${esc(p.lleva)}</p>` : ''}</div>`
+    return `<article class="plato" id="p-${p.id}" style="--tono:${p.tono}">${foto}<div class="plato-txt">${!p.foto && et ? `<div class="etqs">${et}</div>` : ''}<h4><span><button type="button" class="abre" data-abre="${p.id}">${esc(p.nombre)}</button></span></h4>${p.lleva ? `<p>${esc(p.lleva)}</p>` : ''}</div>`
       + `<span class="pr">${precio(p)}${v}</span></article>`;
   }
   const hueco = () => `<div class="plato-asis"><span class="plato-asis-ico">${ico('in-chat')}</span><h4>¿No sabes cuál elegir?</h4><p>El asistente te compara dos menús o te busca algo según lo que quieras gastar.</p>`
@@ -112,12 +113,37 @@
     fin.before(r.createContextualFragment(html));
   }
 
+  // precios fuera de la carta (portada, ofertas, pegatina, ventajas): marcados en index.html con data-*
+  const fmt = (x, f) => (f === 'n' ? euros(x).replace('\u00a0€', '') : f === 'e' ? euros(x).replace('\u00a0', '') : euros(x));
+  function tacosTxt(l) {
+    if (!l.length) return '';
+    const pr = l.map((x) => x.precio), min = Math.min(...pr), max = Math.max(...pr);
+    if (min === max) return `Todos a ${euros(min)}.`;
+    const b = l.filter((x) => x.precio === min).map((x) => x.nombre.replace(/^taco\s+/i, ''));
+    const quien = b.length > 1 ? `${b.slice(0, -1).join(', ')} o ${b[b.length - 1]}` : b[0];
+    const t = pr.every((x) => x === min || x === max) ? `${quien}. Los demás, a ${euros(max)}.` : `${quien}; los demás, hasta ${euros(max)}.`;
+    return /^de /i.test(t) ? t[0].toUpperCase() + t.slice(1) : `Desde ${euros(min)}: ${t}`;
+  }
+  function sueltos() {
+    const P = (id) => F.secciones.flatMap((s) => s.platos).find((x) => x.id === id);
+    const sec = (id) => (F.secciones.find((s) => s.id === id) || { platos: [] }).platos;
+    // una caja con varios precios se esconde si falta cualquiera de ellos
+    const cajas = new Map();
+    const caja = (e, ok) => { const c = e.closest('.oferta, .pegatina, .sello, .entrada strong'); if (c) cajas.set(c, (cajas.get(c) ?? true) && ok); };
+    document.querySelectorAll('[data-pr]').forEach((e) => { const p = P(e.dataset.pr); caja(e, !!p); if (p) e.textContent = fmt(p.precio, e.dataset.fmt); });
+    document.querySelectorAll('[data-desde]').forEach((e) => { const l = sec(e.dataset.desde); caja(e, l.length > 0); if (l.length) e.textContent = fmt(Math.min(...l.map((x) => x.precio)), e.dataset.fmt); });
+    document.querySelectorAll('[data-extra]').forEach((e) => { const x = F.extras.find((y) => y.id === e.dataset.extra); if (x) e.textContent = `+${euros(x.precio)}`; });
+    const t = document.querySelector('[data-tacos-txt]'); if (t) t.textContent = tacosTxt(sec('tacos'));
+    cajas.forEach((ok, c) => { c.hidden = !ok; });
+  }
+
   function aplica(d) {
     Object.assign(F, d);
     for (const s of F.secciones) for (const p of s.platos) p.tono = tono(p, s.id);
     entre('tacos', tacos());
     entre('carta', carta());
     entre('horario', horario());
+    sueltos();
     document.documentElement.dataset.carta = 'viva';
   }
 

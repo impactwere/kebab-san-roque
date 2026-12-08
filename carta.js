@@ -62,7 +62,7 @@
         <div class="f-pasar">
           <button type="button" data-ir="${ant.id}" aria-label="Anterior: ${esc(ant.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <span class="f-num">${i + 1} / ${hermanos.length}</span>
-          <div class="f-tiras" role="group" aria-label="Más platos de ${esc(SECC[p.sec] || 'esta sección')}">${hermanos.map((x) => `<button type="button" data-ir="${x.id}" ${x === p ? 'aria-current="true"' : ''} aria-label="${esc(x.nombre)}" title="${esc(x.nombre)}"><img src="img/${esc(x.foto)}.webp" alt="" width="56" height="56" loading="lazy"></button>`).join('')}</div>
+          <div class="f-tiras" role="group" aria-label="Más platos de ${esc(SECC[p.sec] || 'esta sección')}">${hermanos.map((x) => `<button type="button" data-ir="${x.id}" ${x === p ? 'aria-current="true"' : ''} aria-label="${esc(x.nombre)}" title="${esc(x.nombre)}"><img src="${esc(window.SR_FOTO(x.foto))}" alt="" width="56" height="56" loading="lazy"></button>`).join('')}</div>
           <button type="button" data-ir="${sig.id}" aria-label="Siguiente: ${esc(sig.nombre)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
         ${info('f-info-pc')}

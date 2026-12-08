@@ -1,0 +1,1950 @@
+[
+ {
+  "nombre": "semana-ofertas-1",
+  "ancho": 390,
+  "pasos": [
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "precio": "7,5",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza-turca",
+    "campos": {
+     "precio": "11"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "0"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "9.50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": ""
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,00"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "precio": "9,90 €",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8.5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "8",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 0
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 1
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "precio": "9,90 €",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "falafel",
+    "campos": {
+     "precio": "9,50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "precio": "0"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "9"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-kebab",
+    "campos": {
+     "precio": "7,5",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "descartar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-deluxe",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "precio": "6,90"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "4.50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   }
+  ]
+ },
+ {
+  "nombre": "semana-ofertas-2",
+  "ancho": 360,
+  "pasos": [
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "9.50",
+     "antes": "12",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "precio": "9,50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "precio": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "abc"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "4.50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-durum",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "nuggets",
+    "campos": {
+     "precio": "8",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "precio": "10,20"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8.5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-durum",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "nuggets",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "carne-patatas",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "precio": "11"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,00"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 0
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 1
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "carne-patatas",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "empanadas",
+    "campos": {
+     "precio": "8",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "falafel",
+    "campos": {
+     "precio": "9.50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "precio": "-2"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "precio": "6,90"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8,50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "jalapenos",
+    "campos": {
+     "precio": "8",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "descartar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "empanadas",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "nuggets",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-durum",
+    "campos": {
+     "precio": "6,90",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "4.50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   }
+  ]
+ },
+ {
+  "nombre": "semana-ofertas-3",
+  "ancho": 1366,
+  "pasos": [
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "9,50",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "precio": "8",
+     "antes": "12",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "precio": "10,20"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "jalapenos",
+    "campos": {
+     "precio": "abc"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "jalapenos",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "abc"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "4.50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "tiras",
+    "campos": {
+     "precio": "7,5",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "precio": "9,90 €"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "9"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "tiras",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "precio": "7,5",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,00"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-pollo",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 0
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 1
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "precio": "9.50",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "precio": "6,90",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "precio": "9,90 €"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "11"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8,50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "falafel",
+    "campos": {
+     "precio": "8",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "descartar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "aros",
+    "campos": {
+     "precio": "9.50",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-durum",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   }
+  ]
+ },
+ {
+  "nombre": "semana-ofertas-4",
+  "ancho": 390,
+  "pasos": [
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "precio": "7,5",
+     "antes": "12",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "falafel",
+    "campos": {
+     "precio": "9,50",
+     "antes": "10",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza-turca",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "precio": "-2"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "precio": "9,90 €"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": ""
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "calamares",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "falafel",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "7,5",
+     "antes": "12",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza-turca",
+    "campos": {
+     "precio": "6,90"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8.5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "7,5",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 0
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 1
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "precio": "9,90 €",
+     "antes": "11,90",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "carne-patatas",
+    "campos": {
+     "precio": "9,90 €"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "-2"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "muslos",
+    "campos": {
+     "precio": "7,5"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8,50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-bravas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "jalapenos",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "descartar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-kebab",
+    "campos": {
+     "precio": "9.50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,5"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   }
+  ]
+ },
+ {
+  "nombre": "semana-ofertas-5",
+  "ancho": 1366,
+  "pasos": [
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "precio": "6,90",
+     "antes": "12",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "precio": "8",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza-turca",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-deluxe",
+    "campos": {
+     "precio": "0"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-deluxe",
+    "campos": {
+     "precio": "9,50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "-1"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,00"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "precio": "7,5",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "9,90 €"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8,50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-alitas",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-box",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "nuggets",
+    "campos": {
+     "precio": "8",
+     "antes": "10,50 €",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "tiras",
+    "campos": {
+     "precio": "9.50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "4.50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "hambre"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-pollo-frito",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 0
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "recuperar",
+    "indice": 1
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "nuggets",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "precio": "9,90 €",
+     "antes": "10,5",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "carne-patatas",
+    "campos": {
+     "precio": "9,50"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-kebab",
+    "campos": {
+     "precio": "0"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-kebab",
+    "campos": {
+     "precio": "11"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "variantes": {
+      "doble": "8,50"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "nuevo"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-kebab",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "pizza-turca",
+    "campos": {
+     "precio": "6,90",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "descartar"
+   },
+   {
+    "hacer": "comprobar"
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "",
+     "antes": ""
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "jalapenos",
+    "campos": {
+     "precio": "9.50",
+     "antes": "10.50",
+     "etiqueta": "oferta"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "menu-hamburguesa",
+    "campos": {
+     "precio": "8"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "patatas-fritas",
+    "campos": {
+     "variantes": {
+      "con queso": "5,00"
+     }
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "estrella"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "picante"
+    }
+   },
+   {
+    "hacer": "editar",
+    "plato": "taco-atun",
+    "campos": {
+     "etiqueta": "oferta",
+     "antes": "11"
+    }
+   },
+   {
+    "hacer": "guardar"
+   },
+   {
+    "hacer": "comprobar"
+   }
+  ]
+ }
+]

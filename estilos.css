@@ -454,6 +454,7 @@ svg.ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .etq-precio { --a: #0f7a3c; --b: #0b5f2f; --t: #fff; }
 .etq-oferta { --a: #ffd23f; --b: #f59f00; --t: #3a1600; }
 #fichaT { overflow-wrap: anywhere; }
+.oferta[hidden], .pegatina[hidden], .sello[hidden], .entrada strong[hidden] { display: none !important; }
 .pr s.antes { font-family: var(--f-texto); font-weight: 700; font-size: .55em; color: var(--tinta-2); text-decoration-thickness: 2px; opacity: .85; }
 .etq-picante { --a: #c2410c; --b: #9a2c06; --t: #fff; }
 .etq-sincarne { --a: #c6efb0; --b: #6cbf4b; --t: #11320a; }
@@ -509,6 +510,7 @@ dialog.sale .ficha-c { animation: ficha-sale .23s ease-in forwards; }
 dialog.entra .f-foto img { animation: foto-zoom 1.2s cubic-bezier(.2, .8, .2, 1); }
 @keyframes foto-zoom { from { transform: scale(1.12); } }
 .f-foto .etqs { left: 14px; top: 14px; }
+.plato-txt > .etqs { position: static; flex-direction: row; flex-wrap: wrap; margin: 0 0 8px; }
 .f-foto .etq { font-size: 12.5px; padding: 7px 12px 7px 9px; }
 .f-pasar { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; color: var(--tinta-2); }
 .f-pasar button { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--crema); color: var(--tinta); cursor: pointer; transition: background-color .2s, transform .2s; }

@@ -19,8 +19,9 @@
   const vistas = ['entrar', 'alta', 'codigo', 'clave', 'nopermiso', 'config', 'editor'];
   function ver(v) {
     for (const x of vistas) $(`#v-${x}`).hidden = x !== v;
-    const foco = $(`#v-${v} input:not([type=hidden]):not(.sr), #v-${v} h1`);
-    if (foco && v !== 'editor') { if (foco.tagName === 'H1') foco.tabIndex = -1; setTimeout(() => foco.focus(), 30); }
+    // el cursor va al primer campo (correo, código…) y solo si no hay ninguno, al título; y no se lo quita a quien ya está escribiendo
+    const foco = (v !== 'alta' && $(`#v-${v} input:not([type=hidden]):not(.sr)`)) || $(`#v-${v} h1`); // en «alta» primero se lee y se escanea el QR
+    if (foco && v !== 'editor') { if (foco.tagName === 'H1') foco.tabIndex = -1; foco.focus(); }
   }
   const msg = (id, t, ok) => { const m = $(`#${id}`); m.textContent = t || ''; m.classList.toggle('ok', !!ok); };
   const anuncia = (t) => { $('#anuncio').textContent = t; };
@@ -71,7 +72,7 @@
     if (nivel.currentLevel === 'aal2') { await dentro(); return; }
     const { data: f } = await sb.auth.mfa.listFactors();
     const verificado = (f?.totp || []).find((x) => x.status === 'verified');
-    if (verificado) { factorId = verificado.id; $('#c-codigo').value = ''; msg('m-codigo', ''); ver('codigo'); return; }
+    if (verificado) { factorId = verificado.id; if ($('#v-codigo').hidden) { $('#c-codigo').value = ''; msg('m-codigo', ''); ver('codigo'); } return; } // si ya se ve, no borrar lo que esté escribiendo
     // primera vez: quitar altas a medias y crear una nueva con su QR
     for (const x of (f?.all || [])) if (x.status !== 'verified') await sb.auth.mfa.unenroll({ factorId: x.id });
     const { data: alta, error: e2 } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Kebab San Roque', issuer: 'Kebab San Roque' });
@@ -170,7 +171,7 @@
         <button type="button" class="plato-abre" data-edita="${si}.${pi}">
           ${p.foto ? `<img src="${esc(fotoSrc(p.foto))}" alt="" width="56" height="56" loading="lazy">` : '<span class="sinfoto" aria-hidden="true">📷</span>'}
           <span class="plato-n"><b>${esc(p.nombre)}</b><span class="plato-meta">${p.precioAntes > p.precio ? `<s>${euros(p.precioAntes)}</s> ` : ''}${euros(p.precio)}${etqTxt(p) ? ` <span class="chip">${esc(etqTxt(p))}</span>` : ''}${p.oculto ? ' <span class="chip chip-gris">Oculto</span>' : ''}</span></span>
-          <span class="editar" aria-hidden="true">Editar</span>
+          <span class="editar" aria-hidden="true"><span class="editar-txt">Editar</span> ✎</span>
         </button>
         <span class="mover"><button type="button" data-sube="${si}.${pi}" aria-label="Subir ${esc(p.nombre)}" ${pi === 0 ? 'disabled' : ''}>↑</button><button type="button" data-baja="${si}.${pi}" aria-label="Bajar ${esc(p.nombre)}" ${pi === s.platos.length - 1 ? 'disabled' : ''}>↓</button></span>
       </li>`).join('')}</ul></section>`).join('');
@@ -194,7 +195,7 @@
   }
   $('#extras').addEventListener('change', (e) => {
     const t = e.target;
-    if (t.dataset.xn !== undefined) { const v = t.value.trim(); if (v) datos.extras[t.dataset.xn].nombre = v; else t.value = datos.extras[t.dataset.xn].nombre; }
+    if (t.dataset.xn !== undefined) { const v = t.value.trim().slice(0, 60).trim(); if (v) datos.extras[t.dataset.xn].nombre = v; else t.value = datos.extras[t.dataset.xn].nombre; }
     if (t.dataset.xp !== undefined) { const v = precio(t.value); if (v === null) { t.value = String(datos.extras[t.dataset.xp].precio).replace('.', ','); anuncia('Precio no válido'); return; } datos.extras[t.dataset.xp].precio = v; }
     marca(true);
   });
@@ -205,7 +206,9 @@
       <label class="sr" for="h-c${i}">${esc(d.dia)}: cierra</label><input type="time" id="h-c${i}" data-hc="${i}" value="${esc(d.cierra)}" required></div>`).join('');
   }
   $('#horario').addEventListener('change', (e) => {
-    const t = e.target; if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value)) return;
+    const t = e.target;
+    // una hora vacía o rara no se guarda: el campo vuelve a enseñar la que había
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value)) { t.value = datos.horario[t.dataset.ha ?? t.dataset.hc][t.dataset.ha !== undefined ? 'abre' : 'cierra']; anuncia('Hora no válida'); return; }
     if (t.dataset.ha !== undefined) datos.horario[t.dataset.ha].abre = t.value;
     if (t.dataset.hc !== undefined) datos.horario[t.dataset.hc].cierra = t.value;
     marca(true);
@@ -214,11 +217,12 @@
   // ------------------------------------------------------------ editar un plato
   const dlg = $('#d-plato');
   const precio = (v) => { const s = String(v).trim().replace('€', '').replace(',', '.').trim(); if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return null; return Math.round(Number(s) * 100) / 100; };
-  const lista = (v, sep) => v.split(sep).map((x) => x.trim()).filter(Boolean);
+  // los mismos límites que acepta la web (viva.js): 30 elementos de 120 letras como mucho
+  const lista = (v, sep) => v.split(sep).map((x) => x.trim().slice(0, 120).trim()).filter(Boolean).slice(0, 30);
   const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'plato';
   let ed = null; // { si, pi, p, fotoNueva }
   $('#p-alergenos').innerHTML = Object.entries(BASE.alergenos || {}).map(([k, v]) => `<label><input type="checkbox" value="${esc(k)}"> ${esc(typeof v === 'string' ? v : v.txt || k)}</label>`).join('')
-    + '<label class="ninguno"><input type="checkbox" value="" id="p-sin-alerg"> Ninguno (comprobado)</label>';
+    + '<label class="ninguno"><input type="checkbox" value="" id="p-sin-alerg"> No lleva ninguno (seguro)</label>';
   // «Ninguno» y un alérgeno no pueden ir a la vez; sin marcar nada, la web dice «pregunta en el local»
   $('#p-alergenos').addEventListener('change', (e) => { if (e.target.id === 'p-sin-alerg') { if (e.target.checked) $$('#p-alergenos input:not(#p-sin-alerg)').forEach((c) => { c.checked = false; }); } else if (e.target.checked) $('#p-sin-alerg').checked = false; });
 
@@ -239,6 +243,8 @@
     $('#p-claves').value = (p.claves || []).join(', ');
     const actual = (p.etiquetas || [])[0] || '';
     $('#p-etiquetas').innerHTML = [['', { txt: 'Ninguna' }], ...Object.entries(datos.etiquetas)].map(([k, v]) => `<label class="radio${k ? ` etq-${esc(k)}` : ''}"><input type="radio" name="etiqueta" value="${esc(k)}" ${k === actual ? 'checked' : ''}> <span>${esc(v.txt)}</span></label>`).join('');
+    // variantes que ya trae el plato («con queso», «doble»): se puede cambiar su precio
+    $('#p-variantes').innerHTML = (p.variantes || []).map((v, i) => `<div><label for="p-var${i}">Precio ${esc(v.nombre)} (€)</label><input id="p-var${i}" data-var="${i}" inputmode="decimal" maxlength="8" value="${esc(String(v.precio).replace('.', ','))}"></div>`).join('');
     $$('#p-alergenos input').forEach((c) => { c.checked = c.id === 'p-sin-alerg' ? Array.isArray(p.alergenos) && !p.alergenos.length : (p.alergenos || []).includes(c.value); });
     pintaFoto(p.foto);
     msg('m-plato', ''); msg('m-foto', '');
@@ -255,12 +261,15 @@
 
   $('#f-plato').addEventListener('submit', (e) => {
     e.preventDefault();
-    const nombre = $('#p-nombre').value.trim().replace(/\s+/g, ' ');
+    const nombre = $('#p-nombre').value.trim().replace(/\s+/g, ' ').slice(0, 80).trim();
     const pr = precio($('#p-precio').value);
     const antesTxt = $('#p-antes').value.trim(); const antes = antesTxt ? precio(antesTxt) : null;
     if (!nombre) { msg('m-plato', 'Ponle un nombre.'); $('#p-nombre').focus(); return; }
     if (pr === null) { msg('m-plato', 'El precio no es válido (por ejemplo 8,90).'); $('#p-precio').focus(); return; }
     if (antesTxt && (antes === null || antes <= pr)) { msg('m-plato', 'El precio de antes tiene que ser mayor que el de ahora (o déjalo vacío).'); $('#p-antes').focus(); return; }
+    const vars = $$('#p-variantes input').map((i) => precio(i.value));
+    const vMal = vars.findIndex((v) => v === null);
+    if (vMal >= 0) { msg('m-plato', `El precio «${ed.p.variantes[vMal].nombre}» no es válido.`); $(`#p-var${vMal}`).focus(); return; }
     if ($('#m-foto').dataset.subiendo) { msg('m-plato', 'Espera a que termine de subir la foto.'); return; }
     const { si, pi, p } = ed;
     const todos = datos.secciones.flatMap((s) => s.platos);
@@ -271,20 +280,21 @@
     p.etiquetas = et ? [et] : [];
     if ($('#p-visible').checked) delete p.oculto; else p.oculto = true;
     const txt = (k, v) => { if (v) p[k] = v; else delete p[k]; };
-    txt('lleva', $('#p-lleva').value.trim()); txt('desc', $('#p-desc').value.trim());
+    txt('lleva', $('#p-lleva').value.trim().slice(0, 120).trim()); txt('desc', $('#p-desc').value.trim().slice(0, 600).trim());
     const ing = lista($('#p-ingr').value, /\n/); if (ing.length) p.ingredientes = ing; else delete p.ingredientes;
     const car = lista($('#p-carnes').value, ','); if (car.length) p.carnes = car; else delete p.carnes;
     const al = $$('#p-alergenos input:checked:not(#p-sin-alerg)').map((c) => c.value);
     if (al.length || $('#p-sin-alerg').checked) p.alergenos = al; else delete p.alergenos;
     p.conExtras = $('#p-extras').checked;
+    if (p.variantes) p.variantes = p.variantes.map((v, i) => ({ ...v, precio: vars[i] }));
     const cl = lista($('#p-claves').value.toLowerCase(), ','); p.claves = cl.length ? cl : [nombre.toLowerCase()];
-    if (!p.claves.includes(nombre.toLowerCase())) p.claves.unshift(nombre.toLowerCase());
+    if (!p.claves.includes(nombre.toLowerCase())) p.claves = [nombre.toLowerCase(), ...p.claves].slice(0, 30);
     if (ed.fotoNueva) { p.foto = ed.fotoNueva.url; p.fotoW = ed.fotoNueva.w; p.fotoH = ed.fotoNueva.h; }
     const l = datos.secciones[si].platos;
     if (pi < 0) l.push(p); else l[pi] = p;
     dlg.close(); marca(true); pintaPlatos();
     const i = pi < 0 ? l.length - 1 : pi; const b = $(`[data-edita="${si}.${i}"]`); if (b) { b.focus(); b.scrollIntoView({ block: 'nearest' }); }
-    anuncia(`${nombre}: cambios listos para guardar`);
+    anuncia(`${nombre}: cambiado. Pulsa «Guardar y publicar» para que salga en la web`);
   });
 
   $('#b-borrar').addEventListener('click', (e) => {
@@ -317,7 +327,7 @@
       const url = sb.storage.from('fotos').getPublicUrl(nombre).data.publicUrl;
       ed.fotoNueva = { url, w: L, h: L };
       $('#p-foto-img').hidden = false; $('#p-foto-no').hidden = true; $('#p-foto-img').src = URL.createObjectURL(blob);
-      msg('m-foto', 'Foto lista. Pulsa «Listo» y luego «Guardar cambios».', true);
+      msg('m-foto', 'Foto lista. Pulsa «Hecho» y luego «Guardar y publicar».', true);
     } catch (err) {
       msg('m-foto', /security|policy|403|row-level/i.test(String(err?.message)) ? 'No tienes permiso para subir fotos. Vuelve a entrar.' : 'No se pudo subir la foto. Prueba con otra o más tarde.');
     } finally { delete m.dataset.subiendo; }
@@ -329,7 +339,7 @@
     sucio = s;
     $('#b-guardar').disabled = !s; $('#b-descartar').hidden = !s;
     $('#guardar').classList.toggle('pendiente', s);
-    estado(s ? 'Cambios sin guardar' : 'Todo guardado');
+    estado(s ? 'Sin publicar' : 'Todo publicado');
   }
   window.addEventListener('beforeunload', (e) => { if (sucio) { e.preventDefault(); e.returnValue = ''; } });
   $('#b-descartar').addEventListener('click', async () => { if (confirm('¿Descartar los cambios sin guardar?')) { await cargar(); anuncia('Cambios descartados'); } });
@@ -349,7 +359,7 @@
       const auth = /JWT|jwt|401|403|row-level|policy/i.test(String(err?.message || err?.code));
       estado(auth ? 'La sesión ha caducado: sal y vuelve a entrar (no cierres esta pestaña si no quieres perder los cambios).' : 'No se pudo guardar. Revisa la conexión y prueba otra vez.', true);
       b.disabled = false;
-    } finally { b.textContent = 'Guardar cambios'; }
+    } finally { b.textContent = 'Guardar y publicar'; }
   });
 
   // ------------------------------------------------------------ historial
@@ -364,7 +374,7 @@
       const h = data.find((x) => String(x.n) === b.dataset.recupera);
       datos = JSON.parse(JSON.stringify(h.datos)); datos.etiquetas = { ...(BASE.etiquetas || {}), ...(datos.etiquetas || {}) };
       marca(true); pinta(); $('[data-tab=platos]').click();
-      estado('Versión recuperada: revisa y pulsa «Guardar cambios» para ponerla en la web.');
+      estado('Versión recuperada: revisa y pulsa «Guardar y publicar».');
     };
   }
 
