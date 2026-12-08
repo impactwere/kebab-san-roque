@@ -164,14 +164,14 @@ async function corre(b, esc) {
     }
     return foto;
   }
-  // aplica al modelo lo que el panel debe hacer al pulsar «Listo»; devuelve el error esperado o null
+  // aplica al modelo lo que el panel debe hacer al pulsar «Hecho»; devuelve el error esperado o null
   function aplica(f, orig, si, pi, foto) {
     const nombre = f.nombre.trim().replace(/\s+/g, ' ').slice(0, 80).trim();
     const pr = precioDe(f.precio); const antesTxt = f.antes.trim(); const antes = antesTxt ? precioDe(antesTxt) : null;
     if (!nombre) return 'nombre';
-    if (pr === null) return 'precio';
+    if (pr === null || pr === 0) return 'precio';
     if (antesTxt && (antes === null || antes <= pr)) return 'antes';
-    const vars = f.vars.map(precioDe); if (vars.some((v) => v === null)) return 'variante';
+    const vars = f.vars.map(precioDe); if (vars.some((v) => !v)) return 'variante';
     const q = copia(orig);
     if (!q.id) { const ids = todos().map((y) => y.x.id).concat(modelo.extras.map((y) => y.id)); let id = slug(nombre), n = 2; while (ids.includes(id)) id = `${slug(nombre)}-${n++}`; q.id = id; }
     q.nombre = nombre; q.precio = pr;
@@ -261,6 +261,16 @@ async function corre(b, esc) {
     for (const x of guardado.secciones.flatMap((s) => s.platos).filter((y) => y.oculto)) {
       const r = await w.evaluate((n) => JSON.stringify(window.__asistenteSanRoque(`cuanto cuesta ${n}`)), x.nombre);
       if (/"ficha":"/.test(r) && r.includes(`"ficha":"${x.id}"`)) mal(`asistente: ofrece la ficha del plato oculto «${x.nombre}»`);
+    }
+    // «¿tenéis ofertas?»: salen todos los platos visibles con la etiqueta Oferta o con precio tachado, y ninguno oculto
+    {
+      const vis = guardado.secciones.flatMap((s) => s.platos).filter((y) => !y.oculto);
+      const esperadas = vis.filter((y) => (y.etiquetas || []).includes('oferta') || y.precioAntes > y.precio);
+      const r = await w.evaluate(() => { const x = window.__asistenteSanRoque('teneis ofertas'); return x.txt || x.texto || JSON.stringify(x); });
+      if (esperadas.length) {
+        for (const y of esperadas.slice(0, 12)) if (!r.includes(`*${y.nombre}*`)) mal(`asistente: «¿tenéis ofertas?» no nombra «${y.nombre}», que está en oferta`);
+        for (const y of guardado.secciones.flatMap((s) => s.platos).filter((z) => z.oculto)) if (r.includes(`*${y.nombre}*`) && !vis.some((z) => z.nombre === y.nombre)) mal(`asistente: «¿tenéis ofertas?» nombra el plato oculto «${y.nombre}»`);
+      }
     }
     // el asistente no puede romperse con ninguna carta (preguntas generales que nombran platos concretos)
     for (const q of ['hola', 'que tacos teneis', 'que es un taco frances', 'que menus hay', 'que me recomiendas', 'lo mas barato', 'somos 4', 'somos 3 con 25 euros', 'tengo 8 euros', 'algo sin carne', 'soy vegetariano', 'que salsas hay', 'extras', 'teneis ofertas', 'que hay nuevo', 'algo picante', 'alergenos', 'soy celiaco', 'horario', 'abris hoy', 'donde estais', 'quiero pedir', 'durum con doble carne', 'patatas bravas con queso', 'hamburguesa doble', 'compara el menu kebab y el menu durum', 'que lleva el taco de kebab', 'y que lleva', 'para compartir', 'tengo mucha hambre']) {

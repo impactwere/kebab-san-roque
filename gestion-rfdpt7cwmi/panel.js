@@ -164,6 +164,8 @@
   const fotoSrc = (f) => (!f ? '' : /^https:\/\//.test(f) ? f : `../img/${f}.webp`);
   const etqTxt = (p) => { const k = (p.etiquetas || [])[0]; return k && datos.etiquetas[k] ? datos.etiquetas[k].txt : ''; };
   function pinta() { pintaPlatos(); pintaExtras(); pintaHorario(); }
+  // flecha dibujada (el carácter ↑ salía con colores distintos según la fuente del sistema)
+  const FLECHA = '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function pintaPlatos() {
     const caja = $('#secciones');
     caja.innerHTML = datos.secciones.map((s, si) => `<section class="seccion"><div class="seccion-cab"><h2>${esc(SECC[s.id] || s.titulo)}</h2><button type="button" class="btn btn-peq" data-nuevo="${si}">+ Añadir plato</button></div>
@@ -173,7 +175,7 @@
           <span class="plato-n"><b>${esc(p.nombre)}</b><span class="plato-meta">${p.precioAntes > p.precio ? `<s>${euros(p.precioAntes)}</s> ` : ''}${euros(p.precio)}${etqTxt(p) ? ` <span class="chip">${esc(etqTxt(p))}</span>` : ''}${p.oculto ? ' <span class="chip chip-gris">Oculto</span>' : ''}</span></span>
           <span class="editar" aria-hidden="true"><span class="editar-txt">Editar</span> ✎</span>
         </button>
-        <span class="mover"><button type="button" data-sube="${si}.${pi}" aria-label="Subir ${esc(p.nombre)}" ${pi === 0 ? 'disabled' : ''}>↑</button><button type="button" data-baja="${si}.${pi}" aria-label="Bajar ${esc(p.nombre)}" ${pi === s.platos.length - 1 ? 'disabled' : ''}>↓</button></span>
+        <span class="mover"><button type="button" data-sube="${si}.${pi}" aria-label="Subir ${esc(p.nombre)}" ${pi === 0 ? 'disabled' : ''}>${FLECHA}</button><button type="button" data-baja="${si}.${pi}" aria-label="Bajar ${esc(p.nombre)}" ${pi === s.platos.length - 1 ? 'disabled' : ''}><span class="abajo">${FLECHA}</span></button></span>
       </li>`).join('')}</ul></section>`).join('');
   }
   $('#secciones').addEventListener('click', (e) => {
@@ -266,9 +268,10 @@
     const antesTxt = $('#p-antes').value.trim(); const antes = antesTxt ? precio(antesTxt) : null;
     if (!nombre) { msg('m-plato', 'Ponle un nombre.'); $('#p-nombre').focus(); return; }
     if (pr === null) { msg('m-plato', 'El precio no es válido (por ejemplo 8,90).'); $('#p-precio').focus(); return; }
+    if (pr === 0) { msg('m-plato', 'El precio no puede ser 0 €. Si se ha acabado, quita «Se ve en la web».'); $('#p-precio').focus(); return; }
     if (antesTxt && (antes === null || antes <= pr)) { msg('m-plato', 'El precio de antes tiene que ser mayor que el de ahora (o déjalo vacío).'); $('#p-antes').focus(); return; }
     const vars = $$('#p-variantes input').map((i) => precio(i.value));
-    const vMal = vars.findIndex((v) => v === null);
+    const vMal = vars.findIndex((v) => !v); // ni vacío ni 0 €
     if (vMal >= 0) { msg('m-plato', `El precio «${ed.p.variantes[vMal].nombre}» no es válido.`); $(`#p-var${vMal}`).focus(); return; }
     if ($('#m-foto').dataset.subiendo) { msg('m-plato', 'Espera a que termine de subir la foto.'); return; }
     const { si, pi, p } = ed;

@@ -26,14 +26,14 @@ node pruebas/simulador.mjs http://127.0.0.1:8795 pruebas/escenarios/mi-escenario
 ### Acciones (`hacer`)
 | acción | datos | qué hace |
 |---|---|---|
-| `editar` | `plato`, `campos` | abre el plato, cambia esos campos y pulsa «Listo» |
+| `editar` | `plato`, `campos` | abre el plato, cambia esos campos y pulsa «Hecho» |
 | `nuevo` | `seccion` (`tacos`, `menus`, `raciones`), `campos` | «+ Añadir plato» en esa sección |
 | `cancelar` | `plato`, `campos` | abre, cambia y cierra con ✕ (no debe cambiar nada) |
 | `borrar` | `plato` | «Borrar plato» dos veces |
 | `subir` / `bajar` | `plato` | flechas ↑ ↓ |
 | `extra` | `indice` (0-3), `nombre`, `precio` | pestaña Extras |
 | `horario` | `dia` (0 = lunes … 6 = domingo), `abre`, `cierra` («HH:MM») | pestaña Horario |
-| `guardar` | | «Guardar cambios» |
+| `guardar` | | «Guardar y publicar» |
 | `descartar` | | «Descartar» |
 | `recuperar` | `indice` (0 = la versión anterior a la última guardada) | Historial → Recuperar |
 | `comprobar` | | abre la web pública y la compara con lo GUARDADO |

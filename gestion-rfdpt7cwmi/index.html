@@ -140,7 +140,7 @@
     </section>
   </main>
 
-  <div class="guardar" id="guardar" role="region" aria-label="Guardar cambios">
+  <div class="guardar" id="guardar" role="region" aria-label="Guardar y publicar">
     <p id="estado" role="status">Todo guardado</p>
     <button type="button" class="btn btn-2" id="b-descartar" hidden>Descartar</button>
     <button type="button" class="btn" id="b-guardar" disabled>Guardar y publicar</button>
@@ -182,8 +182,8 @@
       <label class="interruptor"><input type="checkbox" id="p-extras"> <span>Admite extras</span></label>
       <label for="p-claves">Otras formas de llamarlo <small>(para el chat de la web; separadas por comas, por ejemplo: «durum, dürüm»)</small></label>
       <input id="p-claves" maxlength="300">
-      <p class="aviso" role="alert" id="m-plato"></p>
     </div>
+    <p class="aviso aviso-pie" role="alert" id="m-plato"></p><!-- encima del pie: se ve sin bajar hasta el final -->
     <footer class="d-pie">
       <button type="button" class="borrar" id="b-borrar">Borrar plato</button>
       <span class="pie-nota">Luego pulsa «Guardar y publicar»</span>

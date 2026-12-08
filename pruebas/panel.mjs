@@ -40,7 +40,7 @@ try {
   await p.click('#b-semilla'); await espera(150);
   const n0 = await p.$$eval('.plato', (l) => l.length);
   comprueba(n0 === 29, `carga los 29 platos de la web (hay ${n0})`);
-  comprueba(await p.$eval('#b-guardar', (e) => !e.disabled), 'tras cargar, «Guardar cambios» activo');
+  comprueba(await p.$eval('#b-guardar', (e) => !e.disabled), 'tras cargar, «Guardar y publicar» activo');
   await foto(p, 'panel-3-lista');
 
   // editar el taco de kebab: precio, oferta con precio de antes
@@ -56,7 +56,7 @@ try {
   await escribe(p, '#p-antes', '10,50');
   await foto(p, 'panel-4-ficha');
   await p.click('#f-plato button[type=submit]'); await espera(200);
-  comprueba(!(await p.$eval('#d-plato', (e) => e.open)), '«Listo» cierra la ficha');
+  comprueba(!(await p.$eval('#d-plato', (e) => e.open)), '«Hecho» cierra la ficha');
   comprueba(/9,50/.test(await p.$eval('[data-edita="0.0"]', (e) => e.textContent)) && /Oferta/.test(await p.$eval('[data-edita="0.0"]', (e) => e.textContent)), 'la lista enseña 9,50 € y «Oferta»');
 
   // plato nuevo en raciones, con un nombre trampa (W0006) y una foto

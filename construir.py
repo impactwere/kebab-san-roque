@@ -20,7 +20,7 @@ def bajar_del_panel() -> None:
     clave = re.search(r"clave:\s*'([^']*)'", con).group(1)
     if not url:
         raise SystemExit("conexion.js no tiene la dirección de Supabase")
-    pet = urllib.request.Request(f"{url}/rest/v1/carta?id=eq.1&select=datos,actualizado,autor",
+    pet = urllib.request.Request(f"{url}/rest/v1/carta?id=eq.1&select=datos,actualizado",
                                  headers={"apikey": clave, "Authorization": f"Bearer {clave}"})
     filas = json.loads(urllib.request.urlopen(pet, timeout=20).read())
     if not filas:
@@ -30,7 +30,7 @@ def bajar_del_panel() -> None:
         if k in filas[0]["datos"]:
             ficha[k] = filas[0]["datos"][k]
     (AQUI / "ficha.json").write_text(json.dumps(ficha, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Carta bajada del panel (guardada el {filas[0]['actualizado'][:16]} por {filas[0]['autor']})")
+    print(f"Carta bajada del panel (guardada el {filas[0]['actualizado'][:16]})")
 
 
 import sys
@@ -102,7 +102,7 @@ def plato(p: dict) -> str:
     var = "".join(f'<small>{e(v["nombre"])} {euros(v["precio"])}</small>' for v in p.get("variantes", []) if v["nombre"] == "con queso")
     lleva = f'<p>{e(p["lleva"])}</p>' if p.get("lleva") else ""
     estilo = f' style="--tono:{p["tono"]}"' if p.get("tono") else ""
-    return (f'<article class="plato" id="p-{p["id"]}"{estilo}>{foto}<div class="plato-txt">{et_sin_foto}<h4><span><button type="button" class="abre" data-abre="{p["id"]}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
+    return (f'<article class="plato" id="p-{e(p["id"])}"{estilo}>{foto}<div class="plato-txt">{et_sin_foto}<h4><span><button type="button" class="abre" data-abre="{e(p["id"])}">{e(p["nombre"])}</button></span></h4>{lleva}</div>'
             f'<span class="pr">{precio_html(p)}{var}</span></article>')
 
 
@@ -114,7 +114,7 @@ def carta() -> str:
         partes.append(f'<div class="bloque" id="b-{s["id"]}"><div class="bloque-cab"><h3>{e(s["titulo"])}</h3><p>{e(s["nota"])}</p></div>'
                       f'<div class="platos">{"".join(plato(p) for p in s["platos"])}{hueco_asistente() if s["id"] == "menus" else ""}</div></div>')
     ex_ico = {"solo-carne": "ex-carne", "extra-carne": "ex-carne", "doble-carne": "ex-doble", "dos-salsas": "ex-salsa"}
-    extras = "".join(f'<div class="extra" id="p-{x["id"]}"><span>{ico(ex_ico.get(x["id"], "in-mas"))}{e(x["nombre"])}</span><span class="pr">+{euros(x["precio"])}</span></div>' for x in F["extras"])
+    extras = "".join(f'<div class="extra" id="p-{e(x["id"])}"><span>{ico(ex_ico.get(x["id"], "in-mas"))}{e(x["nombre"])}</span><span class="pr">+{euros(x["precio"])}</span></div>' for x in F["extras"])
     partes.append(f'<div class="bloque" id="b-extras"><div class="bloque-cab"><h3>Extras</h3><p>Para cualquier taco, durum o menú.</p></div>'
                   f'<div class="extras">{extras}</div><p class="salsa"><span aria-hidden="true">🥫</span>{e(F["salsa"])}</p></div>')
     return "\n".join(partes)
@@ -125,13 +125,14 @@ def tacos() -> str:
     filas = []
     for p in s["platos"]:
         et = etiquetas(p)
-        filas.append(f'<button type="button" class="fila" id="p-{p["id"]}" data-abre="{p["id"]}"><img src="{e(foto_src(p["foto"]))}" alt="" width="44" height="44" loading="lazy" decoding="async">'
+        img = f'<img src="{e(foto_src(p["foto"]))}" alt="" width="44" height="44" loading="lazy" decoding="async">' if p.get("foto") else ""  # un taco nuevo del panel puede no tener foto
+        filas.append(f'<button type="button" class="fila" id="p-{e(p["id"])}" data-abre="{e(p["id"])}">{img}'
                      f'<span class="fila-n">{e(p["nombre"])}{et}</span><span class="puntos" aria-hidden="true"></span><span class="pr">{precio_html(p)}</span></button>')
     return "".join(filas)
 
 
 def horario() -> str:
-    filas = "".join(f'<tr data-dia="{i}"><td>{e(d["dia"])}</td><td>{d["abre"]} – {d["cierra"]}</td></tr>' for i, d in enumerate(F["horario"]))
+    filas = "".join(f'<tr data-dia="{i}"><td>{e(d["dia"])}</td><td>{e(d["abre"])} – {e(d["cierra"])}</td></tr>' for i, d in enumerate(F["horario"]))
     return f'<table><caption class="sr">Horario de apertura</caption><tbody>{filas}</tbody></table>'
 
 
@@ -158,7 +159,7 @@ def sueltos(txt: str) -> str:
         return s.replace("\u00a0€", "") if f == "n" else s.replace("\u00a0", "") if f == "e" else s
 
     def cambia(m):
-        etiqueta, tipo, ref = m.group(1), m.group(3), m.group(4)
+        etiqueta, tipo, ref = m.group(1).replace(" data-falta", ""), m.group(3), m.group(4)  # se vuelve a decidir en cada construcción
         f = (re.search(r'data-fmt="(\w)"', etiqueta) or [None, None])[1]
         if tipo == "pr" and ref in platos:
             return etiqueta + fmt(platos[ref]["precio"], f) + m.group(6)
@@ -168,7 +169,8 @@ def sueltos(txt: str) -> str:
             x = next((y for y in F["extras"] if y["id"] == ref), None)
             if x:
                 return etiqueta + "+" + euros(x["precio"]) + m.group(6)
-        return m.group(0)
+        # el plato ya no está (borrado u oculto en el panel): la caja que lo anuncia se esconde por CSS (:has([data-falta]))
+        return etiqueta[:-1] + " data-falta>" + m.group(5) + m.group(6)
     txt = re.sub(r'(<(\w+)[^>]*?\sdata-(pr|desde|extra)="([^"]+)"[^>]*>)(.*?)(</\2>)', cambia, txt)
     txt = re.sub(r"(<p data-tacos-txt>)(.*?)(</p>)", lambda m: m.group(1) + e(tacos_txt(sec.get("tacos", []))) + m.group(3), txt)
     if sec.get("tacos"):

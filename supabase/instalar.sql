@@ -39,6 +39,11 @@ create policy "carta: lee cualquiera" on public.carta for select using (true);
 create policy "carta: crea admin" on public.carta for insert to authenticated with check (public.es_admin());
 create policy "carta: cambia admin" on public.carta for update to authenticated using (public.es_admin()) with check (public.es_admin());
 -- (no hay política de borrar: la carta no se puede borrar desde fuera)
+-- Permisos explícitos (los proyectos nuevos de Supabase pueden no darlos solos). El público solo ve la carta y la hora del
+-- último cambio: la columna `autor` (el correo con el que se entra al panel) no se enseña con la clave pública.
+revoke all on public.carta from anon, authenticated;
+grant select (id, datos, actualizado) on public.carta to anon;
+grant select, insert, update on public.carta to authenticated;
 
 -- 3. Historial: cada guardado deja la versión anterior (para deshacer)
 create table if not exists public.carta_historial (
@@ -50,6 +55,8 @@ create table if not exists public.carta_historial (
 alter table public.carta_historial enable row level security;
 drop policy if exists "historial: lee admin" on public.carta_historial;
 create policy "historial: lee admin" on public.carta_historial for select to authenticated using (public.es_admin());
+revoke all on public.carta_historial from anon, authenticated;
+grant select on public.carta_historial to authenticated;
 
 create or replace function public.carta_al_guardar() returns trigger
 language plpgsql security definer set search_path = public as $$

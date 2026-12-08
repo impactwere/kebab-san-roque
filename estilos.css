@@ -454,7 +454,11 @@ svg.ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .etq-precio { --a: #0f7a3c; --b: #0b5f2f; --t: #fff; }
 .etq-oferta { --a: #ffd23f; --b: #f59f00; --t: #3a1600; }
 #fichaT { overflow-wrap: anywhere; }
-.oferta[hidden], .pegatina[hidden], .sello[hidden], .entrada strong[hidden] { display: none !important; }
+/* nombres que escribe el dueño en el panel: una palabra muy larga se parte en vez de ensanchar la tarjeta o la fila */
+.plato, .fila-n, .extra > span:first-child { min-width: 0; }
+.plato h4, .plato-txt p, .fila-n, .extra > span:first-child { overflow-wrap: anywhere; }
+.oferta[hidden], .pegatina[hidden], .sello[hidden], .entrada strong[hidden],
+:is(.oferta, .pegatina, .sello, .entrada strong):has([data-falta]) { display: none !important; }
 .pr s.antes { font-family: var(--f-texto); font-weight: 700; font-size: .55em; color: var(--tinta-2); text-decoration-thickness: 2px; opacity: .85; }
 .etq-picante { --a: #c2410c; --b: #9a2c06; --t: #fff; }
 .etq-sincarne { --a: #c6efb0; --b: #6cbf4b; --t: #11320a; }

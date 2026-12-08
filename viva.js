@@ -49,14 +49,14 @@
         if (Array.isArray(p.alergenos)) q.alergenos = (lista(p.alergenos, 14) || []).filter((x) => F.alergenos[x]);
         q.etiquetas = (lista(p.etiquetas, 1) || []).filter((x) => et[x]);
         if (typeof p.conExtras === 'boolean') q.conExtras = p.conExtras;
-        if (Array.isArray(p.variantes)) q.variantes = p.variantes.filter((v) => v && txt(v.nombre, 60) && num(v.precio)).slice(0, 6).map((v) => ({ nombre: v.nombre, precio: v.precio, claves: lista(v.claves, 10) || [v.nombre.toLowerCase()] }));
+        if (Array.isArray(p.variantes)) q.variantes = p.variantes.filter((v) => v && txt(v.nombre, 60) && v.nombre.trim() && num(v.precio)).slice(0, 6).map((v) => ({ nombre: v.nombre, precio: v.precio, claves: lista(v.claves, 10) || [v.nombre.toLowerCase()] }));
         if (!q.claves) q.claves = [q.nombre.toLowerCase()];
         platos.push(q);
       }
       secciones.push({ ...orig, platos });
     }
     if (!secciones.length) return null;
-    const extras = Array.isArray(d.extras) ? d.extras.filter((x) => x && ID.test(x.id) && txt(x.nombre, 60) && num(x.precio)).map((x) => ({ ...F.extras.find((y) => y.id === x.id), id: x.id, nombre: x.nombre, precio: x.precio, claves: lista(x.claves, 10) || [x.nombre.toLowerCase()] })) : F.extras;
+    const extras = Array.isArray(d.extras) ? d.extras.filter((x) => x && ID.test(x.id) && txt(x.nombre, 60) && x.nombre.trim() && num(x.precio)).map((x) => ({ ...F.extras.find((y) => y.id === x.id), id: x.id, nombre: x.nombre, precio: x.precio, claves: lista(x.claves, 10) || [x.nombre.toLowerCase()] })) : F.extras;
     const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
     const horario = Array.isArray(d.horario) && d.horario.length === 7 && d.horario.every((h) => h && HORA.test(h.abre) && HORA.test(h.cierra))
       ? F.horario.map((h, i) => ({ ...h, abre: d.horario[i].abre, cierra: d.horario[i].cierra })) : F.horario;
@@ -129,6 +129,7 @@
     const sec = (id) => (F.secciones.find((s) => s.id === id) || { platos: [] }).platos;
     // una caja con varios precios se esconde si falta cualquiera de ellos
     const cajas = new Map();
+    document.querySelectorAll('[data-falta]').forEach((e) => e.removeAttribute('data-falta')); // lo decide aquí, con la carta viva
     const caja = (e, ok) => { const c = e.closest('.oferta, .pegatina, .sello, .entrada strong'); if (c) cajas.set(c, (cajas.get(c) ?? true) && ok); };
     document.querySelectorAll('[data-pr]').forEach((e) => { const p = P(e.dataset.pr); caja(e, !!p); if (p) e.textContent = fmt(p.precio, e.dataset.fmt); });
     document.querySelectorAll('[data-desde]').forEach((e) => { const l = sec(e.dataset.desde); caja(e, l.length > 0); if (l.length) e.textContent = fmt(Math.min(...l.map((x) => x.precio)), e.dataset.fmt); });

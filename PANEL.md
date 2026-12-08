@@ -19,9 +19,9 @@ de `admins` el servidor no le deja guardar nada ni subir fotos.
 - Nombre, precio, **precio de antes** (se ve tachado), precio de las variantes («con queso», «doble»), **una sola etiqueta** (Oferta, Plato estrella, Nuevo, Mejor precio,
   Picante, Sin carne, Para compartir, Mucha hambre), foto (se recorta cuadrada a 720 px en WebP y se sube sola), línea corta,
   descripción, qué lleva, carnes, alérgenos, si admite extras y palabras con las que lo busca el asistente.
-- Alérgenos: si no marca nada, la web dice «pregunta en el local» (nunca «no lleva ninguno»); «Ninguno (comprobado)» lo afirma.
+- Alérgenos: si no marca nada, la web dice «pregunta en el local» (nunca «no lleva ninguno»); «No lleva ninguno (seguro)» lo afirma. Un plato o variante no puede costar 0 € (para quitarlo, «Se ve en la web»).
 - Extras (nombre y precio) y horario.
-- Todo se prepara y se guarda de una vez («Guardar cambios»); la web lo enseña en cuanto se recarga.
+- Todo se prepara y se guarda de una vez («Hecho» en cada plato y luego «Guardar y publicar»); la web lo enseña en cuanto se recarga.
 - Historial: las 60 últimas versiones guardadas; «Recuperar» la carga para revisarla y guardarla.
 - La sesión se cierra al cerrar la pestaña y tras 30 minutos sin tocar nada.
 
@@ -38,7 +38,11 @@ de `admins` el servidor no le deja guardar nada ni subir fotos.
    el QR (hasta ese momento, quien supiera la contraseña podría activar su propio móvil). Después puede cambiarla en «Contraseña».
 7. **Project Settings → API:** copiar la *Project URL* y la clave **anon / publishable** (NUNCA la `service_role` / secret)
    a `conexion.js`. Push.
-8. Entrar en el panel → «Cargar la carta actual» → «Guardar cambios». Desde ese momento la web usa la carta del panel.
+8. Entrar en el panel → «Cargar la carta actual» → «Guardar y publicar». Desde ese momento la web usa la carta del panel.
+
+El correo del dueño (columna `autor`) no se puede leer con la clave pública: el SQL da permiso solo a `id, datos, actualizado`.
+**Plan gratis:** Supabase pausa los proyectos gratis tras unos días sin uso; si pasa, la web sigue enseñando la carta de
+`ficha.json` (la última bajada con `--bajar`) y el panel no deja entrar hasta reactivarlo en supabase.com.
 
 Añadir o quitar a alguien: en el SQL Editor, `insert into public.admins values ('correo@...');` /
 `delete from public.admins where email = '...';` (y crearle o borrarle el usuario en Authentication → Users).
@@ -54,5 +58,8 @@ Añadir o quitar a alguien: en el SQL Editor, `insert into public.admins values 
 - Simulador de dueños: `node pruebas/simulador.mjs http://127.0.0.1:8795 pruebas/escenarios/*.json` (escenarios escritos por
   agentes: con prisa, torpe/malicioso, cambio de temporada, vaciar la carta, semana de ofertas) y `--aleatorio N --semilla S`.
   Lleva su propio modelo de la carta y compara lo guardado y la web pública (carta, portada, ficha, asistente). Ver `pruebas/escenarios/LEEME.md`.
+- Estática = viva: `node pruebas/estatico-vivo.mjs http://127.0.0.1:8795` (construye una copia con una carta muy cambiada
+  y comprueba que `construir.py` pinta lo mismo que `viva.js`; también qué ofertas se esconden si falta su plato).
+- Límites: `node pruebas/limites.mjs http://127.0.0.1:8795` (cartas rotas o extremas: sin errores, sin XSS, nada se sale a 320/1366).
 - Prueba: `node pruebas/panel.mjs http://127.0.0.1:8795 [capturas]` (Supabase simulado, sin red: entrar, dos pasos,
   permisos, editar, foto, guardar, web pública con lo guardado, servidor caído y datos dañinos).

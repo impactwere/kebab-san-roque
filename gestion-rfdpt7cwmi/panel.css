@@ -69,6 +69,7 @@ details summary { cursor: pointer; font-size: 14px; color: var(--tinta-2); min-h
 .barra .btn-2 { color: #fff; border-color: #5a4a44; }
 .barra .btn-2:hover { background: #2c201d; border-color: #fff; }
 @media (min-width: 900px) { .pestanas { order: 0; width: auto; } }
+@media (max-width: 380px) { .pestanas { gap: 2px; } .pestanas button { padding: 6px 10px; font-size: 14.5px; } } /* las 4 pestañas caben en 320 px */
 @media (max-width: 520px) { .barra-der .btn-peq { padding: 6px 10px; } .barra .marca span { display: none; } }
 
 .hoja { width: min(920px, 100%); margin: 0 auto; padding: 18px 12px 160px; }
@@ -86,14 +87,16 @@ details summary { cursor: pointer; font-size: 14px; color: var(--tinta-2); min-h
 .plato-abre img, .sinfoto { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 10px; object-fit: cover; background: var(--fondo); }
 .sinfoto { display: grid; place-items: center; font-size: 22px; }
 .plato-n { flex: 1; min-width: 0; display: grid; gap: 3px; }
-.plato-n b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* el nombre entero en hasta 2 líneas (en el móvil «Taco de carn…» no dice qué plato es) */
+.plato-n b { font-size: 16px; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
 .plato-meta { font-size: 14px; color: var(--tinta-2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-weight: 650; }
 .plato-meta s { font-weight: 400; }
 .chip { display: inline-block; padding: 1px 9px; border-radius: 999px; background: #ffe8a3; color: #4a2f00; font-size: 12.5px; font-weight: 700; }
 .chip-gris { background: #e8e0d7; color: #3d322d; }
 .editar { font-size: 14px; font-weight: 700; color: var(--rojo); padding: 0 4px; }
 .mover { display: flex; flex-direction: column; border-left: 1px solid var(--linea); }
-.mover button { width: 48px; height: 40px; border: 0; background: none; font-size: 20px; font-weight: 700; color: var(--tinta); cursor: pointer; }
+.mover button { width: 48px; height: 40px; border: 0; background: none; display: grid; place-items: center; color: var(--tinta); cursor: pointer; }
+.mover .abajo { display: grid; transform: rotate(180deg); }
 .mover button + button { border-top: 1px solid var(--linea); }
 .mover button:hover:not(:disabled) { background: #fff; color: var(--tinta); }
 .mover button:disabled { opacity: .18; cursor: default; }
@@ -150,3 +153,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .checks label:has(input:checked) { border-color: var(--rojo); background: #fdecea; }
 .checks label.ninguno:has(input:checked) { border-color: var(--ok); background: #e5f4e9; }
 .interruptor { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 14px 0 0; font-weight: 650; cursor: pointer; }
+
+.aviso-pie:empty { display: none; }
+.aviso-pie { flex-shrink: 0; margin: 0; padding: 10px 18px; border-top: 1px solid rgba(27, 18, 16, .08); background: #fff4f2; }
