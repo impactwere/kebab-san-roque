@@ -38,6 +38,7 @@
     const sellos = caps.map((c) => $('.sello', c));
     const rueda = $$('.hud-rueda span', sec), barras = $$('.cine-barra i', sec), etapas = $$('.cine-barra li', sec);
     const luz = $('.cine-luz', sec), humo = $('.cine-humo', sec), lienzo = $('.cine-chispas', sec);
+    const sab = $('[data-sabor="cine"]', sec), piezas = sab ? sabores(sab) : [];
     // por capítulo: cuánto humo y cuántas chispas (asador y plancha, más)
     const HUMO = [0.55, 0.3, 0.75, 0.4], CHISPAS = [1, 0.35, 1.15, 0.55];
 
@@ -76,6 +77,22 @@
       for (let i = 1; i < n; i++) pico = Math.max(pico, 1 - Math.abs(c - i + 0.5) / 0.32);
       if (luz) luz.style.opacity = (0.12 + 0.8 * clamp(pico)).toFixed(3);
       if (humo) humo.style.opacity = mezcla(HUMO, c).toFixed(3);
+
+      // ingredientes: llegan estallando desde el centro en «El relleno» y pasan rozando la cámara en «La plancha»
+      if (piezas.length) {
+        const W = innerWidth, H = innerHeight;
+        piezas.forEach((q, j) => {
+          const a = ss((c - 0.5 - j * 0.04) / 0.5), b = ss((c - 1.75 - j * 0.05) / 0.7);
+          const o = a * (1 - b);
+          q.im.style.visibility = o < 0.01 ? 'hidden' : '';
+          if (o < 0.01) return;
+          const dx = (q.x - 50) / 100 * W, dy = (q.y - 50) / 100 * H, ab = 1 - rebote(a);
+          const tx = -dx * ab + dx * b * 0.9 - mx * 26 * q.z, ty = -dy * ab + dy * b * 0.6 - b * 120 * q.z - my * 18 * q.z;
+          const sc = q.z * (0.35 + 0.65 * sale(a)) * (1 + b * 1.6);
+          q.im.style.opacity = o.toFixed(3);
+          q.im.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${(q.r + (c - 1) * 70 * (j % 2 ? 1 : -1)).toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+        });
+      }
 
       // textos: cada línea sube desde su máscara al llegar y se va hacia arriba al pasar
       caps.forEach((cap, i) => {
@@ -158,6 +175,8 @@
     if (c > 0.01) pideFotos();
 
     const chispas = lienzo ? brasas(lienzo, () => mezcla(CHISPAS, c)) : null;
+    const glc = $('.humo-gl', sec);
+    if (glc && humoGL(glc, { intensidad: () => mezcla(HUMO, c) * 1.6 })) sec.classList.add('con-gl');
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([x]) => {
         visible = x.isIntersecting;
@@ -365,10 +384,265 @@
     $$('dialog, .asis').forEach((d) => mo.observe(d, { attributes: true, attributeFilter: ['open', 'class'] }));
   }
 
+  /* ------------------------------------------------------------------ humo y fuego (WebGL) ------------------ */
+  // Ruido fractal deformado (domain warping) que sube: humo de brasa, vapor o llamas. Se pinta a ~45 % de resolución
+  // (el escalado lo suaviza, que al humo le sienta bien), a 30 fps como mucho y solo cuando se ve. Sin WebGL: null y
+  // se queda el humo de CSS de reserva. Con «reducir movimiento», un solo fotograma quieto.
+  const PRESETS = {
+    brasa: { c1: [0.42, 0.34, 0.31], c2: [1.0, 0.55, 0.24], dens: 0.62, vel: 1, modo: 0, esc: 2.2 },
+    carta: { c1: [0.36, 0.28, 0.26], c2: [0.95, 0.42, 0.18], dens: 0.42, vel: 0.8, modo: 0, esc: 1.8 },
+    vapor: { c1: [1.0, 0.97, 0.94], c2: [1.0, 0.9, 0.8], dens: 0.5, vel: 1.4, modo: 2, esc: 2.6 },
+    fuego: { c1: [0.5, 0.04, 0.02], c2: [1.0, 0.5, 0.1], dens: 1, vel: 1.6, modo: 1, esc: 2.4 },
+  };
+  const FRAG = `precision mediump float;
+uniform vec2 r; uniform float t, s, dens, modo, esc, k; uniform vec3 c1, c2; uniform vec2 m;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fbm(vec2 p){ float v = 0.0, a = 0.5; mat2 R = mat2(0.8, 0.6, -0.6, 0.8);
+  for (int i = 0; i < 5; i++) { v += a * n(p); p = R * p * 2.03; a *= 0.5; } return v; }
+void main(){
+  vec2 uv = gl_FragCoord.xy / r;
+  vec2 p = uv * vec2(r.x / r.y, 1.0) * esc;
+  float tt = t * 0.07;
+  if (modo > 0.5 && modo < 1.5) { p *= vec2(1.0, 0.55); p.y -= t * 0.45; } else { p.y -= tt * 1.6 + s * 0.35; }
+  vec2 q = vec2(fbm(p + vec2(0.0, tt)), fbm(p + vec2(5.2, 1.3) - tt * 0.6));
+  vec2 w = vec2(fbm(p + 3.0 * q + vec2(1.7, 9.2) + tt * 0.9 + m * 0.25), fbm(p + 3.0 * q + vec2(8.3, 2.8)));
+  float f = fbm(p + 3.2 * w);
+  if (modo > 0.5 && modo < 1.5) {
+    float fl = f * 1.15 - uv.y * 1.35 + 0.28;
+    float a = smoothstep(0.0, 0.45, fl);
+    vec3 col = mix(c1, c2, smoothstep(0.08, 0.55, fl));
+    col = mix(col, vec3(1.0, 0.86, 0.55), smoothstep(0.5, 0.95, fl));
+    gl_FragColor = vec4(col * a * k, a * 0.92 * k);
+  } else {
+    float masc = modo > 1.5 ? smoothstep(0.95, 0.15, uv.y) * smoothstep(0.0, 0.25, uv.y) * (1.0 - smoothstep(0.18, 0.5, abs(uv.x - 0.5)))
+                             : smoothstep(1.1, 0.05, uv.y) * 0.75 + 0.25;
+    float a = smoothstep(0.42, 0.98, f) * dens * masc * k;
+    vec3 col = mix(c1, c2, smoothstep(0.35, 1.0, f) * (1.0 - uv.y * 0.6));
+    gl_FragColor = vec4(col * a, a);
+  }
+}`;
+
+  function humoGL(lienzo, opc = {}) {
+    const P = Object.assign({}, PRESETS[lienzo.dataset.humo] || PRESETS.brasa, opc);
+    let gl;
+    try { gl = lienzo.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false, depth: false, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    if (!gl) return null;
+    const sh = (tipo, src) => { const o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; };
+    const vs = sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }');
+    const fs = sh(gl.FRAGMENT_SHADER, FRAG);
+    if (!vs || !fs) return null;
+    const pr = gl.createProgram();
+    gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const u = (nombre) => gl.getUniformLocation(pr, nombre);
+    const U = { r: u('r'), t: u('t'), s: u('s'), dens: u('dens'), modo: u('modo'), esc: u('esc'), k: u('k'), c1: u('c1'), c2: u('c2'), m: u('m') };
+    gl.uniform1f(U.dens, P.dens); gl.uniform1f(U.modo, P.modo); gl.uniform1f(U.esc, P.esc);
+    gl.uniform3fv(U.c1, P.c1); gl.uniform3fv(U.c2, P.c2);
+    const ESCALA = innerWidth < 720 ? 0.38 : 0.45;
+    const ajusta = () => {
+      const w = Math.max(2, Math.round(lienzo.clientWidth * ESCALA)), h = Math.max(2, Math.round(lienzo.clientHeight * ESCALA));
+      if (lienzo.width !== w || lienzo.height !== h) { lienzo.width = w; lienzo.height = h; gl.viewport(0, 0, w, h); }
+      gl.uniform2f(U.r, w, h);
+    };
+    const raiz = document.documentElement, t0 = performance.now() - Math.random() * 20000;
+    let vivo = false, id = 0, ultimo = 0, mx = 0, my = 0;
+    const pinta = (ahora) => {
+      ajusta();
+      gl.uniform1f(U.t, ((ahora - t0) / 1000) * P.vel);
+      gl.uniform1f(U.s, scrollY / innerHeight);
+      gl.uniform1f(U.k, opc.intensidad ? clamp(opc.intensidad(), 0, 1.5) : 1);
+      gl.uniform2f(U.m, mx, my);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const paso = (ahora) => {
+      id = 0;
+      if (!vivo) return;
+      id = requestAnimationFrame(paso);
+      if (ahora - ultimo < 33 || raiz.classList.contains('cine-pausa') || document.hidden) return;
+      ultimo = ahora;
+      pinta(ahora);
+    };
+    if (fino.matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+    addEventListener('resize', () => { if (!vivo) pinta(performance.now()); }, { passive: true });
+    lienzo.classList.add('gl-listo');
+    if (quieto.matches) { requestAnimationFrame(pinta); return { sigue() {}, para() {} }; }
+    const api = {
+      sigue() { if (vivo) return; vivo = true; id = requestAnimationFrame(paso); },
+      para() { vivo = false; if (id) cancelAnimationFrame(id); id = 0; },
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(([x]) => (x.isIntersecting ? api.sigue() : api.para()), { rootMargin: '120px' }).observe(lienzo);
+    else api.sigue();
+    return api;
+  }
+
+  /* ------------------------------------------------------------------ ingredientes que flotan ---------------- */
+  // <div class="sabor" data-sabor> con <img data-x data-y data-z data-r>: posición en % de la sección, profundidad
+  // (0,4 lejos y borroso … 1,6 cerca y borroso), giro. Se desplazan con el scroll según su profundidad (paralaje),
+  // se mecen solos y siguen un poco al ratón. data-sabor="cine" los gobierna la portada (estallan en «El relleno»).
+  function sabores(grupo) {
+    const piezas = $$('img', grupo).map((im, i) => ({
+      im, x: +im.dataset.x || 50, y: +im.dataset.y || 50, z: +im.dataset.z || 1, r: +im.dataset.r || 0, f: i * 1.7,
+    }));
+    piezas.forEach((p) => {
+      p.im.style.left = p.x + '%'; p.im.style.top = p.y + '%';
+      p.im.style.setProperty('--z', p.z);
+      if (p.z < 0.6) p.im.classList.add('lejos');
+      if (p.z > 1.35) p.im.classList.add('cerca');
+    });
+    if (grupo.dataset.sabor === 'cine') return piezas;
+    if (quieto.matches) return piezas;
+    const sec = grupo.parentElement;
+    let visible = false, id = 0, mx = 0, my = 0;
+    const paso = (ahora) => {
+      id = 0;
+      if (!visible) return;
+      id = requestAnimationFrame(paso);
+      if (document.documentElement.classList.contains('cine-pausa')) return;
+      const r = sec.getBoundingClientRect();
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      const t = ahora / 1000;
+      piezas.forEach((q) => {
+        const y = p * q.z * 140 + Math.sin(t * 0.8 + q.f) * 8 * q.z - my * 14 * q.z;
+        const x = Math.cos(t * 0.6 + q.f) * 6 * q.z - mx * 18 * q.z;
+        q.im.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(q.r + p * 40 * q.z + Math.sin(t * 0.5 + q.f) * 6).toFixed(1)}deg) scale(${q.z})`;
+      });
+    };
+    if (fino.matches) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+    new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && !id) id = requestAnimationFrame(paso); }, { rootMargin: '100px' }).observe(sec);
+    return piezas;
+  }
+
+  /* ------------------------------------------------------------------ cifras que cuentan --------------------- */
+  // [data-cuenta="platos|tacos"] se recalcula de la carta (también la viva del panel); el resto cuenta hasta su número.
+  function cifras(sec) {
+    const nums = $$('[data-cuenta]', sec);
+    const real = (el) => {
+      const q = el.dataset.cuenta;
+      if (q === 'platos') return new Set($$('[data-abre]').map((x) => x.dataset.abre)).size || +el.textContent;
+      if (q === 'tacos') return $$('.lista-tacos .fila[data-abre]').length || +el.textContent;
+      return +el.textContent;
+    };
+    const fija = () => nums.forEach((el) => { const v = real(el); if (v) el.textContent = v; });
+    fija();
+    setTimeout(fija, 2500);
+    if (quieto.matches) return;
+    let hecho = false;
+    new IntersectionObserver(([x], io) => {
+      if (!x.isIntersecting || hecho) return;
+      hecho = true; io.disconnect();
+      sec.classList.add('cuenta');
+      nums.forEach((el, i) => {
+        const fin = real(el), t0 = performance.now() + i * 140;
+        const paso = (ahora) => {
+          const a = clamp((ahora - t0) / 1400);
+          el.textContent = Math.round(fin * sale(a));
+          if (a < 1) requestAnimationFrame(paso); else el.textContent = fin;
+        };
+        el.textContent = '0';
+        requestAnimationFrame(paso);
+      });
+    }, { threshold: 0.35 }).observe(sec);
+  }
+
+  /* ------------------------------------------------------------------ marquesina ligada al scroll ------------ */
+  function marquesina(cinta) {
+    const pistas = $$('.cinta-pista', cinta);
+    if (quieto.matches || !pistas.length) return;
+    cinta.classList.add('viva');
+    let x = 0, ultimoY = scrollY, vel = 0, visible = false, id = 0, antes = 0;
+    const paso = (ahora) => {
+      id = 0;
+      if (!visible) return;
+      id = requestAnimationFrame(paso);
+      const dt = Math.min(0.05, (ahora - (antes || ahora)) / 1000); antes = ahora;
+      const dy = scrollY - ultimoY; ultimoY = scrollY;
+      vel += (dy - vel) * 0.12;
+      x += 40 * dt + dy * 0.6;
+      const sesgo = clamp(vel * 0.35, -10, 10);
+      pistas.forEach((p, i) => {
+        const w = p.scrollWidth / 2 || 1, d = i % 2 ? 1 : -1;
+        const off = ((x * (i % 2 ? 0.8 : 1)) % w + w) % w;
+        p.style.transform = `translate3d(${(d < 0 ? -off : off - w).toFixed(1)}px, 0, 0) skewX(${(-sesgo * d).toFixed(2)}deg)`;
+      });
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !id) { antes = 0; ultimoY = scrollY; id = requestAnimationFrame(paso); } }).observe(cinta);
+  }
+
+  /* ------------------------------------------------------------------ tarjetas: foco de luz e inclinación ----- */
+  function tarjetas(cont) {
+    if (!fino.matches || quieto.matches) return;
+    let act = null;
+    cont.addEventListener('pointermove', (e) => {
+      const t = e.target.closest?.('.plato');
+      if (act && act !== t) { act.style.transform = ''; act.classList.remove('foco'); }
+      act = t;
+      if (!t) return;
+      const r = t.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--fx', (px * 100).toFixed(1) + '%');
+      t.style.setProperty('--fy', (py * 100).toFixed(1) + '%');
+      t.style.transform = `perspective(900px) rotateX(${((0.5 - py) * 7).toFixed(2)}deg) rotateY(${((px - 0.5) * 9).toFixed(2)}deg) translateY(-6px)`;
+      t.classList.add('foco');
+    }, { passive: true });
+    cont.addEventListener('pointerleave', () => { if (act) { act.style.transform = ''; act.classList.remove('foco'); act = null; } });
+  }
+
+  /* ------------------------------------------------------------------ títulos que se revelan ----------------- */
+  function revelados() {
+    if (quieto.matches || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('rev-visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+    $$('main .titulo, .bloque-cab h3, .cifra, [data-revela]').forEach((el) => {
+      if (el.closest('.cine')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) return;
+      el.classList.add('rev');
+      io.observe(el);
+    });
+  }
+
+  /* ------------------------------------------------------------------ fotos que fallan: se reintenta --------- */
+  // Si una foto no llega (red lenta, despliegue a medias), se pide otra vez una sola vez; las de la carta se empiezan a
+  // descargar cuando la página está tranquila, para que al llegar a la carta ya estén.
+  function fotos() {
+    const reintenta = (im) => {
+      if (im.dataset.reint || !im.getAttribute('src')) return;
+      im.dataset.reint = '1';
+      const src = im.getAttribute('src');
+      setTimeout(() => { im.src = src + (src.includes('?') ? '&' : '?') + 'r=' + Date.now(); }, 600);
+    };
+    document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') reintenta(e.target); }, true);
+    $$('img').forEach((im) => { if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) reintenta(im); });
+    // se descargan y se decodifican por adelantado, de una en una, para que al llegar ya estén pintadas
+    const adelanta = () => $$('img[loading="lazy"]').forEach((im, i) => setTimeout(() => {
+      im.loading = 'eager';
+      if (im.decode) im.decode().catch(() => {});
+    }, i * 90));
+    const luego = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(adelanta, { timeout: 3000 }) : adelanta()), 3500);
+    if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
+  }
+
   const arranca = () => {
     pausas();
+    fotos();
     $$('[data-cine]').forEach(portada);
     $$('[data-escaparate]').forEach(escaparate);
+    $$('.humo-gl').forEach((c) => { if (!c.closest('.cine') && humoGL(c)) c.parentElement.classList.add('con-gl'); });
+    $$('[data-sabor]:not([data-sabor="cine"])').forEach(sabores);
+    $$('.cifras').forEach(cifras);
+    $$('[data-cinta]').forEach(marquesina);
+    $$('.platos').forEach(tarjetas);
+    $$('.chispas-fin').forEach((l) => {
+      if (quieto.matches) return;
+      const b = brasas(l, () => 1.1);
+      if (b) new IntersectionObserver(([x]) => (x.isIntersecting ? b.sigue() : b.para())).observe(l);
+    });
+    revelados();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arranca); else arranca();
 })();

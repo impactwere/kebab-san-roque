@@ -47,8 +47,17 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   gigante de fondo; al pasar por una fila de la lista (o tocar su miniatura en el móvil) sale girando y entra el nuevo. Lee
   nombre y precio de las filas (también de la carta viva del panel). Recortes en `img/recortes/<id>.webp`; si un plato no
   tiene recorte, sale su foto redonda. Colores por plato: `TEMAS` en `cine.js`.
-- **Imágenes de la portada y recortes:** `python preparar_cine.py` (planos desde `../Imágenes/fotos-chatgpt`; recortes con
-  rembg, modelo `isnet-general-use`).
+- **Efectos de toda la página** (también en `cine.js`/`cine.css`): humo por WebGL (`<canvas class="humo-gl"
+  data-humo="brasa|carta|vapor|fuego">`, a 45 % de resolución y 30 fps, solo si se ve; sin WebGL queda el humo de CSS),
+  ingredientes recortados que flotan con paralaje (`<div class="sabor" data-sabor>` con `<img data-x data-y data-z data-r>`;
+  en la portada estallan en «El relleno»), marquesina de dos filas que se mueve y se inclina con el scroll (`data-cinta`),
+  cifras que cuentan (`.cifras`, `data-cuenta="platos|tacos|dias"`, recalculadas de la carta), carta en oscuro con foco de
+  luz e inclinación en las tarjetas, títulos que se revelan desde una máscara y cierre con fuego y chispas. Con una ventana
+  abierta encima (ficha, cómo llegar, asistente) todo se congela (`html.cine-pausa`).
+- **Fotos que fallan:** `cine.js` reintenta una vez cualquier foto que no llegue, y a los ~3,5 s de cargar descarga y
+  decodifica por adelantado las fotos diferidas de la carta.
+- **Imágenes de la portada, recortes e ingredientes:** `python preparar_cine.py` (planos desde `../Imágenes/fotos-chatgpt`;
+  recortes con rembg `isnet-general-use`; ingredientes con rembg `sam` a partir de un punto dentro de cada pieza).
 - **Como plantilla para otro restaurante:** copiar `cine.js`, `cine.css` y el bloque `<section class="portada cine">` del
   `index.html`; cambiar fotos (`PLANOS`/`RECORTES` de `preparar_cine.py`), textos de los capítulos y `TEMAS`. El escaparate solo
   necesita una lista de botones `.fila[data-abre=<id>]` con `.fila-n` (nombre) y `.pr` (precio).

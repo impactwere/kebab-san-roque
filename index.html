@@ -61,8 +61,10 @@
       </div>
       <div class="cine-luz" aria-hidden="true"></div>
       <div class="cine-humo" aria-hidden="true"><i></i><i></i><i></i></div>
+      <canvas class="humo-gl" data-humo="brasa" aria-hidden="true"></canvas>
       <canvas class="cine-chispas" aria-hidden="true"></canvas>
       <div class="cine-velo" aria-hidden="true"></div>
+      <div class="sabor sabor-cine" data-sabor="cine" aria-hidden="true"><img src="img/ingredientes/jalapeno.webp" alt="" width="413" height="318" data-x="76" data-y="30" data-z="1.15" data-r="-18" loading="lazy" decoding="async"><img src="img/ingredientes/nugget.webp" alt="" width="377" height="259" data-x="88" data-y="64" data-z="0.9" data-r="12" loading="lazy" decoding="async"><img src="img/ingredientes/patata.webp" alt="" width="117" height="140" data-x="63" data-y="20" data-z="0.75" data-r="35" loading="lazy" decoding="async"><img src="img/ingredientes/brava.webp" alt="" width="157" height="193" data-x="70" data-y="78" data-z="1.0" data-r="-10" loading="lazy" decoding="async"><img src="img/ingredientes/falafel.webp" alt="" width="269" height="251" data-x="56" data-y="52" data-z="0.5" data-r="0" loading="lazy" decoding="async"><img src="img/ingredientes/nugget-medio.webp" alt="" width="332" height="273" data-x="93" data-y="18" data-z="1.5" data-r="25" loading="lazy" decoding="async"><img src="img/ingredientes/patata.webp" alt="" width="117" height="140" data-x="44" data-y="86" data-z="1.6" data-r="-40" loading="lazy" decoding="async"></div>
       <div class="cine-hud" aria-hidden="true">
         <i class="esq esq-1"></i><i class="esq esq-2"></i><i class="esq esq-3"></i><i class="esq esq-4"></i>
         <span class="hud-l">Kebab San Roque <b>·</b> Guadalajara</span>
@@ -108,14 +110,20 @@
     </div>
   </section>
 
-  <div class="cinta" aria-hidden="true">
+  <div class="cinta" aria-hidden="true" data-cinta>
     <div class="cinta-pista">
+      <ul><li>Taco de kebab</li><li>Carne picada</li><li>Salchicha</li><li>Nuggets</li><li>Pollo</li><li>Atún</li><li>Durum</li><li>Pizza turca</li><li>Patatas deluxe</li></ul>
+      <ul><li>Taco de kebab</li><li>Carne picada</li><li>Salchicha</li><li>Nuggets</li><li>Pollo</li><li>Atún</li><li>Durum</li><li>Pizza turca</li><li>Patatas deluxe</li></ul>
+    </div>
+    <div class="cinta-pista cinta-b">
       <ul><li>Taco de kebab</li><li>Carne picada</li><li>Salchicha</li><li>Nuggets</li><li>Pollo</li><li>Atún</li><li>Durum</li><li>Pizza turca</li><li>Patatas deluxe</li></ul>
       <ul><li>Taco de kebab</li><li>Carne picada</li><li>Salchicha</li><li>Nuggets</li><li>Pollo</li><li>Atún</li><li>Durum</li><li>Pizza turca</li><li>Patatas deluxe</li></ul>
     </div>
   </div>
 
   <section class="ofertas" id="ofertas" aria-labelledby="t-ofertas">
+    <canvas class="humo-gl" data-humo="carta" aria-hidden="true"></canvas>
+    <div class="sabor" data-sabor aria-hidden="true"><img src="img/ingredientes/jalapeno.webp" alt="" width="413" height="318" data-x="4" data-y="18" data-z="0.8" data-r="20" loading="lazy" decoding="async"><img src="img/ingredientes/nugget-medio.webp" alt="" width="332" height="273" data-x="95" data-y="30" data-z="1.1" data-r="-15" loading="lazy" decoding="async"><img src="img/ingredientes/brava.webp" alt="" width="157" height="193" data-x="92" data-y="85" data-z="0.6" data-r="30" loading="lazy" decoding="async"><img src="img/ingredientes/patata.webp" alt="" width="117" height="140" data-x="6" data-y="80" data-z="1.3" data-r="-30" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="ofertas-cab">
         <span class="antetitulo">Lo que más cunde de la carta</span>
@@ -147,9 +155,20 @@
     </div>
   </section>
 
+  <section class="cifras" aria-label="La carta en cifras">
+    <canvas class="humo-gl" data-humo="brasa" aria-hidden="true"></canvas>
+    <div class="wrap cifras-in">
+      <p class="cifra"><b><span data-cuenta="platos">29</span></b><span class="cifra-t">platos en la carta</span></p>
+      <p class="cifra"><b><span data-cuenta="tacos">6</span></b><span class="cifra-t">tacos franceses</span></p>
+      <p class="cifra"><b><span data-cuenta="dias">7</span></b><span class="cifra-t">días a la semana</span></p>
+      <p class="cifra"><b><span data-desde="menus" data-fmt="n">6,50</span><small>€</small></b><span class="cifra-t">el menú más barato</span></p>
+    </div>
+  </section>
+
   <section class="taco-sec" id="taco" aria-labelledby="t-taco">
     <div class="wrap taco-grid">
       <div class="taco-foto escaparate" data-escaparate style="--tema:#8f1d22">
+        <canvas class="humo-gl esc-vapor" data-humo="vapor" aria-hidden="true"></canvas>
         <div class="esc-palabra" aria-hidden="true"><span>Kebab</span></div>
         <div class="esc-plato">
           <div class="esc-flota"><img class="esc-img" src="img/recortes/taco-kebab.webp" alt="Taco francés de kebab cortado por la mitad, con las marcas de la plancha y el relleno de carne, patatas y salsa de queso" width="820" height="490" loading="lazy" decoding="async"></div>
@@ -184,6 +203,8 @@
   </section>
 
   <section class="carta" id="carta" aria-labelledby="t-carta">
+    <canvas class="humo-gl" data-humo="carta" aria-hidden="true"></canvas>
+    <div class="sabor" data-sabor aria-hidden="true"><img src="img/ingredientes/falafel.webp" alt="" width="269" height="251" data-x="2" data-y="12" data-z="0.9" data-r="10" loading="lazy" decoding="async"><img src="img/ingredientes/nugget.webp" alt="" width="377" height="259" data-x="97" data-y="22" data-z="0.7" data-r="-20" loading="lazy" decoding="async"><img src="img/ingredientes/jalapeno.webp" alt="" width="413" height="318" data-x="96" data-y="48" data-z="1.2" data-r="15" loading="lazy" decoding="async"><img src="img/ingredientes/brava.webp" alt="" width="157" height="193" data-x="3" data-y="58" data-z="1.0" data-r="-25" loading="lazy" decoding="async"><img src="img/ingredientes/patata.webp" alt="" width="117" height="140" data-x="97" data-y="76" data-z="1.4" data-r="40" loading="lazy" decoding="async"><img src="img/ingredientes/nugget-medio.webp" alt="" width="332" height="273" data-x="2" data-y="90" data-z="0.6" data-r="5" loading="lazy" decoding="async"></div>
     <div class="wrap">
       <div class="carta-cab">
         <div>
@@ -251,6 +272,8 @@
   </section>
 
   <section class="firma-sec" aria-labelledby="t-firma">
+    <canvas class="humo-gl fuego-gl" data-humo="fuego" aria-hidden="true"></canvas>
+    <canvas class="chispas-fin" aria-hidden="true"></canvas>
     <h2 class="sr" id="t-firma">Kebab San Roque</h2>
     <p class="grande" aria-hidden="true">San Roque</p>
     <p class="calle"><span class="calle-l">Tacos franceses · Kebab</span><span class="calle-sep"> · </span><span class="calle-l">Guadalajara</span></p>
