@@ -54,13 +54,18 @@
     const t0 = performance.now();
     const ENTRADA = 1500;
 
-    const objetivo = () => {
-      const r = sec.getBoundingClientRect(), recorrido = sec.offsetHeight - innerHeight;
-      return recorrido > 0 ? clamp(-r.top / recorrido) * (n - 1) : 0;
+    // los capítulos pasan solos (DURA ms cada uno) mientras la portada se ve; la barra de abajo enseña cuánto queda y
+    // lleva a cualquiera de ellos. Al acabar el último vuelve al primero repitiendo la entrada (fundido desde negro).
+    const DURA = 5600;
+    let act = 0, avance = 0, ultimo = performance.now(), t0r = t0;
+    const ir = (i, ahora = performance.now()) => {
+      if (i >= n || i < 0) { act = 0; c = meta = 0; t0r = ahora; } else act = i;
+      avance = 0;
     };
+    const objetivo = () => act;
 
     const pinta = (ahora) => {
-      const e = clamp((ahora - t0) / ENTRADA);
+      const e = clamp((ahora - t0r) / ENTRADA);
       // planos: zoom lento durante su capítulo y fundido de entrada; los tapados se ocultan
       const op = planos.map((p, i) => (i === 0 ? 1 : ss((c - i + 0.7) / 0.4)));
       planos.forEach((p, i) => {
@@ -123,46 +128,49 @@
       // contador de capítulo, barra y aviso de «desliza»
       const f = c - Math.floor(c), pos = Math.floor(c) + ss((f - 0.35) / 0.3);
       rueda.forEach((r) => { r.style.transform = `translate3d(0, ${(-pos * 100).toFixed(2)}%, 0)`; });
-      barras.forEach((b, i) => { b.style.transform = `scaleX(${clamp(c - i + 1).toFixed(3)})`; });
-      const act = Math.round(c);
+      barras.forEach((b, i) => { b.style.transform = `scaleX(${(i < act ? 1 : i === act ? avance : 0).toFixed(3)})`; });
       etapas.forEach((l, i) => l.classList.toggle('ahora', i === act));
-      sec.classList.toggle('pasado', c > 0.06);
       return e < 1;
     };
 
     const bucle = (ahora) => {
       pedido = 0;
       // con una ventana abierta encima no se pinta; al cerrarla, cine-pausa se quita y se vuelve a pedir
-      if (raiz.classList.contains('cine-pausa')) return;
+      if (raiz.classList.contains('cine-pausa')) { ultimo = ahora; return; }
+      // el reloj de los capítulos solo corre con la portada a la vista
+      const dt = Math.min(100, ahora - ultimo); ultimo = ahora;
+      if (visible && !document.hidden && ahora - t0r > ENTRADA * 0.6) {
+        avance += dt / DURA;
+        if (avance >= 1) ir(act + 1, ahora);
+      }
       meta = objetivo();
       c += (meta - c) * 0.16;
       if (Math.abs(meta - c) < 0.0005) c = meta;
       mx += (tmx - mx) * 0.08; my += (tmy - my) * 0.08;
       const entrando = pinta(ahora);
       if (vids.length) mueveVideos();
-      if (visible && (entrando || c !== meta || Math.abs(tmx - mx) > 0.002 || Math.abs(tmy - my) > 0.002)) pedir();
+      if (visible) pedir();
     };
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(bucle); };
 
-    addEventListener('scroll', pedir, { passive: true });
+    addEventListener('scroll', () => { pedir(); sec.classList.toggle('pasado', scrollY > 40); }, { passive: true });
+    etapas.forEach((l, i) => l.addEventListener('click', () => { ir(i); pedir(); }));
     new MutationObserver(() => { if (!raiz.classList.contains('cine-pausa')) pedir(); }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
     addEventListener('resize', pedir, { passive: true });
     if (fino.matches) {
       sec.addEventListener('pointermove', (ev) => { tmx = (ev.clientX / innerWidth) * 2 - 1; tmy = (ev.clientY / innerHeight) * 2 - 1; pedir(); }, { passive: true });
     }
-    // un enlace interno pulsado desde la portada (Ver la carta, menú…) no atraviesa los capítulos a toda prisa:
-    // se salta al instante a una pantalla del destino y el desplazamiento suave hace solo ese último tramo
+    pedir();
+    // un enlace interno lejano (Ver la carta, menú…) no recorre media página a cámara lenta: salta casi hasta el destino
+    // y el desplazamiento suave hace solo el último tramo
     document.addEventListener('click', (ev) => {
       const a = ev.target.closest?.('a[href^="#"]');
       if (!a || ev.defaultPrevented || a.getAttribute('href').length < 2) return;
       const dest = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-      if (!dest || sec.contains(dest)) return;
-      const fin = sec.offsetTop + sec.offsetHeight - innerHeight, y = dest.getBoundingClientRect().top + scrollY;
-      if (scrollY < fin && y > fin) scrollTo({ top: Math.max(fin, y - innerHeight), behavior: 'instant' });
+      if (!dest) return;
+      const y = dest.getBoundingClientRect().top + scrollY;
+      if (Math.abs(y - scrollY) > innerHeight * 1.5) scrollTo({ top: y - (y > scrollY ? 1 : -1) * innerHeight * 0.6, behavior: 'instant' });
     }, true);
-    // si llega un enlace a una sección (#carta…), no hay que reproducir la entrada: se salta
-    c = meta = objetivo();
-    pedir();
 
     // las fotos de los capítulos 2 a 4 se piden al acabar la entrada (o al primer scroll), no compitiendo con la carga
     let pedidas = false;
@@ -171,9 +179,7 @@
       pedidas = true;
       $$('img[data-src]', sec).forEach((im) => { im.src = im.dataset.src; delete im.dataset.src; });
     };
-    addEventListener('scroll', pideFotos, { passive: true, once: true });
     setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(pideFotos, { timeout: 1500 }) : pideFotos()), ENTRADA + 300);
-    if (c > 0.01) pideFotos();
 
     // vídeos de cada capítulo (data-video="ruta.mp4"; en pantallas pequeñas, ruta-movil.mp4). Se crean al acabar la
     // entrada, entran fundidos sobre la foto cuando ya se mueven y solo se reproduce el del capítulo que se ve.
@@ -658,9 +664,13 @@ void main(){
     document.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') reintenta(e.target); }, true);
     $$('img').forEach((im) => { if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) reintenta(im); });
     // se descargan y se decodifican por adelantado, de una en una, para que al llegar ya estén pintadas
+    // (con una copia en memoria: no se toca la etiqueta, para que la carta estática y la viva sigan siendo iguales)
     const adelanta = () => $$('img[loading="lazy"]').forEach((im, i) => setTimeout(() => {
-      im.loading = 'eager';
-      if (im.decode) im.decode().catch(() => {});
+      if (im.complete && im.naturalWidth) return;
+      const copia = new Image();
+      copia.decoding = 'async';
+      copia.src = im.currentSrc || im.src;
+      if (copia.decode) copia.decode().catch(() => {});
     }, i * 90));
     const luego = () => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(adelanta, { timeout: 3000 }) : adelanta()), 3500);
     if (document.readyState === 'complete') luego(); else addEventListener('load', luego, { once: true });
