@@ -96,6 +96,33 @@ def ingredientes():
         guardar(out, os.path.join(dst, f"{nombre}.webp"), 420, 82)
 
 
+# clips de IA (Dreamina, de ../Vídeos/clips-ia) → vídeos de fondo de cada capítulo: sin audio, bucle sin salto (los
+# últimos 0,8 s se funden con el principio). Ordenador: 1280×720. Móvil: recorte vertical 4:5 a todo el alto, sin reducir (más
+# nítido en una pantalla en vertical que un 16:9 pequeño ampliado); el número es dónde centrar el recorte (0 izq., 1 der.).
+CLIPS = {"1-asador.mp4": ("asador", 0.42), "2-relleno.mp4": ("relleno", 0.55), "3-plancha.mp4": ("plancha", 0.5), "4-taco.mp4": ("taco", 0.62)}
+FUNDIDO = 0.8
+
+
+def videos():
+    import subprocess
+    org = os.path.join(AQUI, "..", "Vídeos", "clips-ia")
+    dst = os.path.join(AQUI, "img", "cine", "video")
+    os.makedirs(dst, exist_ok=True)
+    for clip, (nombre, centro) in CLIPS.items():
+        src = os.path.join(org, clip)
+        dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]))
+        largo = dur - FUNDIDO
+        for escala, crf, suf in (("scale=1280:-2:flags=lanczos", 27, ""), (f"crop=trunc(ih*0.8/2)*2:ih:(iw-ow)*{centro}:0", 26, "-movil")):
+            ruta = os.path.join(dst, f"{nombre}{suf}.mp4")
+            filtro = (f"[0:v]split[a][b];[a]trim={FUNDIDO}:{dur},setpts=PTS-STARTPTS[x];[b]trim=0:{FUNDIDO},setpts=PTS-STARTPTS[y];"
+                      f"[x][y]xfade=transition=fade:duration={FUNDIDO}:offset={largo - FUNDIDO:.3f},"
+                      f"{escala},fps=30,format=yuv420p[v]")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-filter_complex", filtro, "-map", "[v]", "-an",
+                            "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-movflags", "+faststart",
+                            ruta], check=True)
+            print(f"  {os.path.relpath(ruta, AQUI)}  {os.path.getsize(ruta) // 1024} KB")
+
+
 if __name__ == "__main__":
     que = sys.argv[1] if len(sys.argv) > 1 else "todo"
     if que in ("todo", "planos"):
@@ -104,3 +131,5 @@ if __name__ == "__main__":
         recortes()
     if que in ("todo", "ingredientes"):
         ingredientes()
+    if que in ("todo", "videos"):
+        videos()

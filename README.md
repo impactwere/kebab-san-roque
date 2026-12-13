@@ -54,6 +54,12 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   cifras que cuentan (`.cifras`, `data-cuenta="platos|tacos|dias"`, recalculadas de la carta), carta en oscuro con foco de
   luz e inclinación en las tarjetas, títulos que se revelan desde una máscara y cierre con fuego y chispas. Con una ventana
   abierta encima (ficha, cómo llegar, asistente) todo se congela (`html.cine-pausa`).
+- **Vídeos de la portada:** cada capítulo tiene su clip de IA en bucle y sin sonido (`data-video="img/cine/video/<n>.mp4"`
+  en `.cine-plano`; en pantallas de hasta 720 px se usa `<n>-movil.mp4`, un recorte vertical). Se crean al acabar la
+  entrada, entran fundidos sobre la foto y solo se reproduce el del capítulo visible; fuera de la portada, con una ventana
+  abierta, con la pestaña oculta, con reducir movimiento o con ahorro de datos, no se reproducen (queda la foto). Los clips
+  se generaron en Dreamina desde las fotos de los planos (`../Vídeos/clips-ia`) y se preparan con
+  `python preparar_cine.py videos`.
 - **Fotos que fallan:** `cine.js` reintenta una vez cualquier foto que no llegue, y a los ~3,5 s de cargar descarga y
   decodifica por adelantado las fotos diferidas de la carta.
 - **Imágenes de la portada, recortes e ingredientes:** `python preparar_cine.py` (planos desde `../Imágenes/fotos-chatgpt`;

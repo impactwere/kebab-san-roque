@@ -139,6 +139,7 @@
       if (Math.abs(meta - c) < 0.0005) c = meta;
       mx += (tmx - mx) * 0.08; my += (tmy - my) * 0.08;
       const entrando = pinta(ahora);
+      if (vids.length) mueveVideos();
       if (visible && (entrando || c !== meta || Math.abs(tmx - mx) > 0.002 || Math.abs(tmy - my) > 0.002)) pedir();
     };
     const pedir = () => { if (!pedido) pedido = requestAnimationFrame(bucle); };
@@ -174,6 +175,43 @@
     setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(pideFotos, { timeout: 1500 }) : pideFotos()), ENTRADA + 300);
     if (c > 0.01) pideFotos();
 
+    // vídeos de cada capítulo (data-video="ruta.mp4"; en pantallas pequeñas, ruta-movil.mp4). Se crean al acabar la
+    // entrada, entran fundidos sobre la foto cuando ya se mueven y solo se reproduce el del capítulo que se ve.
+    // Con ahorro de datos o reducir movimiento no se cargan: queda la foto.
+    const ahorro = navigator.connection && (navigator.connection.saveData || /(^|-)2g$/.test(navigator.connection.effectiveType || ''));
+    const vids = [];
+    const creaVideos = () => {
+      if (vids.length || ahorro) return;
+      const movil = matchMedia('(max-width: 720px)').matches;
+      planos.forEach((p, i) => {
+        if (!p.dataset.video) return;
+        const v = document.createElement('video');
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        v.preload = i === 0 ? 'auto' : 'metadata';
+        v.disablePictureInPicture = true;
+        v.addEventListener('playing', () => v.classList.add('listo'), { once: true });
+        v.addEventListener('error', () => v.remove(), { once: true });
+        v.src = movil ? p.dataset.video.replace(/\.mp4$/, '-movil.mp4') : p.dataset.video;
+        p.appendChild(v);
+        vids[i] = v;
+      });
+      mueveVideos();
+    };
+    const mueveVideos = () => {
+      if (!vids.length) return;
+      const quieta = !visible || raiz.classList.contains('cine-pausa') || document.hidden;
+      vids.forEach((v, i) => {
+        if (!v || !v.isConnected) return;
+        const ve = !quieta && planos[i].style.visibility !== 'hidden' && +planos[i].style.opacity > 0.02;
+        if (ve && v.paused) { if (v.preload !== 'auto') v.preload = 'auto'; v.play().catch(() => {}); }
+        else if (!ve && !v.paused) v.pause();
+      });
+    };
+    setTimeout(creaVideos, ENTRADA - 400);
+    document.addEventListener('visibilitychange', mueveVideos);
+    new MutationObserver(mueveVideos).observe(raiz, { attributes: true, attributeFilter: ['class'] });
+
     const chispas = lienzo ? brasas(lienzo, () => mezcla(CHISPAS, c)) : null;
     const glc = $('.humo-gl', sec);
     if (glc && humoGL(glc, { intensidad: () => mezcla(HUMO, c) * 1.6 })) sec.classList.add('con-gl');
@@ -181,6 +219,7 @@
       new IntersectionObserver(([x]) => {
         visible = x.isIntersecting;
         if (visible) { pedir(); chispas && chispas.sigue(); } else chispas && chispas.para();
+        mueveVideos();
       }).observe(sec);
     } else chispas && chispas.sigue();
     quieto.addEventListener?.('change', () => location.reload());
