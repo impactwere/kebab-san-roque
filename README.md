@@ -35,8 +35,23 @@ enseña la carta con precios, el horario, el mapa y un asistente que responde en
   decorativas solo invitan a opinar («¿Qué tal tu taco?» con estrellas vacías).
 - **Carta:** la rejilla de menús acaba en una tarjeta «¿No sabes cuál elegir?» que abre el asistente con la pregunta
   hecha (`data-asis`, la genera `construir.py`); los extras llevan icono (`ex-*`).
-- **Portada en el móvil:** `img/fotos/portada-900.webp` por `srcset` (la hace `preparar_fotos.py`); el botón de la carta
-  queda dentro de la primera pantalla desde 360 px.
+- **Portada cinematográfica** (`cine.js` + `cine.css`, sin librerías): la portada mide 4 pantallas y la escena se queda
+  pegada mientras el scroll pasa 4 capítulos (`// 01 El asador`, `02 El relleno`, `03 La plancha`, `04 Tu taco`): zoom lento
+  de cada foto, fundido con destello de brasa, líneas del título que suben desde una máscara, contador de capítulo, barra de
+  progreso, humo y chispas (lienzo a 30 fps, parado si no se ve o si hay una ventana abierta). Los botones «Ver la carta» y
+  «Cómo llegar» se ven siempre. Un enlace interno pulsado desde la portada salta casi hasta su destino (no atraviesa los
+  capítulos). Sin JavaScript o con «reducir movimiento», portada fija con el primer capítulo. El `<head>` pone `cine-on` antes
+  de pintar (sin parpadeo) y lo quita si `cine.js` no arranca en 4 s. Fotos de los capítulos en `img/cine/` (las del 2 al 4 se
+  piden al acabar la entrada).
+- **Escaparate de tacos** (misma pieza): el taco recortado sin fondo sobre un panel que cambia de color por taco, con su nombre
+  gigante de fondo; al pasar por una fila de la lista (o tocar su miniatura en el móvil) sale girando y entra el nuevo. Lee
+  nombre y precio de las filas (también de la carta viva del panel). Recortes en `img/recortes/<id>.webp`; si un plato no
+  tiene recorte, sale su foto redonda. Colores por plato: `TEMAS` en `cine.js`.
+- **Imágenes de la portada y recortes:** `python preparar_cine.py` (planos desde `../Imágenes/fotos-chatgpt`; recortes con
+  rembg, modelo `isnet-general-use`).
+- **Como plantilla para otro restaurante:** copiar `cine.js`, `cine.css` y el bloque `<section class="portada cine">` del
+  `index.html`; cambiar fotos (`PLANOS`/`RECORTES` de `preparar_cine.py`), textos de los capítulos y `TEMAS`. El escaparate solo
+  necesita una lista de botones `.fila[data-abre=<id>]` con `.fila-n` (nombre) y `.pr` (precio).
 - **Ofertas:** solo precios reales de la carta (Menú Box 6,50 €, tacos desde 8,90 €, Menú Kebab 6,90 €).
 - **Vídeo:** `node pruebas/video-fijo.mjs http://127.0.0.1:8795 salida.mp4` hace el recorrido fotograma a fotograma
   (30 fps siempre, aunque el PC vaya cargado; tarda unos 9 min) y `VELOCIDAD=1 python ../Vídeos/montaje/montar.py salida.mp4
