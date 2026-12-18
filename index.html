@@ -261,7 +261,7 @@
           </div>
         </div>
         <div class="mapa">
-          <iframe src="https://maps.google.com/maps?q=40.6301479,-3.1615868&amp;z=17&amp;hl=es&amp;output=embed" title="Mapa: Kebab San Roque en la calle San Roque de Guadalajara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="mapa-consent" data-mapa="https://maps.google.com/maps?q=40.6301479,-3.1615868&amp;z=17&amp;hl=es&amp;output=embed" data-titulo="Mapa: Kebab San Roque en la calle San Roque de Guadalajara" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:260px;padding:20px;text-align:center;background:rgba(127,127,127,.12);border-radius:12px"><p style="margin:0;max-width:30em">El mapa lo muestra Google, que puede guardar cookies y conocer tu IP. Solo se carga si lo pides.</p><button type="button" class="btn" data-ver-mapa>Ver el mapa</button></div>
           <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Kebab%20San%20Roque%2C%20Calle%20San%20Roque%201%2C%2019002%20Guadalajara" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Abrir en Google Maps</a>
         </div>
       </div>
@@ -299,6 +299,7 @@
   <div class="wrap pie-legal">
     <p>Propuesta de web hecha por <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a>. Precios según la carta expuesta en el local.</p>
     <p>Las fotos de los platos son orientativas, hechas para esta propuesta.</p>
+    <p><a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
   </div>
 </footer>
 
@@ -363,5 +364,6 @@
 <script src="conexion.js"></script>
 <script src="viva.js"></script>
 <script src="cine.js" defer></script>
+<script>/* mapa de Google solo si la persona lo pide (consentimiento: LSSI art. 22.2) */document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ver-mapa]");if(!b)return;var c=b.closest(".mapa-consent"),f=document.createElement("iframe");f.src=c.dataset.mapa;f.title=c.dataset.titulo;f.loading="lazy";f.referrerPolicy="no-referrer";f.style.cssText="width:100%;min-height:260px;border:0;border-radius:12px";c.replaceWith(f);});</script>
 </body>
 </html>
