@@ -1,7 +1,7 @@
 /* Páginas sueltas de Kebab San Roque (privacidad y error 404), con su identidad: brasa, crema y rojo. */
 :root { --brasa: #140d0b; --crema: #f7efe4; --papel: #fffaf3; --tinta: #1b1210; --tinta-2: #5b4a42; --rojo: #d3202e; --rojo-osc: #a8141f; }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.6 "Figtree", system-ui, sans-serif; color: var(--tinta); background: var(--crema); }
+body { margin: 0; font: 18px/1.6 "Figtree", system-ui, sans-serif; color: var(--tinta); background: var(--crema); }
 a { color: var(--rojo-osc); text-underline-offset: 3px; }
 a:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; border-radius: 4px; }
 .aviso { margin: 0; padding: 8px 16px; text-align: center; font-size: 14px; background: var(--brasa); color: #f1e3d3; }
@@ -9,14 +9,14 @@ a:focus-visible { outline: 3px solid var(--rojo); outline-offset: 3px; border-ra
 main { width: min(100% - 40px, 760px); margin: 0 auto; padding: 48px 0 80px; }
 h1, h2 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: 1.05; }
 h1 { font-size: clamp(36px, 6vw, 56px); margin: 0 0 12px; }
-h2 { font-size: 26px; margin: 40px 0 8px; }
-.pie { color: var(--tinta-2); font-size: 15px; }
-table { width: 100%; border-collapse: collapse; background: var(--papel); font-size: 15px; }
+h2 { font-size: 28px; margin: 40px 0 8px; }
+.pie { color: var(--tinta-2); font-size: 16px; }
+table { width: 100%; border-collapse: collapse; background: var(--papel); font-size: 16px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(27, 18, 16, .12); vertical-align: top; }
 th { background: #efe0cc; }
 code { font-size: 14px; }
 .error { text-align: center; padding-top: 12vh; }
 .error .cifra { font-family: "Anton", Impact, sans-serif; font-size: clamp(96px, 22vw, 200px); line-height: 1; color: var(--rojo); margin: 0; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--rojo); color: #fff; font-weight: 700; text-decoration: none; margin: 8px 6px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--rojo); color: #fff; font-weight: 700; text-decoration: none; margin: 8px 6px; }
 .btn.linea { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1.5px rgba(27, 18, 16, .35); }
 @media (max-width: 600px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: 0; padding: 4px 12px; } tr { border-bottom: 1px solid rgba(27, 18, 16, .12); padding: 8px 0; } }
