@@ -1,0 +1,2 @@
+/* mapa de Google solo si la persona lo pide (consentimiento: LSSI art. 22.2) */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ver-mapa]");if(!b)return;var c=b.closest(".mapa-consent"),f=document.createElement("iframe");f.src=c.dataset.mapa;f.title=c.dataset.titulo;f.loading="lazy";f.referrerPolicy="no-referrer";f.style.cssText="width:100%;min-height:260px;border:0;border-radius:12px";c.replaceWith(f);});

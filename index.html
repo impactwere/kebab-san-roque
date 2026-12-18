@@ -6,6 +6,8 @@
 <title>Kebab San Roque · Tacos franceses y kebab en Guadalajara</title>
 <meta name="description" content="Tacos franceses, kebab, durum, pizzas y raciones en la calle San Roque de Guadalajara. Carta con precios, horario, cómo llegar y asistente para elegir.">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tBXa0p0EU0aOrJ6Xztfubt+wSsQXynGgyAooLFOLWIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.supabase.co; media-src 'self'; font-src 'self'; connect-src 'self' https://*.supabase.co; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#140d0b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kebab San Roque · Tacos franceses y kebab en Guadalajara">
@@ -296,8 +298,8 @@
   </div>
   <div class="wrap pie-legal">
     <p>Propuesta de web hecha por <a href="https://impactwere.github.io/" target="_blank" rel="noopener">ImpactWere</a>. Precios según la carta expuesta en el local.</p>
-    <p>Las fotos de los platos son orientativas, hechas para esta propuesta.</p>
-    <p><a href="https://impactwere.com/legal.html#privacidad">Privacidad</a> · <a href="https://impactwere.com/legal.html#cookies">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
+    <p>Las fotos de los platos son ilustraciones generadas con IA para esta propuesta: no son fotos reales del local.</p>
+    <p><a href="privacidad.html">Privacidad</a> · <a href="privacidad.html#almacenamiento">Almacenamiento</a> · <a href="https://impactwere.com/legal.html#aviso">Aviso legal</a></p>
   </div>
 </footer>
 
@@ -362,6 +364,6 @@
 <script src="conexion.js"></script>
 <script src="viva.js"></script>
 <script src="cine.js" defer></script>
-<script>/* mapa de Google solo si la persona lo pide (consentimiento: LSSI art. 22.2) */document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-ver-mapa]");if(!b)return;var c=b.closest(".mapa-consent"),f=document.createElement("iframe");f.src=c.dataset.mapa;f.title=c.dataset.titulo;f.loading="lazy";f.referrerPolicy="no-referrer";f.style.cssText="width:100%;min-height:260px;border:0;border-radius:12px";c.replaceWith(f);});</script>
+<script src="mapa.js" defer></script>
 </body>
 </html>

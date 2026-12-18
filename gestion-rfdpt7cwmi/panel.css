@@ -156,3 +156,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 
 .aviso-pie:empty { display: none; }
 .aviso-pie { flex-shrink: 0; margin: 0; padding: 10px 18px; border-top: 1px solid rgba(27, 18, 16, .08); background: #fff4f2; }
+
+/* pie legal fijo (fuera de #cuerpo para que se vea aunque no haya sesión) */
+.pie-legal { text-align: center; font-size: 13px; opacity: .75; margin: 24px 16px 32px; }
+.pie-legal a { color: inherit; }
