@@ -275,6 +275,8 @@
       const park = /\b(aparcar|aparcamiento|parking)\b/.test(t) ? '\n\nSobre aparcamiento no tengo datos del local.' : '';
       return R(`📍 Estamos en la *${F.direccion}*.${park}`, { op: [lnk('Abrir en Google Maps', F.mapa), btn('¿Abrís hoy?')], ir: 'visita' });
     }
+    // pedir una persona va antes que nada (si no, «persona» casaba con los menús «para 2 personas»): siempre hay un humano detrás
+    if (/\b(hablar|habla|hable|atienda|atender|pasame|pasa me|ponme|contactar)\b.{0,25}\b(persona|humano|alguien|encargad[oa]|camarer[oa]|duen[oa]|local)\b|\bpersona real\b|\b(un|una) humano\b|\bno quiero (un|una|al) (bot|maquina|robot)\b/.test(t)) return R(`Claro: llama o escribe al local y te atiende una persona 📞 *${TEL}* (por confirmar). Yo soy un asistente automático y solo sé lo que pone en la carta.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     if (/\b(telefono|llamar|llamo|contacto|numero|whatsapp|whats|wasap|movil)\b/.test(t)) return R(`📞 Teléfono del local: *${TEL}*\n📍 Calle San Roque, 1 · Guadalajara`, { op: [lnk('Llamar', telHref), btn('¿Abrís hoy?')] });
     if (/\b(reserv\w*|mesa|mesas|grupo|cumpleanos|terraza|wifi|internet|bano|aseo|trona|carrito|accesib\w*|silla de ruedas|tarta|catering)\b/.test(t)) return R(`Eso no lo tengo en la información del local y no quiero inventármelo. Te lo resuelven en un momento al *${TEL}*.`, { op: [lnk(`Llamar al ${TEL}`, telHref)] });
     // qué es / recomendaciones
@@ -312,7 +314,7 @@
     const palabras = t.split(' ').filter((w) => w.length >= 4);
     const sueltos = PLATOS.filter((p) => palabras.some((w) => norm(`${p.nombre} ${p.lleva || ''}`).split(' ').some((y) => y.startsWith(w.replace(/s$/, '')))));
     if (sueltos.length && sueltos.length <= 14) return lista('Esto es lo que tengo que encaja:', sueltos.slice(0, 8));
-    if (/^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|holi|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te ayudo con la carta, los precios, el horario o cómo llegar. ¿Qué te apetece?`, { op: MENU_INICIO });
+    if (/^(hola|buenas|hey|ey|buenos dias|buenas tardes|buenas noches|holi|que tal)\b/.test(t)) return R(`¡Hola! 👋 Soy el asistente automático de *${F.nombre}*. Te ayudo con la carta, los precios, el horario o cómo llegar. ¿Qué te apetece?`, { op: MENU_INICIO });
     if (/\b(gracias|genial|perfecto|vale|ok|guay)\b/.test(t)) return R('¡A ti! Si te entra hambre, ya sabes dónde estamos 😄', { op: [btn('¿Dónde estáis?')] });
     return R(`Eso no lo sé responder con la información que tengo 🙏 Puedo ayudarte con la carta, los precios, el horario o cómo llegar. Si es otra cosa, pregúntalo en el local o al *${TEL}*.`, { op: [...MENU_INICIO.slice(0, 3), lnk(`Llamar al ${TEL}`, telHref)] });
   }
@@ -391,7 +393,7 @@
     if (!cuerpo.childElementCount) {
       let previo = []; try { previo = JSON.parse(sessionStorage.getItem(GUARDA) || '[]'); } catch (_) { previo = []; }
       if (previo.length) { previo.forEach((m) => { historial.push(m); pinta(m, false); }); }
-      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente de *${F.nombre}*. Te digo qué lleva cada plato y cuánto cuesta, te comparo dos platos o te busco algo según lo que quieras gastar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
+      else { const h = { quien: 'bot', texto: `¡Hola! 👋 Soy el asistente automático de *${F.nombre}*. Te digo qué lleva cada plato y cuánto cuesta, te comparo dos platos o te busco algo según lo que quieras gastar.\n\n¿Qué te apetece hoy?`, op: MENU_INICIO }; historial.push(h); pinta(h); }
     }
     baja();
     if (pregunta) enviar(pregunta);

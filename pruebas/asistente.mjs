@@ -5,7 +5,9 @@ import { navegador, pestana, espera } from './barrido.mjs';
 
 const base = (process.argv[2] || 'http://127.0.0.1:8795').replace(/\/$/, '');
 const CASOS = [
-  ['hola', [/asistente/i], []],
+  ['hola', [/asistente automático/i], []],
+  ['quiero hablar con una persona', [/persona/, /automático/], [/Menú para/]],
+  ['pasame con el encargado', [/949 406 665/], []],
   ['cuanto cuesta el taco de pollo', [/Taco de pollo\*: 9,90/], []],
   ['precio taco kebab y patatas bravas con queso', [/Taco de kebab\*: 8,90/, /bravas con queso\*: 6,00/, /Total: 14,90/], []],          // C0568, C0882
   ['durum con doble carne', [/Menú Durum\*: 7,90/, /Doble carne\*: \+2,00/, /Total: 9,90/], []],                                       // C0561
