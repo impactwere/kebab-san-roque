@@ -2,3 +2,5 @@ capturas/
 __pycache__/
 *.log
 .claude/
+.env*
+!.env.example
