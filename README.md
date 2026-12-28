@@ -4,7 +4,7 @@ Web informativa de demostración para **Kebab San Roque** (tacos franceses y keb
 No es la web oficial del local: lleva un aviso arriba y no se indexa (`noindex`). **Es puramente informativa:** no vende, no recoge pedidos y no lleva a WhatsApp:
 enseña la carta con precios, el horario, el mapa y un asistente que responde en el navegador.
 
-- **Publicada:** https://impactwere.github.io/kebab-san-roque/
+- **Publicada:** https://impactwere.com/kebab-san-roque/
 - **Panel de gestión** (el dueño cambia platos, precios, fotos, ofertas, extras y horario con contraseña + verificación en dos pasos):
   ver `PANEL.md`. Si está conectado (`conexion.js`), la web lee la carta del panel (`viva.js`) y `ficha.json` queda de reserva.
 - **Datos:** todo sale de `ficha.json` (carta, precios, horario, teléfonos). Tras cambiarla: `python construir.py`
